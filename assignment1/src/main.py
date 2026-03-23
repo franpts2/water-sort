@@ -23,7 +23,6 @@ myTest = loadGame(2)
 print("Water Sort:", myTest.gameState())
 print("Is solved?:", myTest.isSolved(2))
 
-
 """
 pygame.init()
 screen = pygame.display.set_mode((800,600))
