@@ -1,11 +1,11 @@
-from data.levels import GAME_LEVELS, TEST_LEVELS
+from data.levels import GAME_LEVELS
 from src.game.state import Board, Tube
 
 #import pygame
 
 # returns a Board object (containing tubes)
-def load_game(level):
-    tupData = GAME_LEVELS[level]
+def loadGame(level):
+    tupData = GAME_LEVELS[level].start
 
     myTubes = []
 
@@ -14,9 +14,14 @@ def load_game(level):
     
     return Board(myTubes)
 
-#Terminal based game :P
-myGame = load_game(1)
+#First Level load & Test if solved -> RETURNS FALSE
+myGame = loadGame(1)
 print("Water Sort:", myGame.gameState())
+print("Is solved?:", myGame.isSolved(1))
+#Test level -> RETURNS TRUE
+myTest = loadGame(2)
+print("Water Sort:", myTest.gameState())
+print("Is solved?:", myTest.isSolved(2))
 
 
 """

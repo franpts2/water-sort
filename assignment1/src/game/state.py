@@ -1,3 +1,4 @@
+from data.levels import GAME_LEVELS
 class Tube:
     def __init__(self, stColors):
         self.capacity = 4
@@ -22,4 +23,10 @@ class Board:
             curStates.append(t.tubeState())
 
         return tuple(curStates)
+    
+    # returns true or false for board/level completion
+    def isSolved(self, level):
+        current = self.gameState()
+        goal = GAME_LEVELS[level].goal
+        return tuple(sorted(current)) == tuple(sorted(goal))
     
