@@ -1,6 +1,6 @@
 from pathlib import Path
-from src.game.levels import LevelParser
-from src.game.state import Board, Tube
+from game.levels import LevelParser
+from game.state import Board, Tube
 
 # Parse the level file
 _parser = LevelParser(Path(__file__).parent.parent / "data" / "levels.json")
