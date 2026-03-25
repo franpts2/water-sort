@@ -3,8 +3,8 @@ import pygame
 from game.levels import LevelParser
 from game.state import Board, Tube
 from game_state import GameState
-from ui.difficultyselector import setup_difficulty_screen, draw_difficulty_screen, handle_difficulty_input
-from ui.levelselector import setup_levels_screen, draw_levels_screen, handle_levels_input
+from src.ui.difficulty_selector import setup_difficulty_screen, draw_difficulty_screen, handle_difficulty_input
+from src.ui.level_selector import setup_levels_screen, draw_levels_screen, handle_levels_input
 
 pygame.init()
 
