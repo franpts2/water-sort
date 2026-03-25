@@ -2,7 +2,7 @@ from pathlib import Path
 import pygame
 from game.levels import LevelParser
 from game.state import Board, Tube
-from ui.select import draw_difficulty_screen
+from ui.select import draw_difficulty_screen, draw_levels_screen
 
 # Parse the level file
 _parser = LevelParser(Path(__file__).parent.parent / "data" / "levels.json")
@@ -66,27 +66,56 @@ while running:
     draw_difficulty_screen(screen, buttons, button_text, title, title_rect)
     clock.tick(60)
 
-# CLI (temporary)
-print(f"Selected difficulty: {difficulty}")
-
-level_num = input(f"Choose level (1-5): ").strip()
-
-try:
-    level_num = int(level_num)
-except ValueError:
-    print("Invalid level number!")
-    exit(1)
-
-# Find the level with the selected difficulty
+# Level selection game loop
 available_levels = [lvl for lvl in GAME_LEVELS.values() if lvl.difficulty == difficulty]
-if level_num < 1 or level_num > len(available_levels):
-    print(f"Invalid level! Available levels for {difficulty}: 1-{len(available_levels)}")
-    exit(1)
 
-selected_level_id = available_levels[level_num - 1].id
+pygame.display.set_caption(f"Water Sort - Select Level ({difficulty})")
+level_buttons = {}
+level_button_text = {}
 
-# Load and display the game
+# Create level buttons dynamically
+button_width = 100
+button_height = 60
+start_x = 50
+start_y = 250
+spacing = 120
+
+for idx, level in enumerate(available_levels):
+    level_num = idx + 1
+    x = start_x + (idx * spacing)
+    level_buttons[level_num] = pygame.Rect(x, start_y, button_width, button_height)
+    level_button_text[level_num] = font.render(str(level_num), True, (255, 255, 255))
+
+level_title = title_font.render(f"Select Level ({difficulty})", True, (0, 0, 0))
+level_title_rect = level_title.get_rect(center=(400, 100))
+
+# game loop for level selection
+level_num = None
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            pygame.quit()
+            exit(0)
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            mouse_pos = event.pos
+            for lvl_num, rect in level_buttons.items():
+                if rect.collidepoint(mouse_pos):
+                    level_num = lvl_num
+                    running = False
+    
+    draw_levels_screen(screen, level_buttons, level_button_text, level_title, level_title_rect)
+    clock.tick(60)
+
+# Get selected level
+selected_level = available_levels[level_num - 1]
+selected_level_id = selected_level.id
+start_data = selected_level.start
+
+
+print(f"Selected difficulty: {difficulty}")
+print(f"Selected level: {level_num}")
+print(f"Start: {start_data}")
+
+
 myGame = loadGame(selected_level_id)
-print(f"\nLoaded Level {level_num} ({difficulty})")
-print("Water Sort:", myGame.gameState())
-print("Is solved?:", myGame.isSolved())
