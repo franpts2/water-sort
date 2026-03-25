@@ -1,4 +1,4 @@
-from data.levels import GAME_LEVELS
+
 class Tube:
     def __init__(self, stColors):
         self.capacity = 4
@@ -32,8 +32,11 @@ class Board:
         return tuple(curStates)
     
     # returns true or false for board/level completion
-    def isSolved(self, level):
-        current = self.gameState()
-        goal = GAME_LEVELS[level].goal
-        return tuple(sorted(current)) == tuple(sorted(goal))
+    def isSolved(self):
+        for tube_state in self.gameState():
+            if len(tube_state) > 1:
+                # check if all colors in the tube are the same
+                if len(set(tube_state)) > 1:
+                    return False
+        return True
     
