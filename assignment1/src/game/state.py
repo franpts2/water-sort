@@ -10,6 +10,9 @@ class Tube:
     def tubeState(self):
         return tuple(self.content)
     
+    def isFull(self):
+        return len(self.content) == 0
+    
     @property
     def top(self):
         return self.content[-1] if self.content else None
