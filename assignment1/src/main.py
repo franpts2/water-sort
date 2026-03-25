@@ -1,5 +1,10 @@
-from data.levels import GAME_LEVELS
+from pathlib import Path
+from assignment1.src.game.levels import LevelParser
 from src.game.state import Board, Tube
+
+# Parse the level file
+_parser = LevelParser(Path(__file__).parent.parent / "data" / "level1.json")
+GAME_LEVELS = _parser.parse()
 
 #import pygame
 
@@ -17,11 +22,11 @@ def loadGame(level):
 #First Level load & Test if solved -> RETURNS FALSE
 myGame = loadGame(1)
 print("Water Sort:", myGame.gameState())
-print("Is solved?:", myGame.isSolved(1))
+print("Is solved?:", myGame.isSolved())
 #Test level -> RETURNS TRUE
 myTest = loadGame(2)
 print("Water Sort:", myTest.gameState())
-print("Is solved?:", myTest.isSolved(2))
+print("Is solved?:", myTest.isSolved())
 
 """
 pygame.init()
