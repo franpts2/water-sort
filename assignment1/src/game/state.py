@@ -9,6 +9,10 @@ class Tube:
     #returns tuple of tube -> (1,1,1,1)
     def tubeState(self):
         return tuple(self.content)
+    
+    @property
+    def top(self):
+        return self.content[-1] if self.content else None
 
 class Board:
     def __init__(self, stTubes):
