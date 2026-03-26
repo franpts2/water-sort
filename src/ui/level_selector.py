@@ -1,7 +1,7 @@
 import pygame
 from .colors import PURPLE, CREAM
 from pathlib import Path
-from ..constants import SCREEN_MID_X, BORDER_WIDTH
+from constants import SCREEN_MID_X, BORDER_WIDTH
 
 # Level Selector Screen
 LEVEL_BUTTON_WIDTH = 100
