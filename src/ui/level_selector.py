@@ -8,7 +8,8 @@ def setup_levels_screen(available_levels):
     
     # Font setup (after pygame is initialized)
     font_path = str(Path(__file__).parent.parent.parent / "data" / "fonts" / "SingleDay-Regular.ttf")
-    font = pygame.font.Font(font_path, 72)
+    font_size = 64
+    font = pygame.font.Font(font_path, font_size)
     
     level_buttons = {}
     level_button_text = {}
@@ -23,15 +24,21 @@ def setup_levels_screen(available_levels):
         x = start_x + (idx * spacing)
         level_buttons[level_num] = pygame.Rect(x, start_y, button_width, button_height)
         level_button_text[level_num] = font.render(str(level_num), True, CREAM)
+        
+    screen_mid_x = 640
     
     level_title = font.render(f"CHOOSE LEVEL:", True, CREAM)
-    level_title_rect = level_title.get_rect(center=(400, 100))
+    level_title_rect = level_title.get_rect(center=(screen_mid_x, 108))
     
     return level_buttons, level_button_text, level_title, level_title_rect
 
 
 def draw_levels_screen(screen, buttons, button_text, title, title_rect):
     screen.fill(PURPLE)
+    
+    # Draw CREAM border around screen
+    border_width = 5
+    pygame.draw.rect(screen, CREAM, screen.get_rect(), border_width)
     
     # Draw title
     screen.blit(title, title_rect)

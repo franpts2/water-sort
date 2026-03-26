@@ -32,8 +32,10 @@ def loadGame(level):
     return Board(myTubes)
 
 def main():
+    screen_size = (1280, 832)
+    
     # init screen and clock
-    screen = pygame.display.set_mode((800, 600))
+    screen = pygame.display.set_mode(screen_size)
     clock = pygame.time.Clock()
     
     # game state
