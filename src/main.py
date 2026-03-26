@@ -87,6 +87,7 @@ def main():
                 selected = handle_levels_input(event, level_buttons)
                 if selected:
                     level_num = selected
+                    print(f"Mode: {play_mode}, Level: {level_num}")
                     current_state = GameState.PLAYING
         
         # Draw current state
@@ -98,17 +99,6 @@ def main():
         
         elif current_state == GameState.PLAYING:
             # Load and display the game
-            selected_level = available_levels[level_num - 1]
-            selected_level_id = selected_level.id
-            start_data = selected_level.start
-            
-            print(f"Selected level: {level_num}")
-            print(f"Start: {start_data}")
-            
-            myGame = loadGame(selected_level_id)
-            print(f"\nLoaded Level {level_num}")
-            print("Water Sort:", myGame.gameState())
-            print("Is solved?:", myGame.isSolved())
             
             running = False
         

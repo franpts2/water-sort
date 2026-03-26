@@ -20,9 +20,12 @@ def setup_initial_screen():
     subtitle_rect = subtitle.get_rect(center=(SCREEN_MID_X, 536))
     
     # play mode buttons (AI and HUMAN)
-    button_width, button_height = 180, 80
-    ai_button = pygame.Rect(320 - button_width // 2, 638, button_width, button_height)
-    human_button = pygame.Rect(960 - button_width // 2, 638, button_width, button_height)
+    button_width, button_height = 345, 90
+    spacing = 35
+    total_width = button_width * 2 + spacing
+    x_modebtns, y_modebtns = (1280 - total_width) // 2, 618
+    ai_button = pygame.Rect(x_modebtns, y_modebtns, button_width, button_height)
+    human_button = pygame.Rect(x_modebtns + button_width + spacing, y_modebtns, button_width, button_height)
     
     ai_text = button_font.render("AI", True, PURPLE)
     ai_text_rect = ai_text.get_rect(center=ai_button.center)
@@ -32,8 +35,9 @@ def setup_initial_screen():
     
     # top right buttons (help and close)
     icon_button_size = 60
-    help_button = pygame.Rect(1280 - (128+40), 40, icon_button_size, icon_button_size)
-    close_button = pygame.Rect(1280 - (48+40), 40, icon_button_size, icon_button_size)
+    x_toprightbtns = 40
+    help_button = pygame.Rect(1280 - (128+60), x_toprightbtns, icon_button_size, icon_button_size)
+    close_button = pygame.Rect(1280 - (48+60), x_toprightbtns, icon_button_size, icon_button_size)
     
     help_text = icon_font.render("?", True, PURPLE)
     help_text_rect = help_text.get_rect(center=help_button.center)
@@ -71,7 +75,8 @@ def draw_initial_screen(screen, subtitle, subtitle_rect, buttons, button_texts):
     # all buttons
     for button_key, rect in buttons.items():
         if button_key != "close":  # Don't draw border for close button
-            pygame.draw.rect(screen, CREAM, rect, border_radius=20)
+            border_radius = 50 if button_key in ("ai", "human") else 20
+            pygame.draw.rect(screen, CREAM, rect, border_radius=border_radius)
         text, text_rect = button_texts[button_key]
         screen.blit(text, text_rect)
     
