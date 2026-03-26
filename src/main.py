@@ -4,6 +4,7 @@ from game.levels import LevelParser
 from game.state import Board, Tube
 from game_state import GameState
 from ui.level_selector import setup_levels_screen, draw_levels_screen, handle_levels_input
+from ui.initial_screen import setup_initial_screen, draw_initial_screen, handle_initial_screen_input
 
 '''
 from src.game.levels import LevelParser
@@ -19,6 +20,8 @@ pygame.init()
 _parser = LevelParser(Path(__file__).parent.parent / "data" / "levels.json")
 GAME_LEVELS = _parser.parse()
 
+SCREEN_SIZE = (1280, 832)
+SCREEN_MID_X = 640
 
 # returns a Board object (containing tubes)
 def loadGame(level):
@@ -31,25 +34,33 @@ def loadGame(level):
     
     return Board(myTubes)
 
-def main():
-    screen_size = (1280, 832)
-    
+def main():    
     # init screen and clock
-    screen = pygame.display.set_mode(screen_size)
+    screen = pygame.display.set_mode(SCREEN_SIZE)
     clock = pygame.time.Clock()
     
     # game state
-    current_state = GameState.LEVEL_SELECT
+    current_state = GameState.INITIAL_SCREEN
     level_num = None
     available_levels = list(GAME_LEVELS.values())
+    play_mode = None  # "ai" or "human"
     
-    # ui state for current page
+    # ui state for initial screen
+    initial_subtitle = None
+    initial_subtitle_rect = None
+    initial_buttons = None
+    initial_button_texts = None
+    
+    # ui state for level select screen
     level_buttons = None
     level_text = None
     level_title = None
     level_title_rect = None
     
-    # setup initial state
+    # setup initial screen
+    initial_subtitle, initial_subtitle_rect, initial_buttons, initial_button_texts = setup_initial_screen()
+    
+    # setup level select screen (will be initialized when needed)
     level_buttons, level_text, level_title, level_title_rect = setup_levels_screen(available_levels)
     
 
@@ -60,6 +71,17 @@ def main():
             if event.type == pygame.QUIT:
                 running = False
             
+            # Handle initial screen
+            elif current_state == GameState.INITIAL_SCREEN:
+                result = handle_initial_screen_input(event, initial_buttons)
+                if result == "ai" or result == "human":
+                    play_mode = result
+                    current_state = GameState.LEVEL_SELECT
+                elif result == "close":
+                    running = False
+                elif result == "help":
+                    pass  # show help dialog
+            
             # Handle level selection
             elif current_state == GameState.LEVEL_SELECT:
                 selected = handle_levels_input(event, level_buttons)
@@ -68,7 +90,10 @@ def main():
                     current_state = GameState.PLAYING
         
         # Draw current state
-        if current_state == GameState.LEVEL_SELECT:
+        if current_state == GameState.INITIAL_SCREEN:
+            draw_initial_screen(screen, initial_subtitle, initial_subtitle_rect, initial_buttons, initial_button_texts)
+        
+        elif current_state == GameState.LEVEL_SELECT:
             draw_levels_screen(screen, level_buttons, level_text, level_title, level_title_rect)
         
         elif current_state == GameState.PLAYING:
