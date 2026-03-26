@@ -12,27 +12,12 @@ from src.game_state import GameState
 from src.ui.level_selector import setup_levels_screen, draw_levels_screen, handle_levels_input
 '''
 
+# Initialize pygame
 pygame.init()
-
-
-# returns a Board object (containing tubes)
-def loadGame(level):
-    tupData = GAME_LEVELS[level].start
-
-    myTubes = []
-
-    for t in tupData:
-        myTubes.append(Tube(t))
-    
-    return Board(myTubes)
-
 
 # Parse the level file
 _parser = LevelParser(Path(__file__).parent.parent / "data" / "levels.json")
 GAME_LEVELS = _parser.parse()
-
-# Initialize pygame
-pygame.init()
 
 
 # returns a Board object (containing tubes)
@@ -54,7 +39,7 @@ def main():
     # game state
     current_state = GameState.LEVEL_SELECT
     level_num = None
-    available_levels = GAME_LEVELS.values()
+    available_levels = list(GAME_LEVELS.values())
     
     # ui state for current page
     level_buttons = None
