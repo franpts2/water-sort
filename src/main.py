@@ -3,6 +3,7 @@ import pygame
 from game.levels import LevelParser
 from game.state import Board, Tube
 from game_state import GameState
+from constants import SCREEN_SIZE
 from ui.level_selector import setup_levels_screen, draw_levels_screen, handle_levels_input
 from ui.initial_screen import setup_initial_screen, draw_initial_screen, handle_initial_screen_input
 
@@ -16,12 +17,8 @@ from src.ui.level_selector import setup_levels_screen, draw_levels_screen, handl
 # Initialize pygame
 pygame.init()
 
-# Parse the level file
 _parser = LevelParser(Path(__file__).parent.parent / "data" / "levels.json")
 GAME_LEVELS = _parser.parse()
-
-SCREEN_SIZE = (1280, 832)
-SCREEN_MID_X = 640
 
 # returns a Board object (containing tubes)
 def loadGame(level):

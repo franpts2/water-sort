@@ -1,8 +1,23 @@
 import pygame
 from .colors import PURPLE, CREAM
 from pathlib import Path
+from ..constants import SCREEN_MID_X, BORDER_WIDTH
 
-SCREEN_MID_X = 640 
+# Initial Screen
+LOGO_Y = 280
+SUBTITLE_Y = 536
+
+# Mode Buttons (AI and HUMAN)
+MODE_BUTTON_WIDTH = 345
+MODE_BUTTON_HEIGHT = 90
+MODE_BUTTON_SPACING = 35
+MODE_BUTTON_Y = 618
+MODE_BUTTON_BORDER_RADIUS = 50
+
+# Icon Buttons (Help and Close)
+ICON_BUTTON_SIZE = 60
+ICON_BUTTON_Y = 40
+ICON_BUTTON_BORDER_RADIUS = 20 
 
 def setup_initial_screen():
     pygame.display.set_caption("Water Sort")
@@ -13,7 +28,7 @@ def setup_initial_screen():
     # logo setup
     logo_path = str(Path(__file__).parent.parent.parent / "data" / "logo.png")
     logo = pygame.image.load(logo_path)
-    logo_rect = logo.get_rect(center=(SCREEN_MID_X, 280))
+    logo_rect = logo.get_rect(center=(SCREEN_MID_X, LOGO_Y))
     
     # button font
     button_font = pygame.font.Font(font_path, 48)
@@ -22,15 +37,13 @@ def setup_initial_screen():
     
     # subtitle
     subtitle = subtitle_font.render("PLAY AS:", True, CREAM)
-    subtitle_rect = subtitle.get_rect(center=(SCREEN_MID_X, 536))
+    subtitle_rect = subtitle.get_rect(center=(SCREEN_MID_X, SUBTITLE_Y))
     
     # play mode buttons (AI and HUMAN)
-    button_width, button_height = 345, 90
-    spacing = 35
-    total_width = button_width * 2 + spacing
-    x_modebtns, y_modebtns = (1280 - total_width) // 2, 618
-    ai_button = pygame.Rect(x_modebtns, y_modebtns, button_width, button_height)
-    human_button = pygame.Rect(x_modebtns + button_width + spacing, y_modebtns, button_width, button_height)
+    total_width = MODE_BUTTON_WIDTH * 2 + MODE_BUTTON_SPACING
+    x_modebtns = (1280 - total_width) // 2
+    ai_button = pygame.Rect(x_modebtns, MODE_BUTTON_Y, MODE_BUTTON_WIDTH, MODE_BUTTON_HEIGHT)
+    human_button = pygame.Rect(x_modebtns + MODE_BUTTON_WIDTH + MODE_BUTTON_SPACING, MODE_BUTTON_Y, MODE_BUTTON_WIDTH, MODE_BUTTON_HEIGHT)
     
     ai_text = button_font.render("AI", True, PURPLE)
     ai_text_rect = ai_text.get_rect(center=ai_button.center)
@@ -39,10 +52,8 @@ def setup_initial_screen():
     human_text_rect = human_text.get_rect(center=human_button.center)
     
     # top right buttons (help and close)
-    icon_button_size = 60
-    x_toprightbtns = 40
-    help_button = pygame.Rect(1280 - (128+60), x_toprightbtns, icon_button_size, icon_button_size)
-    close_button = pygame.Rect(1280 - (48+60), x_toprightbtns, icon_button_size, icon_button_size)
+    help_button = pygame.Rect(1280 - (128+ICON_BUTTON_SIZE), ICON_BUTTON_Y, ICON_BUTTON_SIZE, ICON_BUTTON_SIZE)
+    close_button = pygame.Rect(1280 - (48+ICON_BUTTON_SIZE), ICON_BUTTON_Y, ICON_BUTTON_SIZE, ICON_BUTTON_SIZE)
     
     help_text = icon_font.render("?", True, PURPLE)
     help_text_rect = help_text.get_rect(center=help_button.center)
@@ -71,8 +82,7 @@ def draw_initial_screen(screen, subtitle, subtitle_rect, buttons, button_texts, 
     screen.fill(PURPLE)
     
     # border around screen
-    border_width = 5
-    pygame.draw.rect(screen, CREAM, screen.get_rect(), border_width)
+    pygame.draw.rect(screen, CREAM, screen.get_rect(), BORDER_WIDTH)
     
     # logo
     screen.blit(logo, logo_rect)
@@ -83,7 +93,7 @@ def draw_initial_screen(screen, subtitle, subtitle_rect, buttons, button_texts, 
     # all buttons
     for button_key, rect in buttons.items():
         if button_key != "close":  # Don't draw border for close button
-            border_radius = 50 if button_key in ("ai", "human") else 20
+            border_radius = MODE_BUTTON_BORDER_RADIUS if button_key in ("ai", "human") else ICON_BUTTON_BORDER_RADIUS
             pygame.draw.rect(screen, CREAM, rect, border_radius=border_radius)
         text, text_rect = button_texts[button_key]
         screen.blit(text, text_rect)
