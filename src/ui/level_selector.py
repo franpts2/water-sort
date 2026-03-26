@@ -1,8 +1,8 @@
 import pygame
 
 
-def setup_levels_screen(available_levels, difficulty):
-    pygame.display.set_caption(f"Water Sort - Select Level ({difficulty})")
+def setup_levels_screen(available_levels):
+    pygame.display.set_caption(f"Water Sort - Select Level")
     
     level_buttons = {}
     level_button_text = {}
@@ -20,7 +20,7 @@ def setup_levels_screen(available_levels, difficulty):
         level_button_text[level_num] = font.render(str(level_num), True, (255, 255, 255))
     
     title_font = pygame.font.Font(None, 48)
-    level_title = title_font.render(f"Select Level ({difficulty})", True, (0, 0, 0))
+    level_title = title_font.render(f"Select Level", True, (0, 0, 0))
     level_title_rect = level_title.get_rect(center=(400, 100))
     
     return level_buttons, level_button_text, level_title, level_title_rect
