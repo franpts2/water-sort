@@ -13,7 +13,7 @@ def setup_initial_screen():
     # logo setup
     logo_path = str(Path(__file__).parent.parent.parent / "data" / "logo.png")
     logo = pygame.image.load(logo_path)
-    logo_rect = logo.get_rect(center=(640, 280))
+    logo_rect = logo.get_rect(center=(SCREEN_MID_X, 280))
     
     # button font
     button_font = pygame.font.Font(font_path, 48)
