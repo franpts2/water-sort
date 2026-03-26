@@ -50,6 +50,8 @@ def main():
     initial_subtitle_rect = None
     initial_buttons = None
     initial_button_texts = None
+    initial_logo = None
+    initial_logo_rect = None
     
     # ui state for level select screen
     level_buttons = None
@@ -58,7 +60,7 @@ def main():
     level_title_rect = None
     
     # setup initial screen
-    initial_subtitle, initial_subtitle_rect, initial_buttons, initial_button_texts = setup_initial_screen()
+    initial_subtitle, initial_subtitle_rect, initial_buttons, initial_button_texts, initial_logo, initial_logo_rect = setup_initial_screen()
     
     # setup level select screen (will be initialized when needed)
     level_buttons, level_text, level_title, level_title_rect = setup_levels_screen(available_levels)
@@ -92,7 +94,7 @@ def main():
         
         # Draw current state
         if current_state == GameState.INITIAL_SCREEN:
-            draw_initial_screen(screen, initial_subtitle, initial_subtitle_rect, initial_buttons, initial_button_texts)
+            draw_initial_screen(screen, initial_subtitle, initial_subtitle_rect, initial_buttons, initial_button_texts, initial_logo, initial_logo_rect)
         
         elif current_state == GameState.LEVEL_SELECT:
             draw_levels_screen(screen, level_buttons, level_text, level_title, level_title_rect)

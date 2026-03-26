@@ -10,6 +10,11 @@ def setup_initial_screen():
     # font setup (after pygame is initialized)
     font_path = str(Path(__file__).parent.parent.parent / "data" / "fonts" / "SingleDay-Regular.ttf")
     
+    # logo setup
+    logo_path = str(Path(__file__).parent.parent.parent / "data" / "logo.png")
+    logo = pygame.image.load(logo_path)
+    logo_rect = logo.get_rect(center=(640, 280))
+    
     # button font
     button_font = pygame.font.Font(font_path, 48)
     subtitle_font = pygame.font.Font(font_path, 56)
@@ -59,15 +64,18 @@ def setup_initial_screen():
         "close": (close_text, close_text_rect)
     }
     
-    return subtitle, subtitle_rect, buttons, button_texts
+    return subtitle, subtitle_rect, buttons, button_texts, logo, logo_rect
 
 
-def draw_initial_screen(screen, subtitle, subtitle_rect, buttons, button_texts):
+def draw_initial_screen(screen, subtitle, subtitle_rect, buttons, button_texts, logo, logo_rect):
     screen.fill(PURPLE)
     
     # border around screen
     border_width = 5
     pygame.draw.rect(screen, CREAM, screen.get_rect(), border_width)
+    
+    # logo
+    screen.blit(logo, logo_rect)
     
     # subtitle
     screen.blit(subtitle, subtitle_rect)
