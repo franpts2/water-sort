@@ -14,15 +14,19 @@ def setup_levels_screen(available_levels):
     level_buttons = {}
     level_button_text = {}
     
-    # Create level buttons dynamically
+    # Create level buttons in 3 rows x 5 columns
     button_width, button_height = 100, 60
-    start_x, start_y = 50, 250
-    spacing = 120
+    start_x, start_y = 200, 200
+    spacing = 200
+    vertical_spacing = 120
     
     for idx, _ in enumerate(available_levels):
         level_num = idx + 1
-        x = start_x + (idx * spacing)
-        level_buttons[level_num] = pygame.Rect(x, start_y, button_width, button_height)
+        col = idx % 5
+        row = idx // 5
+        x = start_x + (col * spacing)
+        y = start_y + (row * vertical_spacing)
+        level_buttons[level_num] = pygame.Rect(x, y, button_width, button_height)
         level_button_text[level_num] = font.render(str(level_num), True, CREAM)
         
     screen_mid_x = 640
