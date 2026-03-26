@@ -1,4 +1,5 @@
 import pygame
+from .colors import PURPLE
 
 
 def setup_levels_screen(available_levels):
@@ -27,7 +28,7 @@ def setup_levels_screen(available_levels):
 
 
 def draw_levels_screen(screen, buttons, button_text, title, title_rect):
-    screen.fill((245, 173, 100))
+    screen.fill(PURPLE)
     
     # Draw title
     screen.blit(title, title_rect)
