@@ -7,13 +7,6 @@ from constants import SCREEN_SIZE
 from ui.level_selector import setup_levels_screen, draw_levels_screen, handle_levels_input
 from ui.initial_screen import setup_initial_screen, draw_initial_screen, handle_initial_screen_input
 
-'''
-from src.game.levels import LevelParser
-from src.game.state import Board, Tube
-from src.game_state import GameState
-from src.ui.level_selector import setup_levels_screen, draw_levels_screen, handle_levels_input
-'''
-
 # Initialize pygame
 pygame.init()
 

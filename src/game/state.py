@@ -11,7 +11,7 @@ class Tube:
         return tuple(self.content)
     
     def isFull(self):
-        return len(self.content) == 0
+        return len(self.content) == self.capacity
     
     @property
     def top(self):
