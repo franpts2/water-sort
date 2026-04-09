@@ -2,10 +2,12 @@ from pathlib import Path
 import pygame
 from game.levels import LevelParser
 from game.state import Board, Tube
+from game.moves import pour
 from game_state import GameState
 from constants import SCREEN_SIZE
 from ui.level_selector import setup_levels_screen, draw_levels_screen, handle_levels_input
 from ui.initial_screen import setup_initial_screen, draw_initial_screen, handle_initial_screen_input
+from ai.dfs import dfs_solve
 
 # Initialize pygame
 pygame.init()
@@ -49,6 +51,11 @@ def main():
     level_title = None
     level_title_rect = None
     
+    # game state for PLAYING
+    board = None
+    solution = None
+    move_index = 0
+    
     # setup initial screen
     initial_subtitle, initial_subtitle_rect, initial_buttons, initial_button_texts, initial_logo, initial_logo_rect = setup_initial_screen()
     
@@ -91,6 +98,29 @@ def main():
         
         elif current_state == GameState.PLAYING:
             # Load and display the game
+            if board is None:
+                board = loadGame(level_num)
+                
+                if play_mode == "ai":
+                    print(f"Solving level {level_num} with DFS...")
+                    solution = dfs_solve(board)
+                    
+                    if solution:
+                        print(f"Solution found in {len(solution)} moves!")
+                        for idx, (source, dest) in enumerate(solution, 1):
+                            print(f"  Move {idx}: Tube {source} → Tube {dest}")
+                    else:
+                        print("No solution found!")
+            
+            # execute AI solution if available
+            if play_mode == "ai" and solution and move_index < len(solution):
+                source_idx, dest_idx = solution[move_index]
+                pour(board.tubes[source_idx], board.tubes[dest_idx])
+                move_index += 1
+                
+                if board.isSolved():
+                    print("Puzzle solved!")
+                    running = False
             
             running = False
         
