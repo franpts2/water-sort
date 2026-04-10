@@ -11,6 +11,9 @@ from ui.algorithm_selector import setup_algorithm_screen, draw_algorithm_screen,
 from ui.heuristic_selector import setup_heuristic_screen, draw_heuristic_screen, handle_heuristic_input
 from ui.heuristics_info import setup_heuristics_info_screen, draw_heuristics_info_screen, handle_heuristics_info_input
 from ai.dfs import dfs_solve
+from ai.a_star import a_star_solve
+from ai.weighted_a_star import weighted_a_star_solve
+from ai.heuristics import calc_heuristic_simple, calc_heuristic_advanced
 
 # Initialize pygame
 pygame.init()
@@ -40,7 +43,8 @@ def main():
     available_levels = list(GAME_LEVELS.values())
     play_mode = None  # "ai" or "human"
     algorithm = None  # Selected algorithm
-    heuristic = None  # Selected heuristic
+    heuristic = None  # Selected heuristic ("SIMPLE" or "ADVANCED")
+    heuristic_function = None  # The actual heuristic function to use
 
     board = None
     solution = None
@@ -139,6 +143,10 @@ def main():
                     current_state = GameState.HEURISTICS_INFO
                 elif selected_heuristic:
                     heuristic = selected_heuristic
+                    if heuristic == "SIMPLE":
+                        heuristic_function = calc_heuristic_simple
+                    elif heuristic == "ADVANCED":
+                        heuristic_function = calc_heuristic_advanced
                     print(f"Mode: {play_mode}, Algorithm: {algorithm}, Heuristic: {heuristic}, Level: {level_num}")
                     current_state = GameState.PLAYING
             
@@ -170,8 +178,18 @@ def main():
                 board = loadGame(level_num)
                 
                 if play_mode == "ai":
-                    print(f"Solving level {level_num} with DFS...")
-                    solution = dfs_solve(board)
+                    if algorithm == "DFS":
+                        print(f"Solving level {level_num} with DFS...")
+                        solution = dfs_solve(board)
+                    elif algorithm == "A*":
+                        print(f"Solving level {level_num} with A* (Heuristic: {heuristic})...")
+                        solution = a_star_solve(board, heuristic_function)
+                    elif algorithm == "WEIGHTED A*":
+                        print(f"Solving level {level_num} with Weighted A* (Heuristic: {heuristic})...")
+                        solution = weighted_a_star_solve(board, heuristic_function)
+                    else:
+                        print(f"Algorithm {algorithm} not implemented yet")
+                        solution = None
                     
                     if solution:
                         print(f"Solution found in {len(solution)} moves!")
