@@ -1,6 +1,26 @@
 import pygame
 from .colors import PURPLE, CREAM
-from constants import BORDER_WIDTH
+from constants import BORDER_WIDTH, FONT_PATH, SCREEN_WIDTH
+
+ICON_BUTTON_SIZE = 60
+ICON_BUTTON_Y = 40
+ICON_BUTTON_BORDER_RADIUS = 20
+
+
+def create_help_button(spacing_from_right=30):
+    """
+    Create a help button at the top right of the screen.
+    
+    Args:
+        spacing_from_right: distance from the right edge of the screen
+    
+    Returns:
+        tuple: (button_rect, button_text)
+    """
+    icon_font = pygame.font.Font(FONT_PATH, 48)
+    help_button = pygame.Rect(SCREEN_WIDTH - ICON_BUTTON_SIZE - spacing_from_right, ICON_BUTTON_Y, ICON_BUTTON_SIZE, ICON_BUTTON_SIZE)
+    help_text = icon_font.render("?", True, PURPLE)
+    return help_button, help_text
 
 
 def draw_ui_screen(screen, title, title_rect, buttons, button_texts, 
