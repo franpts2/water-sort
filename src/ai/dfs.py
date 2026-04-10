@@ -1,4 +1,3 @@
-from collections import deque
 from copy import deepcopy
 from typing import List, Tuple, Optional
 

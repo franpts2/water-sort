@@ -1,6 +1,7 @@
 import pygame
 from .colors import PURPLE, CREAM
-from constants import FONT_PATH, SCREEN_MID_X, BORDER_WIDTH, MENU_TITLE_Y
+from .screens_utils import draw_ui_screen, handle_button_input, format_button_texts
+from constants import FONT_PATH, SCREEN_WIDTH, SCREEN_MID_X, MENU_TITLE_Y
 
 ALGORITHM_BUTTON_WIDTH = 280
 ALGORITHM_BUTTON_HEIGHT = 80
@@ -51,7 +52,7 @@ def setup_algorithm_screen():
     
     # calculate starting x for first two rows (2 buttons per row)
     two_col_width = ALGORITHM_BUTTON_WIDTH * 2 + ALGORITHM_BUTTON_SPACING
-    start_x_two_cols = (1280 - two_col_width) // 2
+    start_x_two_cols = (SCREEN_WIDTH - two_col_width) // 2
     
     start_y = 200
     
@@ -77,30 +78,9 @@ def setup_algorithm_screen():
 
 
 def draw_algorithm_screen(screen, buttons, button_text, title, title_rect):
-    screen.fill(PURPLE)
-    
-    # draw border
-    pygame.draw.rect(screen, CREAM, screen.get_rect(), BORDER_WIDTH)
-    
-    # draw title
-    screen.blit(title, title_rect)
-    
-    # draw buttons
-    for algo, rect in buttons.items():
-        pygame.draw.rect(screen, CREAM, rect, border_radius=40)
-        
-        # Center text in button (handle multi-line text)
-        text = button_text[algo]
-        text_rect = text.get_rect(center=rect.center)
-        screen.blit(text, text_rect)
-    
-    pygame.display.flip()
+    button_texts = format_button_texts(button_text, buttons)
+    draw_ui_screen(screen, title, title_rect, buttons, button_texts, border_radius=40)
 
 
 def handle_algorithm_input(event, buttons):
-    if event.type == pygame.MOUSEBUTTONDOWN:
-        mouse_pos = event.pos
-        for algo, rect in buttons.items():
-            if rect.collidepoint(mouse_pos):
-                return algo
-    return None
+    return handle_button_input(event, buttons)
