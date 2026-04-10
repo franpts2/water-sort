@@ -1,7 +1,8 @@
 import pygame
 from .colors import PURPLE, CREAM
+from .screens_utils import draw_ui_screen, handle_button_input
 from pathlib import Path
-from constants import FONT_PATH, SCREEN_WIDTH, SCREEN_MID_X, BORDER_WIDTH
+from constants import FONT_PATH, SCREEN_WIDTH, SCREEN_MID_X
 
 # Initial Screen
 LOGO_Y = 280
@@ -76,37 +77,13 @@ def setup_initial_screen():
 
 
 def draw_initial_screen(screen, subtitle, subtitle_rect, buttons, button_texts, logo, logo_rect):
-    screen.fill(PURPLE)
+    def get_border_radius(button_key):
+        return MODE_BUTTON_BORDER_RADIUS if button_key in ("ai", "human") else ICON_BUTTON_BORDER_RADIUS
     
-    # border around screen
-    pygame.draw.rect(screen, CREAM, screen.get_rect(), BORDER_WIDTH)
-    
-    # logo
-    screen.blit(logo, logo_rect)
-    
-    # subtitle
-    screen.blit(subtitle, subtitle_rect)
-    
-    # all buttons
-    for button_key, rect in buttons.items():
-        if button_key != "close":  # Don't draw border for close button
-            border_radius = MODE_BUTTON_BORDER_RADIUS if button_key in ("ai", "human") else ICON_BUTTON_BORDER_RADIUS
-            pygame.draw.rect(screen, CREAM, rect, border_radius=border_radius)
-        text, text_rect = button_texts[button_key]
-        screen.blit(text, text_rect)
-    
-    pygame.display.flip()
+    extra_elements = [(logo, logo_rect), (subtitle, subtitle_rect)]
+    draw_ui_screen(screen, subtitle, subtitle_rect, buttons, button_texts, 
+                   extra_elements, border_radius=get_border_radius)
 
 
 def handle_initial_screen_input(event, buttons):
-    if event.type == pygame.MOUSEBUTTONDOWN:
-        mouse_pos = event.pos
-        if buttons["ai"].collidepoint(mouse_pos):
-            return "ai"
-        elif buttons["human"].collidepoint(mouse_pos):
-            return "human"
-        elif buttons["help"].collidepoint(mouse_pos):
-            return "help"
-        elif buttons["close"].collidepoint(mouse_pos):
-            return "close"
-    return None
+    return handle_button_input(event, buttons)

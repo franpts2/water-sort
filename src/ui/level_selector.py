@@ -1,7 +1,8 @@
 import pygame
 from .colors import PURPLE, CREAM
+from .screens_utils import draw_ui_screen, handle_button_input, format_button_texts
 from pathlib import Path
-from constants import FONT_PATH, SCREEN_MID_X, BORDER_WIDTH, MENU_TITLE_Y
+from constants import FONT_PATH, SCREEN_MID_X, MENU_TITLE_Y
 
 # Level Selector Screen
 LEVEL_BUTTON_WIDTH = 100
@@ -37,27 +38,9 @@ def setup_levels_screen(available_levels):
 
 
 def draw_levels_screen(screen, buttons, button_text, title, title_rect):
-    screen.fill(PURPLE)
-    
-    # Draw CREAM border around screen
-    pygame.draw.rect(screen, CREAM, screen.get_rect(), BORDER_WIDTH)
-    
-    # Draw title
-    screen.blit(title, title_rect)
-    
-    # Draw buttons
-    for level_num, rect in buttons.items():
-        pygame.draw.rect(screen, CREAM, rect, border_radius=20)
-        text_rect = button_text[level_num].get_rect(center=rect.center)
-        screen.blit(button_text[level_num], text_rect)
-    
-    pygame.display.flip()
+    button_texts = format_button_texts(button_text, buttons)
+    draw_ui_screen(screen, title, title_rect, buttons, button_texts, border_radius=20)
 
 
 def handle_levels_input(event, buttons):
-    if event.type == pygame.MOUSEBUTTONDOWN:
-        mouse_pos = event.pos
-        for level_num, rect in buttons.items():
-            if rect.collidepoint(mouse_pos):
-                return level_num
-    return None
+    return handle_button_input(event, buttons)
