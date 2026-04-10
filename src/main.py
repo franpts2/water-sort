@@ -7,6 +7,7 @@ from game_state import GameState
 from constants import SCREEN_SIZE
 from ui.level_selector import setup_levels_screen, draw_levels_screen, handle_levels_input
 from ui.initial_screen import setup_initial_screen, draw_initial_screen, handle_initial_screen_input
+from ui.algorithm_selector import setup_algorithm_screen, draw_algorithm_screen, handle_algorithm_input
 from ai.dfs import dfs_solve
 
 # Initialize pygame
@@ -36,8 +37,13 @@ def main():
     level_num = None
     available_levels = list(GAME_LEVELS.values())
     play_mode = None  # "ai" or "human"
+    algorithm = None  # Selected algorithm
+
+    board = None
+    solution = None
+    move_index = 0
     
-    # ui state for initial screen
+    # ui states
     initial_subtitle = None
     initial_subtitle_rect = None
     initial_buttons = None
@@ -45,23 +51,20 @@ def main():
     initial_logo = None
     initial_logo_rect = None
     
-    # ui state for level select screen
+    algorithm_buttons = None
+    algorithm_button_text = None
+    algorithm_title = None
+    algorithm_title_rect = None
+    
     level_buttons = None
     level_text = None
     level_title = None
     level_title_rect = None
     
-    # game state for PLAYING
-    board = None
-    solution = None
-    move_index = 0
-    
-    # setup initial screen
+    # setup screens
     initial_subtitle, initial_subtitle_rect, initial_buttons, initial_button_texts, initial_logo, initial_logo_rect = setup_initial_screen()
-    
-    # setup level select screen (will be initialized when needed)
+    algorithm_buttons, algorithm_button_text, algorithm_title, algorithm_title_rect = setup_algorithm_screen()
     level_buttons, level_text, level_title, level_title_rect = setup_levels_screen(available_levels)
-    
 
     running = True
     while running:
@@ -86,7 +89,18 @@ def main():
                 selected = handle_levels_input(event, level_buttons)
                 if selected:
                     level_num = selected
-                    print(f"Mode: {play_mode}, Level: {level_num}")
+                    if play_mode == "ai":
+                        current_state = GameState.ALGORITHM_SELECT
+                    else:
+                        print(f"Mode: {play_mode}, Level: {level_num}")
+                        current_state = GameState.PLAYING
+            
+            # Handle algorithm selection
+            elif current_state == GameState.ALGORITHM_SELECT:
+                selected_algo = handle_algorithm_input(event, algorithm_buttons)
+                if selected_algo:
+                    algorithm = selected_algo
+                    print(f"Mode: {play_mode}, Algorithm: {algorithm}, Level: {level_num}")
                     current_state = GameState.PLAYING
         
         # Draw current state
@@ -95,6 +109,9 @@ def main():
         
         elif current_state == GameState.LEVEL_SELECT:
             draw_levels_screen(screen, level_buttons, level_text, level_title, level_title_rect)
+        
+        elif current_state == GameState.ALGORITHM_SELECT:
+            draw_algorithm_screen(screen, algorithm_buttons, algorithm_button_text, algorithm_title, algorithm_title_rect)
         
         elif current_state == GameState.PLAYING:
             # Load and display the game
