@@ -1,13 +1,12 @@
 from copy import deepcopy
-from typing import List, Tuple, Optional
+from typing import List, Tuple, Optional, Callable
 import heapq
 
 from game.state import Board
 from game.moves import validMove, pour
-from ai.heuristics import calc_heuristic_simple
 
 
-def a_star_solve(initial_board: Board) -> Optional[List[Tuple[int, int]]]:
+def a_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> Optional[List[Tuple[int, int]]]:
     
     def board_state_to_tuple(board: Board) -> tuple:
         return board.gameState()
@@ -17,7 +16,7 @@ def a_star_solve(initial_board: Board) -> Optional[List[Tuple[int, int]]]:
     open_set = []
     counter = 0     #ensures FIFO for equal f_scores
     
-    initial_h = calc_heuristic_simple(initial_board)
+    initial_h = heuristic(initial_board)
     heapq.heappush(open_set, (initial_h, counter, initial_board, []))
     counter += 1
     
@@ -54,7 +53,7 @@ def a_star_solve(initial_board: Board) -> Optional[List[Tuple[int, int]]]:
                 
                 new_path = path + [(source_i, dest_i)]
                 g = len(new_path) # cost = n moves
-                h = calc_heuristic_simple(new_board)
+                h = heuristic(new_board)
                 f = g + h
                 
                 new_state = board_state_to_tuple(new_board)
