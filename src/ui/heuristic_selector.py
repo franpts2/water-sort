@@ -32,7 +32,7 @@ def setup_heuristic_screen():
     
     # create title
     title = title_font.render("CHOOSE HEURISTIC FOR ALGORITHM:", True, CREAM)
-    title_rect = title.get_rect(center=(SCREEN_MID_X, MENU_TITLE_Y))
+    title_rect = title.get_rect(center=(SCREEN_MID_X, 183))
     
     # create help button (top right)
     help_button, help_text = create_help_button(spacing_from_right=48)
@@ -52,7 +52,7 @@ def setup_heuristic_screen():
     max_formula_width = max(formula_widths.values())
     total_width = HEURISTIC_BUTTON_WIDTH + 60 + max_formula_width
     start_x = (SCREEN_WIDTH - total_width) // 2
-    start_y = 280
+    start_y = 326
     
     for idx, heuristic in enumerate(HEURISTICS):
         y = start_y + (idx * (HEURISTIC_BUTTON_HEIGHT + HEURISTIC_BUTTON_SPACING))
