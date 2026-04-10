@@ -85,6 +85,9 @@ def setup_heuristics_info_screen():
 def draw_heuristics_info_screen(screen, buttons, button_texts, sections, title, title_rect):
     screen.fill(PURPLE)
     
+    # draw border
+    pygame.draw.rect(screen, CREAM, screen.get_rect(), BORDER_WIDTH)
+    
     # draw title
     screen.blit(title, title_rect)
     
