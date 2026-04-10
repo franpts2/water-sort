@@ -1,6 +1,6 @@
 import pygame
 from .colors import PURPLE, CREAM
-from constants import FONT_PATH, SCREEN_MID_X, BORDER_WIDTH, MENU_TITLE_Y
+from constants import FONT_PATH, SCREEN_WIDTH, SCREEN_MID_X, BORDER_WIDTH, MENU_TITLE_Y
 
 ALGORITHM_BUTTON_WIDTH = 280
 ALGORITHM_BUTTON_HEIGHT = 80
@@ -51,7 +51,7 @@ def setup_algorithm_screen():
     
     # calculate starting x for first two rows (2 buttons per row)
     two_col_width = ALGORITHM_BUTTON_WIDTH * 2 + ALGORITHM_BUTTON_SPACING
-    start_x_two_cols = (1280 - two_col_width) // 2
+    start_x_two_cols = (SCREEN_WIDTH - two_col_width) // 2
     
     start_y = 200
     

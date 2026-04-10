@@ -1,7 +1,7 @@
 import pygame
 from .colors import PURPLE, CREAM
 from pathlib import Path
-from constants import FONT_PATH, SCREEN_MID_X, BORDER_WIDTH
+from constants import FONT_PATH, SCREEN_WIDTH, SCREEN_MID_X, BORDER_WIDTH
 
 # Initial Screen
 LOGO_Y = 280
@@ -38,7 +38,7 @@ def setup_initial_screen():
     
     # play mode buttons (AI and HUMAN)
     total_width = MODE_BUTTON_WIDTH * 2 + MODE_BUTTON_SPACING
-    x_modebtns = (1280 - total_width) // 2
+    x_modebtns = (SCREEN_WIDTH - total_width) // 2
     ai_button = pygame.Rect(x_modebtns, MODE_BUTTON_Y, MODE_BUTTON_WIDTH, MODE_BUTTON_HEIGHT)
     human_button = pygame.Rect(x_modebtns + MODE_BUTTON_WIDTH + MODE_BUTTON_SPACING, MODE_BUTTON_Y, MODE_BUTTON_WIDTH, MODE_BUTTON_HEIGHT)
     
@@ -49,8 +49,8 @@ def setup_initial_screen():
     human_text_rect = human_text.get_rect(center=human_button.center)
     
     # top right buttons (help and close)
-    help_button = pygame.Rect(1280 - (128+ICON_BUTTON_SIZE), ICON_BUTTON_Y, ICON_BUTTON_SIZE, ICON_BUTTON_SIZE)
-    close_button = pygame.Rect(1280 - (48+ICON_BUTTON_SIZE), ICON_BUTTON_Y, ICON_BUTTON_SIZE, ICON_BUTTON_SIZE)
+    help_button = pygame.Rect(SCREEN_WIDTH - (128+ICON_BUTTON_SIZE), ICON_BUTTON_Y, ICON_BUTTON_SIZE, ICON_BUTTON_SIZE)
+    close_button = pygame.Rect(SCREEN_WIDTH - (48+ICON_BUTTON_SIZE), ICON_BUTTON_Y, ICON_BUTTON_SIZE, ICON_BUTTON_SIZE)
     
     help_text = icon_font.render("?", True, PURPLE)
     help_text_rect = help_text.get_rect(center=help_button.center)
