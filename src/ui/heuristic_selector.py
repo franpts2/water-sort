@@ -1,6 +1,6 @@
 import pygame
 from .colors import PURPLE, CREAM
-from .screens_utils import handle_button_input, format_button_texts, create_help_button, ICON_BUTTON_BORDER_RADIUS
+from .screens_utils import handle_button_input, format_button_texts, create_help_button, create_back_button, ICON_BUTTON_BORDER_RADIUS
 from constants import FONT_PATH, SCREEN_WIDTH, SCREEN_MID_X, MENU_TITLE_Y, BORDER_WIDTH
 
 HEURISTIC_BUTTON_WIDTH = 280
@@ -33,6 +33,11 @@ def setup_heuristic_screen():
     # create title
     title = title_font.render("CHOOSE HEURISTIC FOR ALGORITHM:", True, CREAM)
     title_rect = title.get_rect(center=(SCREEN_MID_X, 183))
+    
+    # create back button (top left)
+    back_button, back_text = create_back_button(spacing_from_left=30)
+    heuristic_buttons["back"] = back_button
+    heuristic_button_text["back"] = back_text
     
     # create help button (top right)
     help_button, help_text = create_help_button(spacing_from_right=48)
@@ -106,8 +111,11 @@ def draw_heuristic_screen(screen, buttons, button_text, formula_texts, title, ti
     # draw buttons
     for button_key, rect in buttons.items():
         if button_key == "help":
-            # draw help button
+            # draw help button with border
             pygame.draw.rect(screen, CREAM, rect, border_radius=ICON_BUTTON_BORDER_RADIUS)
+        elif button_key == "back":
+            # draw back button without border
+            pass
         else:
             # draw heuristic buttons
             pygame.draw.rect(screen, CREAM, rect, border_radius=40)
@@ -124,4 +132,7 @@ def draw_heuristic_screen(screen, buttons, button_text, formula_texts, title, ti
 
 
 def handle_heuristic_input(event, buttons):
-    return handle_button_input(event, buttons)
+    result = handle_button_input(event, buttons)
+    if result in ("back", "help"):
+        return result
+    return result

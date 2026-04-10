@@ -96,7 +96,9 @@ def main():
             # Handle level selection
             elif current_state == GameState.LEVEL_SELECT:
                 selected = handle_levels_input(event, level_buttons)
-                if selected:
+                if selected == "back":
+                    current_state = GameState.INITIAL_SCREEN
+                elif selected:
                     level_num = selected
                     if play_mode == "ai":
                         current_state = GameState.ALGORITHM_SELECT
@@ -107,7 +109,9 @@ def main():
             # Handle algorithm selection
             elif current_state == GameState.ALGORITHM_SELECT:
                 selected_algo = handle_algorithm_input(event, algorithm_buttons)
-                if selected_algo:
+                if selected_algo == "back":
+                    current_state = GameState.LEVEL_SELECT
+                elif selected_algo:
                     algorithm = selected_algo
                     # Check if algorithm requires a heuristic
                     if algorithm in ("GREEDY", "A*", "WEIGHTED A*"):
@@ -119,7 +123,9 @@ def main():
             # Handle heuristic selection
             elif current_state == GameState.HEURISTIC_SELECT:
                 selected_heuristic = handle_heuristic_input(event, heuristic_buttons)
-                if selected_heuristic:
+                if selected_heuristic == "back":
+                    current_state = GameState.ALGORITHM_SELECT
+                elif selected_heuristic:
                     heuristic = selected_heuristic
                     print(f"Mode: {play_mode}, Algorithm: {algorithm}, Heuristic: {heuristic}, Level: {level_num}")
                     current_state = GameState.PLAYING
