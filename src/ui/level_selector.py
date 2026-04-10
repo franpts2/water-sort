@@ -1,21 +1,19 @@
 import pygame
 from .colors import PURPLE, CREAM
 from pathlib import Path
-from constants import SCREEN_MID_X, BORDER_WIDTH
+from constants import FONT_PATH, SCREEN_MID_X, BORDER_WIDTH, MENU_TITLE_Y
 
 # Level Selector Screen
 LEVEL_BUTTON_WIDTH = 100
 LEVEL_BUTTON_HEIGHT = 100
 LEVEL_BUTTON_SPACING = 166  # button_width (100) + actual spacing (66)
-LEVEL_TITLE_Y = 108
 
 def setup_levels_screen(available_levels):
     pygame.display.set_caption(f"Water Sort")
     
     # font setup
-    font_path = str(Path(__file__).parent.parent.parent / "data" / "fonts" / "SingleDay-Regular.ttf")
     font_size = 64
-    font = pygame.font.Font(font_path, font_size)
+    font = pygame.font.Font(FONT_PATH, font_size)
     
     level_buttons = {}
     level_button_text = {}
@@ -33,7 +31,7 @@ def setup_levels_screen(available_levels):
         level_button_text[level_num] = font.render(str(level_num), True, PURPLE)
     
     level_title = font.render(f"CHOOSE LEVEL:", True, CREAM)
-    level_title_rect = level_title.get_rect(center=(SCREEN_MID_X, LEVEL_TITLE_Y))
+    level_title_rect = level_title.get_rect(center=(SCREEN_MID_X, MENU_TITLE_Y))
     
     return level_buttons, level_button_text, level_title, level_title_rect
 

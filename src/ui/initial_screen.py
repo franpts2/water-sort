@@ -1,7 +1,7 @@
 import pygame
 from .colors import PURPLE, CREAM
 from pathlib import Path
-from constants import SCREEN_MID_X, BORDER_WIDTH
+from constants import FONT_PATH, SCREEN_MID_X, BORDER_WIDTH
 
 # Initial Screen
 LOGO_Y = 280
@@ -22,18 +22,15 @@ ICON_BUTTON_BORDER_RADIUS = 20
 def setup_initial_screen():
     pygame.display.set_caption("Water Sort")
     
-    # font setup (after pygame is initialized)
-    font_path = str(Path(__file__).parent.parent.parent / "data" / "fonts" / "SingleDay-Regular.ttf")
-    
     # logo setup
     logo_path = str(Path(__file__).parent.parent.parent / "data" / "logo.png")
     logo = pygame.image.load(logo_path)
     logo_rect = logo.get_rect(center=(SCREEN_MID_X, LOGO_Y))
     
     # button font
-    button_font = pygame.font.Font(font_path, 48)
-    subtitle_font = pygame.font.Font(font_path, 56)
-    icon_font = pygame.font.Font(font_path, 48)
+    button_font = pygame.font.Font(FONT_PATH, 48)
+    subtitle_font = pygame.font.Font(FONT_PATH, 56)
+    icon_font = pygame.font.Font(FONT_PATH, 48)
     
     # subtitle
     subtitle = subtitle_font.render("PLAY AS:", True, CREAM)
