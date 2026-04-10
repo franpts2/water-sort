@@ -9,6 +9,7 @@ from ui.level_selector import setup_levels_screen, draw_levels_screen, handle_le
 from ui.initial_screen import setup_initial_screen, draw_initial_screen, handle_initial_screen_input
 from ui.algorithm_selector import setup_algorithm_screen, draw_algorithm_screen, handle_algorithm_input
 from ui.heuristic_selector import setup_heuristic_screen, draw_heuristic_screen, handle_heuristic_input
+from ui.heuristics_info import setup_heuristics_info_screen, draw_heuristics_info_screen, handle_heuristics_info_input
 from ai.dfs import dfs_solve
 
 # Initialize pygame
@@ -64,6 +65,13 @@ def main():
     heuristic_title = None
     heuristic_title_rect = None
     
+    heuristics_info_buttons = None
+    heuristics_info_button_texts = None
+    heuristics_info_sections = None
+    heuristics_info_title = None
+    heuristics_info_title_rect = None
+    heuristics_info_previous_state = None
+    
     level_buttons = None
     level_text = None
     level_title = None
@@ -73,6 +81,7 @@ def main():
     initial_subtitle, initial_subtitle_rect, initial_buttons, initial_button_texts, initial_logo, initial_logo_rect = setup_initial_screen()
     algorithm_buttons, algorithm_button_text, algorithm_title, algorithm_title_rect = setup_algorithm_screen()
     heuristic_buttons, heuristic_button_text, heuristic_formula_texts, heuristic_title, heuristic_title_rect = setup_heuristic_screen()
+    heuristics_info_buttons, heuristics_info_button_texts, heuristics_info_sections, heuristics_info_title, heuristics_info_title_rect = setup_heuristics_info_screen()
     level_buttons, level_text, level_title, level_title_rect = setup_levels_screen(available_levels)
 
     running = True
@@ -125,10 +134,19 @@ def main():
                 selected_heuristic = handle_heuristic_input(event, heuristic_buttons)
                 if selected_heuristic == "back":
                     current_state = GameState.ALGORITHM_SELECT
+                elif selected_heuristic == "help":
+                    heuristics_info_previous_state = GameState.HEURISTIC_SELECT
+                    current_state = GameState.HEURISTICS_INFO
                 elif selected_heuristic:
                     heuristic = selected_heuristic
                     print(f"Mode: {play_mode}, Algorithm: {algorithm}, Heuristic: {heuristic}, Level: {level_num}")
                     current_state = GameState.PLAYING
+            
+            # Handle heuristics info screen
+            elif current_state == GameState.HEURISTICS_INFO:
+                result = handle_heuristics_info_input(event, heuristics_info_buttons)
+                if result == "back":
+                    current_state = heuristics_info_previous_state
         
         # Draw current state
         if current_state == GameState.INITIAL_SCREEN:
@@ -142,6 +160,9 @@ def main():
         
         elif current_state == GameState.HEURISTIC_SELECT:
             draw_heuristic_screen(screen, heuristic_buttons, heuristic_button_text, heuristic_formula_texts, heuristic_title, heuristic_title_rect)
+        
+        elif current_state == GameState.HEURISTICS_INFO:
+            draw_heuristics_info_screen(screen, heuristics_info_buttons, heuristics_info_button_texts, heuristics_info_sections, heuristics_info_title, heuristics_info_title_rect)
         
         elif current_state == GameState.PLAYING:
             # Load and display the game
