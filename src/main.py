@@ -12,6 +12,7 @@ from ui.heuristic_selector import setup_heuristic_screen, draw_heuristic_screen,
 from ui.heuristics_info import setup_heuristics_info_screen, draw_heuristics_info_screen, handle_heuristics_info_input
 from ai.dfs import dfs_solve
 from ai.a_star import a_star_solve
+from ai.weighted_a_star import weighted_a_star_solve
 from ai.heuristics import calc_heuristic_simple, calc_heuristic_advanced
 
 # Initialize pygame
@@ -183,6 +184,9 @@ def main():
                     elif algorithm == "A*":
                         print(f"Solving level {level_num} with A* (Heuristic: {heuristic})...")
                         solution = a_star_solve(board, heuristic_function)
+                    elif algorithm == "WEIGHTED A*":
+                        print(f"Solving level {level_num} with Weighted A* (Heuristic: {heuristic})...")
+                        solution = weighted_a_star_solve(board, heuristic_function)
                     else:
                         print(f"Algorithm {algorithm} not implemented yet")
                         solution = None
