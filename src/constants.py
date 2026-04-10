@@ -1,6 +1,7 @@
+from pathlib import Path
 
-# Import these constants across the app to avoid duplication
-
+# Font
+FONT_PATH = str(Path(__file__).parent.parent / "data" / "fonts" / "SingleDay-Regular.ttf")
 
 # Screen dimensions
 SCREEN_WIDTH = 1280
@@ -11,3 +12,6 @@ SCREEN_MID_Y = SCREEN_HEIGHT // 2
 
 # Border
 BORDER_WIDTH = 5
+
+# SubMenus Title
+MENU_TITLE_Y = 108

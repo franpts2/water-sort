@@ -1,0 +1,106 @@
+import pygame
+from .colors import PURPLE, CREAM
+from constants import FONT_PATH, SCREEN_MID_X, BORDER_WIDTH, MENU_TITLE_Y
+
+ALGORITHM_BUTTON_WIDTH = 280
+ALGORITHM_BUTTON_HEIGHT = 80
+ALGORITHM_BUTTON_SPACING = 60
+
+ALGORITHMS = [
+    "DFS",
+    "BFS",
+    "ITERATIVE\nDEEPENING",
+    "GREEDY",
+    "A*",
+    "WEIGHTED A*",
+    "UNIFORM COST\nSEARCH"
+]
+
+def _render_multiline_text(font, text, color, max_width):
+    lines = text.split('\n')
+    rendered_lines = [font.render(line, True, color) for line in lines]
+    
+    max_line_width = max([line.get_width() for line in rendered_lines])
+    total_height = sum([line.get_height() for line in rendered_lines])
+    
+    surface = pygame.Surface((max_line_width, total_height), pygame.SRCALPHA)
+    surface.fill((0, 0, 0, 0))
+    
+    y_offset = 0
+    for line in rendered_lines:
+        x_offset = (max_line_width - line.get_width()) // 2
+        surface.blit(line, (x_offset, y_offset))
+        y_offset += line.get_height()
+    
+    return surface
+
+
+def setup_algorithm_screen():
+    pygame.display.set_caption("Choose Algorithm")
+    
+    # font setup
+    title_font = pygame.font.Font(FONT_PATH, 56)
+    button_font = pygame.font.Font(FONT_PATH, 30)
+    
+    algorithm_buttons = {}
+    algorithm_button_text = {}
+    
+    # create title
+    title = title_font.render("PICK YOUR ALGORITHM:", True, CREAM)
+    title_rect = title.get_rect(center=(SCREEN_MID_X, MENU_TITLE_Y))
+    
+    # calculate starting x for first two rows (2 buttons per row)
+    two_col_width = ALGORITHM_BUTTON_WIDTH * 2 + ALGORITHM_BUTTON_SPACING
+    start_x_two_cols = (1280 - two_col_width) // 2
+    
+    start_y = 200
+    
+    # Rows 1-3: 2 buttons each
+    for idx, algo in enumerate(ALGORITHMS[:6]):
+        row = idx // 2
+        col = idx % 2
+        x = start_x_two_cols + (col * (ALGORITHM_BUTTON_WIDTH + ALGORITHM_BUTTON_SPACING))
+        y = start_y + (row * (ALGORITHM_BUTTON_HEIGHT + ALGORITHM_BUTTON_SPACING))
+        algorithm_buttons[algo] = pygame.Rect(x, y, ALGORITHM_BUTTON_WIDTH, ALGORITHM_BUTTON_HEIGHT)
+        
+        # render multi-line text
+        algorithm_button_text[algo] = _render_multiline_text(button_font, algo, PURPLE, ALGORITHM_BUTTON_WIDTH)
+    
+    # last button (centered)
+    last_algo = ALGORITHMS[6]
+    last_x = SCREEN_MID_X - ALGORITHM_BUTTON_WIDTH // 2
+    last_y = start_y + (3 * (ALGORITHM_BUTTON_HEIGHT + ALGORITHM_BUTTON_SPACING))
+    algorithm_buttons[last_algo] = pygame.Rect(last_x, last_y, ALGORITHM_BUTTON_WIDTH, ALGORITHM_BUTTON_HEIGHT)
+    algorithm_button_text[last_algo] = _render_multiline_text(button_font, last_algo, PURPLE, ALGORITHM_BUTTON_WIDTH)
+    
+    return algorithm_buttons, algorithm_button_text, title, title_rect
+
+
+def draw_algorithm_screen(screen, buttons, button_text, title, title_rect):
+    screen.fill(PURPLE)
+    
+    # draw border
+    pygame.draw.rect(screen, CREAM, screen.get_rect(), BORDER_WIDTH)
+    
+    # draw title
+    screen.blit(title, title_rect)
+    
+    # draw buttons
+    for algo, rect in buttons.items():
+        pygame.draw.rect(screen, CREAM, rect, border_radius=40)
+        
+        # Center text in button (handle multi-line text)
+        text = button_text[algo]
+        text_rect = text.get_rect(center=rect.center)
+        screen.blit(text, text_rect)
+    
+    pygame.display.flip()
+
+
+def handle_algorithm_input(event, buttons):
+    if event.type == pygame.MOUSEBUTTONDOWN:
+        mouse_pos = event.pos
+        for algo, rect in buttons.items():
+            if rect.collidepoint(mouse_pos):
+                return algo
+    return None
