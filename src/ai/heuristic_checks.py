@@ -20,4 +20,3 @@ def count_pure(board: Board) -> int:
 
 def count_completed(board: Board) -> int:
     return sum(1 for tube in board.tubes if is_complete(tube))
-
