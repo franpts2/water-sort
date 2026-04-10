@@ -1,8 +1,8 @@
 import pygame
 from .colors import PURPLE, CREAM
-from .screens_utils import draw_ui_screen, handle_button_input, format_button_texts
+from .screens_utils import draw_ui_screen, handle_button_input, format_button_texts, create_back_button, ICON_BUTTON_BORDER_RADIUS
 from pathlib import Path
-from constants import FONT_PATH, SCREEN_MID_X, MENU_TITLE_Y
+from constants import FONT_PATH, SCREEN_MID_X, MENU_TITLE_Y, BORDER_WIDTH
 
 # Level Selector Screen
 LEVEL_BUTTON_WIDTH = 100
@@ -18,6 +18,11 @@ def setup_levels_screen(available_levels):
     
     level_buttons = {}
     level_button_text = {}
+    
+    # create back button (top left)
+    back_button, back_text = create_back_button(spacing_from_left=30)
+    level_buttons["back"] = back_button
+    level_button_text["back"] = back_text
     
     # level buttons in 3 rows x 5 columns
     start_x, start_y = 258, 200
@@ -39,8 +44,33 @@ def setup_levels_screen(available_levels):
 
 def draw_levels_screen(screen, buttons, button_text, title, title_rect):
     button_texts = format_button_texts(button_text, buttons)
-    draw_ui_screen(screen, title, title_rect, buttons, button_texts, border_radius=20)
+    
+    screen.fill(PURPLE)
+    
+    # draw border
+    pygame.draw.rect(screen, CREAM, screen.get_rect(), BORDER_WIDTH)
+    
+    # draw title
+    screen.blit(title, title_rect)
+    
+    # draw buttons
+    for button_key, rect in buttons.items():
+        if button_key == "back":
+            # draw back button without border
+            pass
+        else:
+            # draw level buttons with standard border radius
+            pygame.draw.rect(screen, CREAM, rect, border_radius=20)
+        
+        # draw text
+        text, text_rect = button_texts[button_key]
+        screen.blit(text, text_rect)
+    
+    pygame.display.flip()
 
 
 def handle_levels_input(event, buttons):
-    return handle_button_input(event, buttons)
+    result = handle_button_input(event, buttons)
+    if result == "back":
+        return "back"
+    return result

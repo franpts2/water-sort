@@ -1,6 +1,24 @@
 import pygame
 from .colors import PURPLE, CREAM
-from constants import BORDER_WIDTH
+from constants import BORDER_WIDTH, FONT_PATH, SCREEN_WIDTH
+
+ICON_BUTTON_SIZE = 60
+ICON_BUTTON_Y = 40
+ICON_BUTTON_BORDER_RADIUS = 20
+
+
+def create_back_button(spacing_from_left=30):
+    icon_font = pygame.font.Font(FONT_PATH, 48)
+    back_button = pygame.Rect(spacing_from_left, ICON_BUTTON_Y, ICON_BUTTON_SIZE, ICON_BUTTON_SIZE)
+    back_text = icon_font.render("<", True, CREAM)
+    return back_button, back_text
+
+
+def create_help_button(spacing_from_right=30):
+    icon_font = pygame.font.Font(FONT_PATH, 48)
+    help_button = pygame.Rect(SCREEN_WIDTH - ICON_BUTTON_SIZE - spacing_from_right, ICON_BUTTON_Y, ICON_BUTTON_SIZE, ICON_BUTTON_SIZE)
+    help_text = icon_font.render("?", True, PURPLE)
+    return help_button, help_text
 
 
 def draw_ui_screen(screen, title, title_rect, buttons, button_texts, 
@@ -27,7 +45,7 @@ def draw_ui_screen(screen, title, title_rect, buttons, button_texts,
             radius = border_radius
         
         # skip drawing border for certain buttons
-        if button_key not in ("close",):
+        if button_key not in ("close", "back"):
             pygame.draw.rect(screen, CREAM, rect, border_radius=radius)
         
         # draw text

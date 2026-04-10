@@ -1,6 +1,6 @@
 import pygame
 from .colors import PURPLE, CREAM
-from .screens_utils import draw_ui_screen, handle_button_input
+from .screens_utils import draw_ui_screen, handle_button_input, create_help_button, ICON_BUTTON_BORDER_RADIUS, ICON_BUTTON_SIZE, ICON_BUTTON_Y
 from pathlib import Path
 from constants import FONT_PATH, SCREEN_WIDTH, SCREEN_MID_X
 
@@ -13,12 +13,7 @@ MODE_BUTTON_WIDTH = 345
 MODE_BUTTON_HEIGHT = 90
 MODE_BUTTON_SPACING = 35
 MODE_BUTTON_Y = 618
-MODE_BUTTON_BORDER_RADIUS = 50
-
-# Icon Buttons (Help and Close)
-ICON_BUTTON_SIZE = 60
-ICON_BUTTON_Y = 40
-ICON_BUTTON_BORDER_RADIUS = 20 
+MODE_BUTTON_BORDER_RADIUS = 50 
 
 def setup_initial_screen():
     pygame.display.set_caption("Water Sort")
@@ -50,14 +45,13 @@ def setup_initial_screen():
     human_text_rect = human_text.get_rect(center=human_button.center)
     
     # top right buttons (help and close)
-    help_button = pygame.Rect(SCREEN_WIDTH - (128+ICON_BUTTON_SIZE), ICON_BUTTON_Y, ICON_BUTTON_SIZE, ICON_BUTTON_SIZE)
+    help_button, help_text = create_help_button(spacing_from_right=128)
     close_button = pygame.Rect(SCREEN_WIDTH - (48+ICON_BUTTON_SIZE), ICON_BUTTON_Y, ICON_BUTTON_SIZE, ICON_BUTTON_SIZE)
-    
-    help_text = icon_font.render("?", True, PURPLE)
-    help_text_rect = help_text.get_rect(center=help_button.center)
     
     close_text = icon_font.render("X", True, CREAM)
     close_text_rect = close_text.get_rect(center=close_button.center)
+    
+    help_text_rect = help_text.get_rect(center=help_button.center)
     
     buttons = {
         "ai": ai_button,

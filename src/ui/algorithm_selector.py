@@ -1,7 +1,7 @@
 import pygame
 from .colors import PURPLE, CREAM
-from .screens_utils import draw_ui_screen, handle_button_input, format_button_texts
-from constants import FONT_PATH, SCREEN_WIDTH, SCREEN_MID_X, MENU_TITLE_Y
+from .screens_utils import draw_ui_screen, handle_button_input, format_button_texts, create_back_button, ICON_BUTTON_BORDER_RADIUS
+from constants import FONT_PATH, SCREEN_WIDTH, SCREEN_MID_X, MENU_TITLE_Y, BORDER_WIDTH
 
 ALGORITHM_BUTTON_WIDTH = 280
 ALGORITHM_BUTTON_HEIGHT = 80
@@ -50,6 +50,11 @@ def setup_algorithm_screen():
     title = title_font.render("PICK YOUR ALGORITHM:", True, CREAM)
     title_rect = title.get_rect(center=(SCREEN_MID_X, MENU_TITLE_Y))
     
+    # create back button (top left)
+    back_button, back_text = create_back_button(spacing_from_left=30)
+    algorithm_buttons["back"] = back_button
+    algorithm_button_text["back"] = back_text
+    
     # calculate starting x for first two rows (2 buttons per row)
     two_col_width = ALGORITHM_BUTTON_WIDTH * 2 + ALGORITHM_BUTTON_SPACING
     start_x_two_cols = (SCREEN_WIDTH - two_col_width) // 2
@@ -79,8 +84,33 @@ def setup_algorithm_screen():
 
 def draw_algorithm_screen(screen, buttons, button_text, title, title_rect):
     button_texts = format_button_texts(button_text, buttons)
-    draw_ui_screen(screen, title, title_rect, buttons, button_texts, border_radius=40)
+    
+    screen.fill(PURPLE)
+    
+    # draw border
+    pygame.draw.rect(screen, CREAM, screen.get_rect(), BORDER_WIDTH)
+    
+    # draw title
+    screen.blit(title, title_rect)
+    
+    # draw buttons
+    for button_key, rect in buttons.items():
+        if button_key == "back":
+            # draw back button without border
+            pass
+        else:
+            # draw algorithm buttons with standard border radius
+            pygame.draw.rect(screen, CREAM, rect, border_radius=40)
+        
+        # draw text
+        text, text_rect = button_texts[button_key]
+        screen.blit(text, text_rect)
+    
+    pygame.display.flip()
 
 
 def handle_algorithm_input(event, buttons):
-    return handle_button_input(event, buttons)
+    result = handle_button_input(event, buttons)
+    if result == "back":
+        return "back"
+    return result
