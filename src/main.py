@@ -8,6 +8,7 @@ from constants import SCREEN_SIZE
 from ui.level_selector import setup_levels_screen, draw_levels_screen, handle_levels_input
 from ui.initial_screen import setup_initial_screen, draw_initial_screen, handle_initial_screen_input
 from ui.algorithm_selector import setup_algorithm_screen, draw_algorithm_screen, handle_algorithm_input
+from ui.heuristic_selector import setup_heuristic_screen, draw_heuristic_screen, handle_heuristic_input
 from ai.dfs import dfs_solve
 
 # Initialize pygame
@@ -38,6 +39,7 @@ def main():
     available_levels = list(GAME_LEVELS.values())
     play_mode = None  # "ai" or "human"
     algorithm = None  # Selected algorithm
+    heuristic = None  # Selected heuristic
 
     board = None
     solution = None
@@ -56,6 +58,12 @@ def main():
     algorithm_title = None
     algorithm_title_rect = None
     
+    heuristic_buttons = None
+    heuristic_button_text = None
+    heuristic_formula_texts = None
+    heuristic_title = None
+    heuristic_title_rect = None
+    
     level_buttons = None
     level_text = None
     level_title = None
@@ -64,6 +72,7 @@ def main():
     # setup screens
     initial_subtitle, initial_subtitle_rect, initial_buttons, initial_button_texts, initial_logo, initial_logo_rect = setup_initial_screen()
     algorithm_buttons, algorithm_button_text, algorithm_title, algorithm_title_rect = setup_algorithm_screen()
+    heuristic_buttons, heuristic_button_text, heuristic_formula_texts, heuristic_title, heuristic_title_rect = setup_heuristic_screen()
     level_buttons, level_text, level_title, level_title_rect = setup_levels_screen(available_levels)
 
     running = True
@@ -100,7 +109,19 @@ def main():
                 selected_algo = handle_algorithm_input(event, algorithm_buttons)
                 if selected_algo:
                     algorithm = selected_algo
-                    print(f"Mode: {play_mode}, Algorithm: {algorithm}, Level: {level_num}")
+                    # Check if algorithm requires a heuristic
+                    if algorithm in ("GREEDY", "A*", "WEIGHTED A*"):
+                        current_state = GameState.HEURISTIC_SELECT
+                    else:
+                        print(f"Mode: {play_mode}, Algorithm: {algorithm}, Level: {level_num}")
+                        current_state = GameState.PLAYING
+            
+            # Handle heuristic selection
+            elif current_state == GameState.HEURISTIC_SELECT:
+                selected_heuristic = handle_heuristic_input(event, heuristic_buttons)
+                if selected_heuristic:
+                    heuristic = selected_heuristic
+                    print(f"Mode: {play_mode}, Algorithm: {algorithm}, Heuristic: {heuristic}, Level: {level_num}")
                     current_state = GameState.PLAYING
         
         # Draw current state
@@ -112,6 +133,9 @@ def main():
         
         elif current_state == GameState.ALGORITHM_SELECT:
             draw_algorithm_screen(screen, algorithm_buttons, algorithm_button_text, algorithm_title, algorithm_title_rect)
+        
+        elif current_state == GameState.HEURISTIC_SELECT:
+            draw_heuristic_screen(screen, heuristic_buttons, heuristic_button_text, heuristic_formula_texts, heuristic_title, heuristic_title_rect)
         
         elif current_state == GameState.PLAYING:
             # Load and display the game
