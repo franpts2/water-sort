@@ -17,6 +17,7 @@ from ui.playing_screen import setup_playing_screen, draw_playing_screen, handle_
 from ui.draw_tube import get_clicked_tube_index
 from ai.dfs import dfs_solve
 from ai.bfs import bfs_solve
+from ai.ucs import ucs_solve
 from ai.a_star import a_star_solve
 from ai.weighted_a_star import weighted_a_star_solve
 from ai.ida_star import ida_star_solve
@@ -244,6 +245,9 @@ def main():
                     elif algorithm == "BFS":
                         print(f"Solving level {level_num} with BFS...")
                         solution = bfs_solve(board)
+                    elif algorithm == "UNIFORM COST\nSEARCH":
+                        print(f"Solving level {level_num} with UCS...")
+                        solution = ucs_solve(board)
                     elif algorithm == "A*":
                         print(f"Solving level {level_num} with A* (Heuristic: {heuristic})...")
                         solution = a_star_solve(board, heuristic_function)
