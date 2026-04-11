@@ -4,7 +4,7 @@ import heapq
 
 from game.state import Board
 from game.moves import validMove, pour
-from utils import board_state_to_tuple
+from .utils import board_state_to_tuple
 
 
 def a_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> Optional[List[Tuple[int, int]]]:
