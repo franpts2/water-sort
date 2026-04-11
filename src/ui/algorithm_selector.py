@@ -5,7 +5,7 @@ from constants import FONT_PATH, SCREEN_WIDTH, SCREEN_MID_X, MENU_TITLE_Y, BORDE
 
 ALGORITHM_BUTTON_WIDTH = 280
 ALGORITHM_BUTTON_HEIGHT = 80
-ALGORITHM_BUTTON_SPACING = 60
+ALGORITHM_BUTTON_SPACING = 40
 
 ALGORITHMS = [
     "DFS",
@@ -14,6 +14,8 @@ ALGORITHMS = [
     "GREEDY",
     "A*",
     "WEIGHTED A*",
+    "IDA*",
+    "SMA*",
     "UNIFORM COST\nSEARCH"
 ]
 
@@ -61,8 +63,8 @@ def setup_algorithm_screen():
     
     start_y = 200
     
-    # Rows 1-3: 2 buttons each
-    for idx, algo in enumerate(ALGORITHMS[:6]):
+    # Rows 1-4: 2 buttons each
+    for idx, algo in enumerate(ALGORITHMS[:8]):
         row = idx // 2
         col = idx % 2
         x = start_x_two_cols + (col * (ALGORITHM_BUTTON_WIDTH + ALGORITHM_BUTTON_SPACING))
@@ -73,9 +75,9 @@ def setup_algorithm_screen():
         algorithm_button_text[algo] = _render_multiline_text(button_font, algo, PURPLE, ALGORITHM_BUTTON_WIDTH)
     
     # last button (centered)
-    last_algo = ALGORITHMS[6]
+    last_algo = ALGORITHMS[8]
     last_x = SCREEN_MID_X - ALGORITHM_BUTTON_WIDTH // 2
-    last_y = start_y + (3 * (ALGORITHM_BUTTON_HEIGHT + ALGORITHM_BUTTON_SPACING))
+    last_y = start_y + (4 * (ALGORITHM_BUTTON_HEIGHT + ALGORITHM_BUTTON_SPACING))
     algorithm_buttons[last_algo] = pygame.Rect(last_x, last_y, ALGORITHM_BUTTON_WIDTH, ALGORITHM_BUTTON_HEIGHT)
     algorithm_button_text[last_algo] = _render_multiline_text(button_font, last_algo, PURPLE, ALGORITHM_BUTTON_WIDTH)
     

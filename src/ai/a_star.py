@@ -4,17 +4,14 @@ import heapq
 
 from game.state import Board
 from game.moves import validMove, pour
+from .utils import board_state_to_tuple
 
 
 def a_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> Optional[List[Tuple[int, int]]]:
     
-    def board_state_to_tuple(board: Board) -> tuple:
-        return board.gameState()
-    
-    
     # priority queue: (f_score, counter, board, path)
     open_set = []
-    counter = 0     #ensures FIFO for equal f_scores
+    counter = 0     # ensures FIFO for equal f_scores
     
     initial_h = heuristic(initial_board)
     heapq.heappush(open_set, (initial_h, counter, initial_board, []))
@@ -51,7 +48,10 @@ def a_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> Opt
                 new_board = deepcopy(curr_board)
                 pour(new_board.tubes[source_i], new_board.tubes[dest_i])
                 
-                new_path = path + [(source_i, dest_i)]
+                # create new path efficiently (copy then append instead of concatenate)
+                new_path = path.copy()
+                new_path.append((source_i, dest_i))
+                
                 g = len(new_path) # cost = n moves
                 h = heuristic(new_board)
                 f = g + h
@@ -61,5 +61,5 @@ def a_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> Opt
                     heapq.heappush(open_set, (f, counter, new_board, new_path))
                     counter += 1
                     
-    return None #no solution found 
+    return None # no solution found 
         
