@@ -9,7 +9,7 @@ def ida_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> O
     def board_state_to_tuple(board: Board) -> tuple:
         return board.gameState()
     
-    def search(board: Board, path: List[Tuple[int, int]], g: int, threshold: int, visited: set) -> Tuple[Optional[List[Tuple[int, int]]], int]:
+    def search(board: Board, path: List[Tuple[int, int]], g: int, threshold: int, visited: set, state_tuple: tuple) -> Tuple[Optional[List[Tuple[int, int]]], int]:
         h = heuristic(board)
         f = g + h
         
@@ -19,10 +19,7 @@ def ida_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> O
         
         # check if puzzle is solved
         if board.isSolved():
-            return path, threshold
-        
-        # convert current state to tuple for tracking
-        state_tuple = board_state_to_tuple(board)
+            return path.copy(), threshold
         
         # skip if already visited in this iteration
         if state_tuple in visited:
@@ -49,16 +46,21 @@ def ida_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> O
                 # make the move on the board
                 pour(source_tube, dest_tube)
                 
-                new_path = path + [(source_i, dest_i)]
-                result, new_threshold = search(board, new_path, g + 1, threshold, visited)
+                # append to mutable path (no new list allocation)
+                path.append((source_i, dest_i))
+                
+                # compute new state tuple
+                new_state_tuple = board_state_to_tuple(board)
+                result, new_threshold = search(board, path, g + 1, threshold, visited, new_state_tuple)
                 
                 # if solution found, return it
                 if result is not None:
                     return result, threshold
                 
-                # undo the move
+                # undo the move and path
                 popped_element = dest_tube.content.pop()
                 source_tube.content.append(popped_element)
+                path.pop()
                 
                 # track minimum threshold that exceeded current one
                 if new_threshold < min_threshold:
@@ -73,7 +75,8 @@ def ida_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> O
     # iteratively deepen the search
     while True:
         visited = set()
-        result, new_threshold = search(initial_board, [], 0, threshold, visited)
+        initial_state_tuple = board_state_to_tuple(initial_board)
+        result, new_threshold = search(initial_board, [], 0, threshold, visited, initial_state_tuple)
         
         # if solution found, return it
         if result is not None:
