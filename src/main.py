@@ -1,10 +1,13 @@
 from pathlib import Path
 import pygame
+
 from game.levels import LevelParser
 from game.state import Board, Tube
 from game.moves import pour
 from game_state import GameState
+
 from constants import SCREEN_SIZE
+
 from ui.level_selector import setup_levels_screen, draw_levels_screen, handle_levels_input
 from ui.initial_screen import setup_initial_screen, draw_initial_screen, handle_initial_screen_input
 from ui.algorithm_selector import setup_algorithm_screen, draw_algorithm_screen, handle_algorithm_input
@@ -15,6 +18,8 @@ from ui.draw_tube import get_clicked_tube_index
 from ai.dfs import dfs_solve
 from ai.a_star import a_star_solve
 from ai.weighted_a_star import weighted_a_star_solve
+from ai.ida_star import ida_star_solve
+from ai.sma_star import sma_star_solve
 from ai.heuristics import calc_heuristic_simple, calc_heuristic_advanced
 
 # Initialize pygame
@@ -142,7 +147,7 @@ def main():
                 elif selected_algo:
                     algorithm = selected_algo
                     # Check if algorithm requires a heuristic
-                    if algorithm in ("GREEDY", "A*", "WEIGHTED A*"):
+                    if algorithm in ("GREEDY", "A*", "WEIGHTED A*", "IDA*", "SMA*"):
                         current_state = GameState.HEURISTIC_SELECT
                     else:
                         print(f"Mode: {play_mode}, Algorithm: {algorithm}, Level: {level_num}")
@@ -241,6 +246,12 @@ def main():
                     elif algorithm == "WEIGHTED A*":
                         print(f"Solving level {level_num} with Weighted A* (Heuristic: {heuristic})...")
                         solution = weighted_a_star_solve(board, heuristic_function)
+                    elif algorithm == "IDA*":
+                        print(f"Solving level {level_num} with IDA* (Heuristic: {heuristic})...")
+                        solution = ida_star_solve(board, heuristic_function)
+                    elif algorithm == "SMA*":
+                        print(f"Solving level {level_num} with SMA* (Heuristic: {heuristic})...")
+                        solution = sma_star_solve(board, heuristic_function)
                     else:
                         print(f"Algorithm {algorithm} not implemented yet")
                         solution = None
