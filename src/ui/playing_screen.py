@@ -1,0 +1,54 @@
+import pygame
+from constants import FONT_PATH, SCREEN_WIDTH, BORDER_WIDTH
+from ui.colors import PURPLE, CREAM
+from ui.screens_utils import create_back_button
+from ui.draw_tube import compute_tube_positions, draw_tube_liquid, draw_tube_outline
+
+def setup_playing_screen(level_num):
+    pygame.display.set_caption(f"Water Sort - Level {level_num}")
+
+    title_font = pygame.font.Font(FONT_PATH, 56)
+    title = title_font.render(f"LEVEL {level_num}", True, CREAM)
+    title_rect = title.get_rect(center=(SCREEN_WIDTH // 2, 80))
+
+    back_button, back_text = create_back_button(spacing_from_left=30)
+    back_text_rect = back_text.get_rect(center=back_button.center)
+
+    buttons = {"back": back_button}
+    button_texts = {"back": (back_text, back_text_rect)}
+
+    return title, title_rect, buttons, button_texts
+
+
+def draw_playing_screen(screen, board, title, title_rect, buttons, button_texts):
+    screen.fill(PURPLE)
+
+    # draw surrounding border 
+    pygame.draw.rect(screen, CREAM, screen.get_rect(), BORDER_WIDTH)
+
+    # Header
+    screen.blit(title, title_rect)
+
+    # Back button
+    back_text, back_text_rect = button_texts["back"]
+    screen.blit(back_text, back_text_rect)
+
+    # Tubes board
+    tube_positions = compute_tube_positions(len(board.tubes))
+    for idx, tube in enumerate(board.tubes):
+        tx, ty = tube_positions[idx]
+        draw_tube_liquid(screen, tx, ty, tube.content)
+        draw_tube_outline(screen, tx, ty)
+
+    pygame.display.flip()
+
+
+def handle_playing_input(event, buttons):
+    if event.type == pygame.MOUSEBUTTONDOWN:
+        if buttons["back"].collidepoint(event.pos):
+            return "back"
+
+    if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+        return "back"
+
+    return None
