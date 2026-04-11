@@ -11,6 +11,7 @@ from ui.algorithm_selector import setup_algorithm_screen, draw_algorithm_screen,
 from ui.heuristic_selector import setup_heuristic_screen, draw_heuristic_screen, handle_heuristic_input
 from ui.heuristics_info import setup_heuristics_info_screen, draw_heuristics_info_screen, handle_heuristics_info_input
 from ui.playing_screen import setup_playing_screen, draw_playing_screen, handle_playing_input
+from ui.draw_tube import get_clicked_tube_index
 from ai.dfs import dfs_solve
 from ai.a_star import a_star_solve
 from ai.weighted_a_star import weighted_a_star_solve
@@ -81,6 +82,7 @@ def main():
     play_title_rect = None
     play_buttons = None
     play_button_texts = None
+    selected_tube_idx = None
     last_ai_move_time = 0
     ai_move_delay_ms = 350
     
@@ -129,6 +131,7 @@ def main():
                         solution = None
                         move_index = 0
                         play_title = None
+                        selected_tube_idx = None
                         current_state = GameState.PLAYING
             
             # Handle algorithm selection
@@ -147,6 +150,7 @@ def main():
                         solution = None
                         move_index = 0
                         play_title = None
+                        selected_tube_idx = None
                         current_state = GameState.PLAYING
             
             # Handle heuristic selection
@@ -168,6 +172,7 @@ def main():
                     solution = None
                     move_index = 0
                     play_title = None
+                    selected_tube_idx = None
                     current_state = GameState.PLAYING
             
             # Handle heuristics info screen
@@ -183,7 +188,24 @@ def main():
                     solution = None
                     move_index = 0
                     play_title = None
+                    selected_tube_idx = None
                     current_state = GameState.LEVEL_SELECT
+                elif play_mode == "human" and board is not None and event.type == pygame.MOUSEBUTTONDOWN:
+                    clicked_tube_idx = get_clicked_tube_index(event.pos, len(board.tubes), selected_tube_idx)
+
+                    if clicked_tube_idx is None:
+                        selected_tube_idx = None
+                    elif selected_tube_idx is None:
+                        if board.tubes[clicked_tube_idx].content:
+                            selected_tube_idx = clicked_tube_idx
+                    elif clicked_tube_idx == selected_tube_idx:
+                        selected_tube_idx = None
+                    else:
+                        moved = pour(board.tubes[selected_tube_idx], board.tubes[clicked_tube_idx])
+                        if moved:
+                            if board.isSolved():
+                                print("Puzzle solved!")
+                            selected_tube_idx = None
         
         # Draw current state
         if current_state == GameState.INITIAL_SCREEN:
@@ -205,6 +227,7 @@ def main():
             # Load and display the game
             if board is None:
                 board = loadGame(level_num)
+                selected_tube_idx = None
                 play_title, play_title_rect, play_buttons, play_button_texts = setup_playing_screen(level_num)
                 last_ai_move_time = pygame.time.get_ticks()
                 
@@ -241,7 +264,7 @@ def main():
                     if board.isSolved():
                         print("Puzzle solved!")
 
-            draw_playing_screen(screen, board, play_title, play_title_rect, play_buttons, play_button_texts)
+            draw_playing_screen(screen, board, play_title, play_title_rect, play_buttons, play_button_texts, selected_tube_idx)
         
         clock.tick(60)
     
