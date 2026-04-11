@@ -15,6 +15,7 @@ from ui.draw_tube import get_clicked_tube_index
 from ai.dfs import dfs_solve
 from ai.a_star import a_star_solve
 from ai.weighted_a_star import weighted_a_star_solve
+from ai.greedy import greedy_solve
 from ai.heuristics import calc_heuristic_simple, calc_heuristic_advanced
 
 # Initialize pygame
@@ -241,6 +242,9 @@ def main():
                     elif algorithm == "WEIGHTED A*":
                         print(f"Solving level {level_num} with Weighted A* (Heuristic: {heuristic})...")
                         solution = weighted_a_star_solve(board, heuristic_function)
+                    elif algorithm == "GREEDY":
+                        print(f"Solving level {level_num} with Greedy (Heuristic: {heuristic})...")
+                        solution = greedy_solve(board, heuristic_function)
                     else:
                         print(f"Algorithm {algorithm} not implemented yet")
                         solution = None
