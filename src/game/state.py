@@ -25,5 +25,5 @@ class Board:
     
     # returns true or false for board/level completion
     def isSolved(self):
-        return all(len(set(tube_state)) <= 1 for tube_state in self.gameState())
+        return all(len(tube) == 0 or (len(tube) == 4 and len(set(tube)) == 1) for tube in self.gameState())
     
