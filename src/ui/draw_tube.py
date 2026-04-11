@@ -14,6 +14,7 @@ BOARD_TOP = 340
 H_SPACING = 28
 V_SPACING = 56
 MAX_COLS = 6
+SELECT_LIFT = 26
 
 # figuratively draws tube mask as rectangle + circle shape
 def _tube_interior_mask():
@@ -102,3 +103,20 @@ def compute_tube_positions(num_tubes):
 
 		positions.append((x, y))
 	return positions
+
+
+def get_tube_rects(num_tubes, selected_tube_idx=None):
+	positions = compute_tube_positions(num_tubes)
+	rects = []
+	for idx, (x, y) in enumerate(positions):
+		if idx == selected_tube_idx:
+			y -= SELECT_LIFT
+		rects.append(pygame.Rect(x, y, TUBE_WIDTH, TUBE_HEIGHT))
+	return rects
+
+
+def get_clicked_tube_index(mouse_pos, num_tubes, selected_tube_idx=None):
+	for idx, rect in enumerate(get_tube_rects(num_tubes, selected_tube_idx)):
+		if rect.collidepoint(mouse_pos):
+			return idx
+	return None
