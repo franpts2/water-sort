@@ -4,12 +4,10 @@ import heapq
 
 from game.state import Board
 from game.moves import validMove, pour
+from utils import board_state_to_tuple
 
 
 def weighted_a_star_solve(initial_board: Board, heuristic: Callable[[Board], int], weight: float = 1.5) -> Optional[List[Tuple[int, int]]]:
-    
-    def board_state_to_tuple(board: Board) -> tuple:
-        return board.gameState()
     
     
     # priority queue: (f_score, counter, board, path)

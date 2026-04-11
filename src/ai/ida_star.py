@@ -2,12 +2,10 @@ from typing import List, Tuple, Optional, Callable
 
 from game.state import Board
 from game.moves import validMove, pour
+from utils import board_state_to_tuple
 
 
 def ida_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> Optional[List[Tuple[int, int]]]:
-    
-    def board_state_to_tuple(board: Board) -> tuple:
-        return board.gameState()
     
     def search(board: Board, path: List[Tuple[int, int]], g: int, threshold: int, visited: set, state_tuple: tuple) -> Tuple[Optional[List[Tuple[int, int]]], int]:
         h = heuristic(board)

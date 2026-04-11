@@ -3,12 +3,10 @@ from typing import List, Tuple, Optional
 
 from game.state import Board
 from game.moves import validMove, pour
+from utils import board_state_to_tuple
 
 
 def dfs_solve(initial_board: Board) -> Optional[List[Tuple[int, int]]]:
-    
-    def board_state_to_tuple(board: Board) -> tuple:
-        return board.gameState()
     
     def dfs(board: Board, path: List[Tuple[int, int]], visited: set) -> Optional[List[Tuple[int, int]]]:
         # check if puzzle is solved
