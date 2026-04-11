@@ -1,4 +1,3 @@
-from copy import deepcopy
 from typing import List, Tuple, Optional, Callable
 
 from game.state import Board
@@ -47,16 +46,19 @@ def ida_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> O
                 if not validMove(source_tube, dest_tube):
                     continue
                 
-                # create new board state
-                new_board = deepcopy(board)
-                pour(new_board.tubes[source_i], new_board.tubes[dest_i])
+                # make the move on the board
+                pour(source_tube, dest_tube)
                 
                 new_path = path + [(source_i, dest_i)]
-                result, new_threshold = search(new_board, new_path, g + 1, threshold, visited)
+                result, new_threshold = search(board, new_path, g + 1, threshold, visited)
                 
                 # if solution found, return it
                 if result is not None:
                     return result, threshold
+                
+                # undo the move
+                popped_element = dest_tube.content.pop()
+                source_tube.content.append(popped_element)
                 
                 # track minimum threshold that exceeded current one
                 if new_threshold < min_threshold:
