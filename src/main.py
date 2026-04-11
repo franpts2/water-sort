@@ -16,6 +16,7 @@ from ui.heuristics_info import setup_heuristics_info_screen, draw_heuristics_inf
 from ui.playing_screen import setup_playing_screen, draw_playing_screen, handle_playing_input
 from ui.draw_tube import get_clicked_tube_index
 from ai.dfs import dfs_solve
+from ai.bfs import bfs_solve
 from ai.a_star import a_star_solve
 from ai.weighted_a_star import weighted_a_star_solve
 from ai.ida_star import ida_star_solve
@@ -240,6 +241,9 @@ def main():
                     if algorithm == "DFS":
                         print(f"Solving level {level_num} with DFS...")
                         solution = dfs_solve(board)
+                    elif algorithm == "BFS":
+                        print(f"Solving level {level_num} with BFS...")
+                        solution = bfs_solve(board)
                     elif algorithm == "A*":
                         print(f"Solving level {level_num} with A* (Heuristic: {heuristic})...")
                         solution = a_star_solve(board, heuristic_function)
