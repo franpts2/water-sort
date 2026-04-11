@@ -23,7 +23,8 @@ def blocks_in_tube(tube: Tube) -> int:
 
         if tube.content[i] != tube.content[i - 1]:
             blocks += 1
-            return blocks
+    
+    return blocks
        
 
 # -- COUNTS --
