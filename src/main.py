@@ -10,6 +10,7 @@ from ui.initial_screen import setup_initial_screen, draw_initial_screen, handle_
 from ui.algorithm_selector import setup_algorithm_screen, draw_algorithm_screen, handle_algorithm_input
 from ui.heuristic_selector import setup_heuristic_screen, draw_heuristic_screen, handle_heuristic_input
 from ui.heuristics_info import setup_heuristics_info_screen, draw_heuristics_info_screen, handle_heuristics_info_input
+from ui.playing_screen import setup_playing_screen, draw_playing_screen, handle_playing_input
 from ai.dfs import dfs_solve
 from ai.a_star import a_star_solve
 from ai.weighted_a_star import weighted_a_star_solve
@@ -75,6 +76,13 @@ def main():
     heuristics_info_title = None
     heuristics_info_title_rect = None
     heuristics_info_previous_state = None
+
+    play_title = None
+    play_title_rect = None
+    play_buttons = None
+    play_button_texts = None
+    last_ai_move_time = 0
+    ai_move_delay_ms = 350
     
     level_buttons = None
     level_text = None
@@ -117,6 +125,10 @@ def main():
                         current_state = GameState.ALGORITHM_SELECT
                     else:
                         print(f"Mode: {play_mode}, Level: {level_num}")
+                        board = None
+                        solution = None
+                        move_index = 0
+                        play_title = None
                         current_state = GameState.PLAYING
             
             # Handle algorithm selection
@@ -131,6 +143,10 @@ def main():
                         current_state = GameState.HEURISTIC_SELECT
                     else:
                         print(f"Mode: {play_mode}, Algorithm: {algorithm}, Level: {level_num}")
+                        board = None
+                        solution = None
+                        move_index = 0
+                        play_title = None
                         current_state = GameState.PLAYING
             
             # Handle heuristic selection
@@ -148,6 +164,10 @@ def main():
                     elif heuristic == "ADVANCED":
                         heuristic_function = calc_heuristic_advanced
                     print(f"Mode: {play_mode}, Algorithm: {algorithm}, Heuristic: {heuristic}, Level: {level_num}")
+                    board = None
+                    solution = None
+                    move_index = 0
+                    play_title = None
                     current_state = GameState.PLAYING
             
             # Handle heuristics info screen
@@ -155,6 +175,15 @@ def main():
                 result = handle_heuristics_info_input(event, heuristics_info_buttons)
                 if result == "back":
                     current_state = heuristics_info_previous_state
+
+            elif current_state == GameState.PLAYING:
+                result = handle_playing_input(event, play_buttons) if play_buttons else None
+                if result == "back":
+                    board = None
+                    solution = None
+                    move_index = 0
+                    play_title = None
+                    current_state = GameState.LEVEL_SELECT
         
         # Draw current state
         if current_state == GameState.INITIAL_SCREEN:
@@ -176,6 +205,8 @@ def main():
             # Load and display the game
             if board is None:
                 board = loadGame(level_num)
+                play_title, play_title_rect, play_buttons, play_button_texts = setup_playing_screen(level_num)
+                last_ai_move_time = pygame.time.get_ticks()
                 
                 if play_mode == "ai":
                     if algorithm == "DFS":
@@ -200,15 +231,17 @@ def main():
             
             # execute AI solution if available
             if play_mode == "ai" and solution and move_index < len(solution):
-                source_idx, dest_idx = solution[move_index]
-                pour(board.tubes[source_idx], board.tubes[dest_idx])
-                move_index += 1
-                
-                if board.isSolved():
-                    print("Puzzle solved!")
-                    running = False
-            
-            running = False
+                now = pygame.time.get_ticks()
+                if now - last_ai_move_time >= ai_move_delay_ms:
+                    source_idx, dest_idx = solution[move_index]
+                    pour(board.tubes[source_idx], board.tubes[dest_idx])
+                    move_index += 1
+                    last_ai_move_time = now
+                    
+                    if board.isSolved():
+                        print("Puzzle solved!")
+
+            draw_playing_screen(screen, board, play_title, play_title_rect, play_buttons, play_button_texts)
         
         clock.tick(60)
     
