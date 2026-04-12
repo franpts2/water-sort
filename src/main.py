@@ -113,7 +113,7 @@ def main():
     algorithm = None  # Selected algorithm
     heuristic = None  # Selected heuristic ("SIMPLE" or "ADVANCED")
     heuristic_function = None  # The actual heuristic function to use
-    solution_writer = SolutionWriter(METRICS_DIR)
+    solution_writer = SolutionWriter(METRICS_FILE)
 
 
     board = None
