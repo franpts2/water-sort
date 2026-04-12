@@ -1,6 +1,6 @@
 import pygame
 from .colors import PURPLE, CREAM
-from .screens_utils import draw_ui_screen, handle_button_input, format_button_texts, create_back_button, ICON_BUTTON_BORDER_RADIUS
+from .screens_utils import draw_ui_screen, handle_button_input, format_button_texts, create_back_button, create_help_button, ICON_BUTTON_BORDER_RADIUS
 from constants import FONT_PATH, SCREEN_WIDTH, SCREEN_MID_X, MENU_TITLE_Y, BORDER_WIDTH
 
 ALGORITHM_BUTTON_WIDTH = 280
@@ -56,6 +56,11 @@ def setup_algorithm_screen():
     back_button, back_text = create_back_button(spacing_from_left=30)
     algorithm_buttons["back"] = back_button
     algorithm_button_text["back"] = back_text
+
+    # create help button (top right)
+    help_button, help_text = create_help_button(spacing_from_right=30)
+    algorithm_buttons["help"] = help_button
+    algorithm_button_text["help"] = help_text
     
     # calculate starting x for first two rows (2 buttons per row)
     two_col_width = ALGORITHM_BUTTON_WIDTH * 2 + ALGORITHM_BUTTON_SPACING
@@ -100,6 +105,8 @@ def draw_algorithm_screen(screen, buttons, button_text, title, title_rect):
         if button_key == "back":
             # draw back button without border
             pass
+        elif button_key == "help":
+            pygame.draw.rect(screen, CREAM, rect, border_radius=ICON_BUTTON_BORDER_RADIUS)
         else:
             # draw algorithm buttons with standard border radius
             pygame.draw.rect(screen, CREAM, rect, border_radius=40)
@@ -115,4 +122,6 @@ def handle_algorithm_input(event, buttons):
     result = handle_button_input(event, buttons)
     if result == "back":
         return "back"
+    if result == "help":
+        return "algos_overview"
     return result
