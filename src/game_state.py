@@ -11,6 +11,7 @@ class GameState(Enum):
     ALGORITHM_SELECT = auto()
     HEURISTIC_SELECT = auto()
     HEURISTICS_INFO = auto()
+    COMPUTING = auto()
     PLAYING = auto()
     GAME_OVER = auto()
 
