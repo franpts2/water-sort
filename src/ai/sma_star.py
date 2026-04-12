@@ -97,10 +97,13 @@ def sma_star_solve(initial_board: Board,
                 if not validMove(src_tube, dest_tube):
                     continue
                 
-                # make move in-place
+                # 1. Record the size before pouring
+                initial_dest_len = len(dest_tube.content)
+                
+                # 2. make move in-place
                 pour(src_tube, dest_tube)
                 
-                # get new state
+                # 3. get new state
                 new_state = board_state_to_tuple(curr_board)
                 
                 # calc costs (current path + 1 for new move)
@@ -121,8 +124,9 @@ def sma_star_solve(initial_board: Board,
                             in_open_set.add(new_state)
                             max_frontier = max(max_frontier, len(in_open_set))
                 
-                # undo move
-                popped_color = dest_tube.content.pop()
-                src_tube.content.append(popped_color)
+                # 4. UNDO MOVE CORRECTLY
+                amount_poured = len(dest_tube.content) - initial_dest_len
+                for _ in range(amount_poured):
+                    src_tube.content.append(dest_tube.content.pop())
                             
     return make_solver_result(None, max_frontier=max_frontier, analyzed_states=analyzed_states)
