@@ -54,7 +54,7 @@ def draw_playing_screen(screen, board, title, title_rect, buttons, button_texts,
         if idx == selected_tube_idx:
             ty -= SELECT_LIFT * tube_size
         draw_tube_liquid(screen, tx, ty, tube.content, tube_size)
-        draw_tube_outline(screen, tx, ty, tube_size)
+        draw_tube_outline(screen, tx, ty, tube_size, tube.isLocked)
 
     pygame.display.flip()
 

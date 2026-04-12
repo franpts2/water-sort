@@ -240,7 +240,7 @@ def main():
                         if clicked_tube_idx is None:
                             selected_tube_idx = None
                         elif selected_tube_idx is None:
-                            if board.tubes[clicked_tube_idx].content:
+                            if board.tubes[clicked_tube_idx].content and not board.tubes[clicked_tube_idx].isLocked:
                                 selected_tube_idx = clicked_tube_idx
                         elif clicked_tube_idx == selected_tube_idx:
                             selected_tube_idx = None

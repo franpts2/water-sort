@@ -66,10 +66,11 @@ def _tube_interior_mask():
 
 
 # draws outline of tube
-def draw_tube_outline(screen, x, y, size=1.0):
+def draw_tube_outline(screen, x, y, size=1.0, locked=False):
 	tube_width = TUBE_WIDTH * size
 	tube_height = TUBE_HEIGHT * size
 	tube_wall = max(1, int(TUBE_WALL * size))
+	outline_color = GLASS
 	
 	left_x = x + tube_wall // 2
 	right_x = x + tube_width - (tube_wall // 2)
@@ -79,9 +80,9 @@ def draw_tube_outline(screen, x, y, size=1.0):
 	cx = x + tube_width / 2.0
 	cy = y + tube_height - (tube_wall / 2.0) - radius
 
-	pygame.draw.line(screen, GLASS, (left_x, top_y), (left_x, int(cy)), tube_wall)
-	pygame.draw.line(screen, GLASS, (right_x, top_y), (right_x, int(cy)), tube_wall)
-	pygame.draw.line(screen, GLASS, (left_x, top_y), (right_x, top_y), tube_wall)
+	pygame.draw.line(screen, outline_color, (left_x, top_y), (left_x, int(cy)), tube_wall)
+	pygame.draw.line(screen, outline_color, (right_x, top_y), (right_x, int(cy)), tube_wall)
+	pygame.draw.line(screen, outline_color, (left_x, top_y), (right_x, top_y), tube_wall)
 
 	points = []
 	segments = 70
@@ -90,7 +91,7 @@ def draw_tube_outline(screen, x, y, size=1.0):
 		px = cx + radius * math.cos(theta)
 		py = cy + radius * math.sin(theta)
 		points.append((int(px), int(py)))
-	pygame.draw.lines(screen, GLASS, False, points, tube_wall)
+	pygame.draw.lines(screen, outline_color, False, points, tube_wall)
 
 # draws liquid layers for one tube (applies interior mask so liquid is clipped to tube's shape)
 def draw_tube_liquid(screen, x, y, tube_content, size=1.0):
