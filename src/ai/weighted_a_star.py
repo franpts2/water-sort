@@ -9,7 +9,6 @@ from .utils import board_state_to_tuple, make_solver_result
 
 def weighted_a_star_solve(initial_board: Board, heuristic: Callable[[Board], int], weight: float = 1.5) -> dict:
     
-    
     # priority queue: (f_score, counter, board, path)
     open_set = []
     counter = 0     # ensures FIFO for equal f_scores

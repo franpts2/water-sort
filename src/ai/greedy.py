@@ -8,22 +8,11 @@ from .utils import make_solver_result
 
 
 def greedy_solve(initial_board: Board, heuristic_function: Callable[[Board], int]) -> dict:
-    """
-    Greedy algorithm that expands the node with the lowest heuristic value first.
-    
-    Args:
-        initial_board: The initial board state
-        heuristic_function: The heuristic function to evaluate board states
-    
-    Returns:
-        List of moves (tuples of source and destination tube indices) to solve the puzzle,
-        or None if no solution is found.
-    """
-    
+       
     def board_state_to_tuple(board: Board) -> tuple:
         return board.gameState()
     
-    # Priority queue: (heuristic_value, counter, board, path)
+    # priority queue: (heuristic_value, counter, board, path)
     pq = []
     counter = 0
     initial_heuristic = heuristic_function(initial_board)
@@ -36,7 +25,7 @@ def greedy_solve(initial_board: Board, heuristic_function: Callable[[Board], int
     visited.add(board_state_to_tuple(initial_board))
     
     while pq:
-        current_heuristic, _, current_board, path = heapq.heappop(pq)
+        _, _, current_board, path = heapq.heappop(pq)
         
         # Check if puzzle is solved
         if current_board.isSolved():

@@ -24,8 +24,7 @@ def ida_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> d
         
         state_tuple = board_state_to_tuple(board)
         
-        # Transposition Table Check:
-        # If we reached this exact state before with an equal or cheaper cost (g), skip it.
+        # if we reached this exact state before with an equal or cheaper g, skip
         if visited_g.get(state_tuple, float('inf')) <= g:
             return None, float('inf')
         
@@ -49,7 +48,7 @@ def ida_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> d
                 if not validMove(source_tube, dest_tube):
                     continue
 
-                # Use deepcopy and the REAL pour function so it matches the game UI
+                # use deepcopy and the REAL pour function so it matches the game UI
                 child_board = deepcopy(board)
                 pour(child_board.tubes[source_i], child_board.tubes[dest_i])
                 
@@ -77,7 +76,6 @@ def ida_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> d
     
     # iteratively deepen the search
     while True:
-        # Create a fresh visited dictionary for each iteration limit
         visited_g = {}
         
         result, new_threshold = search(initial_board, [], 0, threshold, visited_g)

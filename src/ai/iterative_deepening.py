@@ -7,10 +7,6 @@ from .utils import board_state_to_tuple, make_solver_result
 
 
 def iddfs_solve(initial_board: Board, max_depth: int = 200) -> dict:
-    """
-    Iterative Deepening Depth-First Search (IDDFS) with Graph Search elements.
-    """
-
     analyzed_states = 0
     max_frontier = 1
 
@@ -30,12 +26,10 @@ def iddfs_solve(initial_board: Board, max_depth: int = 200) -> dict:
 
         state_tuple = board_state_to_tuple(board)
         
-        # Transposition Table Check:
-        # If we have visited this exact state previously during this depth iteration
-        # and we had AT LEAST as much depth left as we do now, skip it.
+        # if we have visited this state prev and we had at least as much depth left as we do now, skip
         if visited.get(state_tuple, -1) >= depth_left:
-            return None, False # We don't return True here because the cutoff would have been handled by the better path
-
+            return None, False 
+        
         visited[state_tuple] = depth_left
         analyzed_states += 1
         max_frontier = max(max_frontier, len(path) + 1)
@@ -75,7 +69,6 @@ def iddfs_solve(initial_board: Board, max_depth: int = 200) -> dict:
         return make_solver_result([], max_frontier=1, analyzed_states=0)
 
     for depth_limit in range(1, max_depth + 1):
-        # We pass a fresh dictionary for every new depth limit
         result, cutoff = depth_limited_search(initial_board, depth_limit, [], {})
         
         if result is not None:
