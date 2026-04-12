@@ -1,0 +1,29 @@
+================================================================
+Timestamp: 2026-04-12 17:22:01
+Algorithm: GREEDY
+Level: 10
+Heuristic: ADVANCED
+Solved: True
+Move count: 17
+Elapsed time (s): 21.519976
+Maximum Memory (states in frontier): 16790
+Analyzed States (nodes expanded): 75699
+Solution Quality (moves in winning path): 17
+Path:
+  1. 4 -> 0
+  2. 5 -> 4
+  3. 3 -> 1
+  4. 5 -> 3
+  5. 0 -> 5
+  6. 6 -> 1
+  7. 3 -> 0
+  8. 6 -> 0
+  9. 3 -> 6
+  10. 5 -> 3
+  11. 5 -> 6
+  12. 2 -> 1
+  13. 2 -> 5
+  14. 0 -> 2
+  15. 4 -> 5
+  16. 6 -> 4
+  17. 3 -> 6

@@ -4,9 +4,10 @@ import heapq
 
 from game.state import Board
 from game.moves import validMove, pour
+from .utils import make_solver_result
 
 
-def greedy_solve(initial_board: Board, heuristic_function: Callable[[Board], int]) -> Optional[List[Tuple[int, int]]]:
+def greedy_solve(initial_board: Board, heuristic_function: Callable[[Board], int]) -> dict:
     """
     Greedy algorithm that expands the node with the lowest heuristic value first.
     
@@ -28,6 +29,8 @@ def greedy_solve(initial_board: Board, heuristic_function: Callable[[Board], int
     initial_heuristic = heuristic_function(initial_board)
     heapq.heappush(pq, (initial_heuristic, counter, initial_board, []))
     counter += 1
+    max_frontier = len(pq)
+    analyzed_states = 0
     
     visited = set()
     visited.add(board_state_to_tuple(initial_board))
@@ -37,7 +40,9 @@ def greedy_solve(initial_board: Board, heuristic_function: Callable[[Board], int
         
         # Check if puzzle is solved
         if current_board.isSolved():
-            return path
+            return make_solver_result(path, max_frontier=max_frontier, analyzed_states=analyzed_states)
+
+        analyzed_states += 1
         
         # Generate all possible successor states
         for source_idx in range(len(current_board.tubes)):
@@ -72,6 +77,7 @@ def greedy_solve(initial_board: Board, heuristic_function: Callable[[Board], int
                 # Add to priority queue
                 heapq.heappush(pq, (new_heuristic, counter, board_copy, new_path))
                 counter += 1
+                max_frontier = max(max_frontier, len(pq))
     
     # No solution found
-    return None
+    return make_solver_result(None, max_frontier=max_frontier, analyzed_states=analyzed_states)

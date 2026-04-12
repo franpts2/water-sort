@@ -4,16 +4,18 @@ from typing import List, Tuple, Optional
 
 from game.state import Board
 from game.moves import validMove, pour
-from .utils import board_state_to_tuple
+from .utils import board_state_to_tuple, make_solver_result
 
 
-def bfs_solve(initial_board: Board) -> Optional[List[Tuple[int, int]]]:
+def bfs_solve(initial_board: Board) -> dict:
     # Check if the puzzle is already solved before starting
     if initial_board.isSolved():
-        return []
+        return make_solver_result([], max_frontier=1, analyzed_states=0)
 
     # The queue will store tuples of: (current_board_state, path_of_moves_taken)
     queue = deque([(initial_board, [])])
+    max_frontier = len(queue)
+    analyzed_states = 0
     
     # Keep track of visited states to avoid infinite loops and redundant work
     visited = set()
@@ -21,6 +23,7 @@ def bfs_solve(initial_board: Board) -> Optional[List[Tuple[int, int]]]:
     
     while queue:
         current_board, path = queue.popleft()
+        analyzed_states += 1
         
         # Try all possible moves from the current board state
         for source_idx in range(len(current_board.tubes)):
@@ -42,7 +45,7 @@ def bfs_solve(initial_board: Board) -> Optional[List[Tuple[int, int]]]:
                 
                 # Check if this new move solves the puzzle
                 if board_copy.isSolved():
-                    return path + [(source_idx, dest_idx)]
+                    return make_solver_result(path + [(source_idx, dest_idx)], max_frontier=max_frontier, analyzed_states=analyzed_states)
                 
                 # Convert the new state to a tuple to check if we've seen it
                 state_tuple = board_state_to_tuple(board_copy)
@@ -51,6 +54,7 @@ def bfs_solve(initial_board: Board) -> Optional[List[Tuple[int, int]]]:
                 if state_tuple not in visited:
                     visited.add(state_tuple)
                     queue.append((board_copy, path + [(source_idx, dest_idx)]))
+                    max_frontier = max(max_frontier, len(queue))
                     
     # If the queue empties and no solution was returned, the puzzle is unsolvable
-    return None
+    return make_solver_result(None, max_frontier=max_frontier, analyzed_states=analyzed_states)

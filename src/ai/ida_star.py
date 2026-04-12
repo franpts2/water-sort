@@ -2,12 +2,15 @@ from typing import List, Tuple, Optional, Callable
 
 from game.state import Board
 from game.moves import validMove, pour
-from .utils import board_state_to_tuple
+from .utils import board_state_to_tuple, make_solver_result
 
 
-def ida_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> Optional[List[Tuple[int, int]]]:
+def ida_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> dict:
+    analyzed_states = 0
+    max_frontier = 1
     
     def search(board: Board, path: List[Tuple[int, int]], g: int, threshold: int, visited: set, state_tuple: tuple) -> Tuple[Optional[List[Tuple[int, int]]], int]:
+        nonlocal analyzed_states, max_frontier
         h = heuristic(board)
         f = g + h
         
@@ -24,6 +27,8 @@ def ida_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> O
             return None, float('inf')
         
         visited.add(state_tuple)
+        analyzed_states += 1
+        max_frontier = max(max_frontier, len(path) + 1)
         
         min_threshold = float('inf')
         
@@ -82,11 +87,11 @@ def ida_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> O
         
         # if solution found, return it
         if result is not None:
-            return result
+            return make_solver_result(result, max_frontier=max_frontier, analyzed_states=analyzed_states)
         
         # if no smaller threshold found, no solution exists
         if new_threshold == float('inf'):
-            return None
+            return make_solver_result(None, max_frontier=max_frontier, analyzed_states=analyzed_states)
         
         # update threshold for next iteration
         threshold = new_threshold

@@ -40,7 +40,9 @@ pygame.init()
 
 _parser = LevelParser(Path(__file__).parent.parent / "data" / "levels.json")
 GAME_LEVELS = _parser.parse()
-METRICS_FILE = Path(__file__).parent.parent / "data" / "algorithm_metrics.txt"
+# METRICS_FILE = Path(__file__).parent.parent / "data" / "algorithm_metrics.txt"
+METRICS_FILE = Path(__file__).parent.parent / "data" / "algorithm_metrics_v2.txt"
+
 solution_writer = SolutionWriter(METRICS_FILE)
 
 
@@ -159,6 +161,7 @@ def main():
     computing_thread = None
     computation_result = None
     computing_start_time = None
+    computing_start_perf = None
     computing_buttons = None
     computing_button_texts = None
 
@@ -248,6 +251,7 @@ def main():
                         )
                         computing_thread.start()
                         computing_start_time = pygame.time.get_ticks()
+                        computing_start_perf = perf_counter()
                         current_state = GameState.COMPUTING
             
             elif current_state == GameState.ALGOS_OVERVIEW:
@@ -276,6 +280,7 @@ def main():
                     )
                     computing_thread.start()
                     computing_start_time = pygame.time.get_ticks()
+                    computing_start_perf = perf_counter()
                     current_state = GameState.COMPUTING
             
             # Handle heuristics info screen
@@ -363,6 +368,7 @@ def main():
                             )
                             computing_thread.start()
                             computing_start_time = pygame.time.get_ticks()
+                            computing_start_perf = perf_counter()
                             current_state = GameState.COMPUTING
                         else:
                             board = loadGame(level_num)
@@ -397,16 +403,45 @@ def main():
             
             # Check if computation is complete
             if computation_result.completed:
-                solution = computation_result.solution
-                start_time = computing_start_time / 1000  # Convert to seconds for consistency
+                raw_result = computation_result.solution
+                max_frontier = None
+                analyzed_states = None
+
+                if isinstance(raw_result, dict):
+                    solution = raw_result.get("path")
+                    max_frontier = raw_result.get("max_frontier")
+                    analyzed_states = raw_result.get("analyzed_states")
+                else:
+                    solution = raw_result
+
                 end_time = perf_counter()
+                elapsed_seconds = end_time - computing_start_perf if computing_start_perf is not None else 0.0
+                solution_quality = len(solution) if solution is not None else None
                 
                 # Write metrics
                 if solution is not None:
-                    solution_writer.write_run(algorithm, level_num, heuristic, solution, end_time - start_time)
+                    solution_writer.write_run(
+                        algorithm,
+                        level_num,
+                        heuristic,
+                        solution,
+                        elapsed_seconds,
+                        maximum_memory=max_frontier,
+                        analyzed_states=analyzed_states,
+                        solution_quality=solution_quality,
+                    )
                 else:
                     print(f"No solution found for level {level_num} with {algorithm}")
-                    solution_writer.write_run(algorithm, level_num, heuristic, None, end_time - start_time)
+                    solution_writer.write_run(
+                        algorithm,
+                        level_num,
+                        heuristic,
+                        None,
+                        elapsed_seconds,
+                        maximum_memory=max_frontier,
+                        analyzed_states=analyzed_states,
+                        solution_quality=solution_quality,
+                    )
                 
                 # Transition to playing screen
                 play_title, play_title_rect, play_buttons, play_button_texts = setup_playing_screen(level_num, play_mode)
