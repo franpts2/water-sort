@@ -15,6 +15,36 @@ H_SPACING = 28
 V_SPACING = 56
 MAX_COLS = 6
 SELECT_LIFT = 26
+TOP_MARGIN = 140
+BOTTOM_MARGIN = 20
+MULTIROW_SCALE_CAP = 0.82
+MULTIROW_BOTTOM_MARGIN = 52
+MULTIROW_TOP_TARGET = 205
+
+
+def _compute_layout(num_tubes):
+	if num_tubes <= 0:
+		return 1.0, BOARD_TOP, TUBE_WIDTH, TUBE_HEIGHT, H_SPACING, V_SPACING
+
+	cols = min(MAX_COLS, max(1, num_tubes))
+	rows = math.ceil(num_tubes / cols)
+
+	# Keep the normal single-row layout unchanged.
+	if rows == 1:
+		return 1.0, BOARD_TOP, TUBE_WIDTH, TUBE_HEIGHT, H_SPACING, V_SPACING
+
+	available_height = SCREEN_HEIGHT - TOP_MARGIN - BOTTOM_MARGIN
+	base_height = (rows * TUBE_HEIGHT) + ((rows - 1) * V_SPACING)
+	scale = min(MULTIROW_SCALE_CAP, available_height / base_height)
+
+	tube_width = TUBE_WIDTH * scale
+	tube_height = TUBE_HEIGHT * scale
+	h_spacing = H_SPACING * scale
+	v_spacing = V_SPACING * scale
+	board_height = (rows * tube_height) + ((rows - 1) * v_spacing)
+	board_top = max(TOP_MARGIN, min(MULTIROW_TOP_TARGET, SCREEN_HEIGHT - MULTIROW_BOTTOM_MARGIN - board_height))
+
+	return scale, board_top, tube_width, tube_height, h_spacing, v_spacing
 
 # figuratively draws tube mask as rectangle + circle shape
 def _tube_interior_mask():
@@ -107,33 +137,39 @@ def compute_tube_positions(num_tubes):
 	if num_tubes <= 0:
 		return []
 
+	scale, board_top, tube_width, tube_height, h_spacing, v_spacing = _compute_layout(num_tubes)
 	cols = min(MAX_COLS, max(1, num_tubes))
 
-	board_width = (cols * TUBE_WIDTH) + ((cols - 1) * H_SPACING)
+	board_width = (cols * tube_width) + ((cols - 1) * h_spacing)
 	start_x = (SCREEN_WIDTH - board_width) // 2
 
 	positions = []
 	for idx in range(num_tubes):
 		row = idx // cols
 		col = idx % cols
-		x = start_x + col * (TUBE_WIDTH + H_SPACING)
-		y = BOARD_TOP + row * (TUBE_HEIGHT + V_SPACING)
-
-		# If a row would go off-screen, compress vertical spacing.
-		if y + TUBE_HEIGHT > SCREEN_HEIGHT - 20 and row > 0:
-			y = BOARD_TOP + row * (TUBE_HEIGHT + 20)
+		x = start_x + col * (tube_width + h_spacing)
+		y = board_top + row * (tube_height + v_spacing)
 
 		positions.append((x, y))
 	return positions
 
 
+def get_tube_size(num_tubes):
+	scale, _, _, _, _, _ = _compute_layout(num_tubes)
+	return scale
+
+
 def get_tube_rects(num_tubes, selected_tube_idx=None):
 	positions = compute_tube_positions(num_tubes)
+	size = get_tube_size(num_tubes)
+	tube_width = TUBE_WIDTH * size
+	tube_height = TUBE_HEIGHT * size
+	select_lift = SELECT_LIFT * size
 	rects = []
 	for idx, (x, y) in enumerate(positions):
 		if idx == selected_tube_idx:
-			y -= SELECT_LIFT
-		rects.append(pygame.Rect(x, y, TUBE_WIDTH, TUBE_HEIGHT))
+			y -= select_lift
+		rects.append(pygame.Rect(x, y, tube_width, tube_height))
 	return rects
 
 

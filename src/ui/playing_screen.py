@@ -2,7 +2,7 @@ import pygame
 from constants import FONT_PATH, SCREEN_WIDTH, BORDER_WIDTH
 from ui.colors import PURPLE, CREAM
 from ui.screens_utils import create_back_button, create_hint_button, ICON_BUTTON_BORDER_RADIUS
-from ui.draw_tube import compute_tube_positions, draw_tube_liquid, draw_tube_outline, SELECT_LIFT
+from ui.draw_tube import compute_tube_positions, draw_tube_liquid, draw_tube_outline, get_tube_size, SELECT_LIFT
 
 def setup_playing_screen(level_num, play_mode=None):
     pygame.display.set_caption(f"Water Sort - Level {level_num}")
@@ -48,12 +48,13 @@ def draw_playing_screen(screen, board, title, title_rect, buttons, button_texts,
 
     # Tubes board
     tube_positions = compute_tube_positions(len(board.tubes))
+    tube_size = get_tube_size(len(board.tubes))
     for idx, tube in enumerate(board.tubes):
         tx, ty = tube_positions[idx]
         if idx == selected_tube_idx:
-            ty -= SELECT_LIFT
-        draw_tube_liquid(screen, tx, ty, tube.content)
-        draw_tube_outline(screen, tx, ty)
+            ty -= SELECT_LIFT * tube_size
+        draw_tube_liquid(screen, tx, ty, tube.content, tube_size)
+        draw_tube_outline(screen, tx, ty, tube_size)
 
     pygame.display.flip()
 
