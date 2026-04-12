@@ -1,32 +1,35 @@
+from copy import deepcopy
 from typing import List, Tuple, Optional, Callable
 
 from game.state import Board
 from game.moves import validMove, pour
 from .utils import board_state_to_tuple, make_solver_result
 
-
 def ida_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> dict:
     analyzed_states = 0
     max_frontier = 1
     
-    def search(board: Board, path: List[Tuple[int, int]], g: int, threshold: int, visited: set, state_tuple: tuple) -> Tuple[Optional[List[Tuple[int, int]]], int]:
+    def search(board: Board, path: List[Tuple[int, int]], g: int, threshold: int, visited_g: dict) -> Tuple[Optional[List[Tuple[int, int]]], int]:
         nonlocal analyzed_states, max_frontier
         h = heuristic(board)
         f = g + h
         
-        # if f exceeds threshold, f as candidate for next iteration
+        # if f exceeds threshold, return f as candidate for next iteration
         if f > threshold:
             return None, f
         
         # check if puzzle is solved
         if board.isSolved():
-            return path.copy(), threshold
+            return path, threshold
         
-        # skip if already visited in this iteration
-        if state_tuple in visited:
+        state_tuple = board_state_to_tuple(board)
+        
+        # Transposition Table Check:
+        # If we reached this exact state before with an equal or cheaper cost (g), skip it.
+        if visited_g.get(state_tuple, float('inf')) <= g:
             return None, float('inf')
         
-        visited.add(state_tuple)
+        visited_g[state_tuple] = g
         analyzed_states += 1
         max_frontier = max(max_frontier, len(path) + 1)
         
@@ -46,33 +49,26 @@ def ida_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> d
                 if not validMove(source_tube, dest_tube):
                     continue
 
-                # apply one reversible move
-                moved_color = source_tube.content.pop()
-                dest_tube.content.append(moved_color)
+                # Use deepcopy and the REAL pour function so it matches the game UI
+                child_board = deepcopy(board)
+                pour(child_board.tubes[source_i], child_board.tubes[dest_i])
                 
-                # append to mutable path (no new list allocation)
-                path.append((source_i, dest_i))
-                
-                # compute new state tuple
-                new_state_tuple = board_state_to_tuple(board)
-                result, new_threshold = search(board, path, g + 1, threshold, visited, new_state_tuple)
+                result, new_threshold = search(
+                    child_board, 
+                    path + [(source_i, dest_i)], 
+                    g + 1, 
+                    threshold, 
+                    visited_g
+                )
 
-                # undo the move and path
-                dest_tube.content.pop()
-                source_tube.content.append(moved_color)
-                path.pop()
-
-                # if solution found, return it after restoring state
+                # if solution found, bubble it up immediately
                 if result is not None:
-                    visited.remove(state_tuple)
                     return result, threshold
                 
                 # track minimum threshold that exceeded current one
                 if new_threshold < min_threshold:
                     min_threshold = new_threshold
 
-        # remove current node from recursion stack before backtracking
-        visited.remove(state_tuple)
         return None, min_threshold
     
     # init threshold w heuristic value of initial state
@@ -81,9 +77,10 @@ def ida_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> d
     
     # iteratively deepen the search
     while True:
-        visited = set()
-        initial_state_tuple = board_state_to_tuple(initial_board)
-        result, new_threshold = search(initial_board, [], 0, threshold, visited, initial_state_tuple)
+        # Create a fresh visited dictionary for each iteration limit
+        visited_g = {}
+        
+        result, new_threshold = search(initial_board, [], 0, threshold, visited_g)
         
         # if solution found, return it
         if result is not None:
