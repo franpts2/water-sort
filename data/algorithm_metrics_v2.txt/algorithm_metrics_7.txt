@@ -23,3 +23,178 @@ Path:
   11. 4 -> 5
   12. 3 -> 4
   13. 2 -> 3
+================================================================
+Timestamp: 2026-04-12 19:41:37
+Algorithm: GREEDY
+Level: 7
+Heuristic: SIMPLE
+Solved: True
+Move count: 12
+Elapsed time (s): 0.023203
+Maximum Memory (states in frontier): 131
+Analyzed States (nodes expanded): 37
+Solution Quality (moves in winning path): 12
+Path:
+  1. 6 -> 0
+  2. 5 -> 0
+  3. 2 -> 6
+  4. 3 -> 5
+  5. 4 -> 3
+  6. 4 -> 6
+  7. 3 -> 4
+  8. 5 -> 3
+  9. 5 -> 6
+  10. 4 -> 5
+  11. 3 -> 4
+  12. 2 -> 3
+================================================================
+Timestamp: 2026-04-12 20:16:38
+Algorithm: ITERATIVE
+DEEPENING
+Level: 7
+Heuristic: N/A
+Solved: True
+Move count: 12
+Elapsed time (s): 22.225424
+Maximum Memory (states in frontier): 12
+Analyzed States (nodes expanded): 71084
+Solution Quality (moves in winning path): 12
+Path:
+  1. 5 -> 0
+  2. 3 -> 5
+  3. 4 -> 3
+  4. 2 -> 4
+  5. 6 -> 0
+  6. 4 -> 6
+  7. 3 -> 4
+  8. 5 -> 3
+  9. 5 -> 6
+  10. 4 -> 5
+  11. 3 -> 4
+  12. 2 -> 3
+================================================================
+Timestamp: 2026-04-12 20:28:48
+Algorithm: IDA*
+Level: 7
+Heuristic: SIMPLE
+Solved: True
+Move count: 37
+Elapsed time (s): 0.011457
+Maximum Memory (states in frontier): 37
+Analyzed States (nodes expanded): 89
+Solution Quality (moves in winning path): 37
+Path:
+  1. 6 -> 0
+  2. 6 -> 0
+  3. 6 -> 0
+  4. 2 -> 6
+  5. 5 -> 0
+  6. 3 -> 5
+  7. 4 -> 3
+  8. 4 -> 6
+  9. 3 -> 4
+  10. 3 -> 4
+  11. 5 -> 3
+  12. 5 -> 3
+  13. 5 -> 6
+  14. 2 -> 1
+  15. 2 -> 1
+  16. 2 -> 1
+  17. 4 -> 5
+  18. 4 -> 5
+  19. 4 -> 5
+  20. 1 -> 2
+  21. 1 -> 2
+  22. 1 -> 2
+  23. 3 -> 1
+  24. 1 -> 4
+  25. 2 -> 1
+  26. 2 -> 1
+  27. 2 -> 1
+  28. 3 -> 4
+  29. 3 -> 4
+  30. 1 -> 2
+  31. 1 -> 2
+  32. 1 -> 2
+  33. 2 -> 3
+  34. 2 -> 1
+  35. 1 -> 3
+  36. 2 -> 1
+  37. 1 -> 3
+================================================================
+Timestamp: 2026-04-12 20:43:09
+Algorithm: IDA*
+Level: 7
+Heuristic: SIMPLE
+Solved: True
+Move count: 20
+Elapsed time (s): 0.007573
+Maximum Memory (states in frontier): 20
+Analyzed States (nodes expanded): 24
+Solution Quality (moves in winning path): 20
+Path:
+  1. 6 -> 0
+  2. 2 -> 6
+  3. 5 -> 0
+  4. 2 -> 1
+  5. 3 -> 5
+  6. 1 -> 2
+  7. 4 -> 3
+  8. 2 -> 1
+  9. 4 -> 6
+  10. 1 -> 2
+  11. 3 -> 4
+  12. 5 -> 3
+  13. 5 -> 6
+  14. 2 -> 1
+  15. 4 -> 5
+  16. 1 -> 2
+  17. 3 -> 1
+  18. 1 -> 4
+  19. 2 -> 1
+  20. 1 -> 3
+================================================================
+Timestamp: 2026-04-12 20:50:40
+Algorithm: IDA*
+Level: 7
+Heuristic: ADVANCED
+Solved: True
+Move count: 33
+Elapsed time (s): 0.017235
+Maximum Memory (states in frontier): 33
+Analyzed States (nodes expanded): 36
+Solution Quality (moves in winning path): 33
+Path:
+  1. 6 -> 0
+  2. 2 -> 6
+  3. 0 -> 1
+  4. 2 -> 0
+  5. 1 -> 2
+  6. 0 -> 1
+  7. 2 -> 0
+  8. 5 -> 0
+  9. 1 -> 2
+  10. 3 -> 1
+  11. 1 -> 5
+  12. 2 -> 1
+  13. 3 -> 2
+  14. 4 -> 2
+  15. 4 -> 6
+  16. 2 -> 4
+  17. 1 -> 2
+  18. 3 -> 1
+  19. 2 -> 3
+  20. 1 -> 2
+  21. 4 -> 1
+  22. 2 -> 4
+  23. 1 -> 2
+  24. 4 -> 1
+  25. 2 -> 4
+  26. 1 -> 2
+  27. 4 -> 1
+  28. 5 -> 2
+  29. 1 -> 4
+  30. 5 -> 1
+  31. 1 -> 6
+  32. 4 -> 1
+  33. 1 -> 5

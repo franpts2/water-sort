@@ -1,14 +1,14 @@
 from game.state import Board
 from ai.heuristic_checks import count_completed, count_pure, count_blocks, count_trapped
 
-# Lower is better. A solved board should be close to 0.
+# lower is better. A solved board should be close to 0.
 def calc_heuristic_simple(board: Board) -> int:
     non_empty_tubes = sum(1 for tube in board.tubes if tube.content)
     remaining_completed = max(0, non_empty_tubes - count_completed(board))
     remaining_pure = max(0, non_empty_tubes - count_pure(board))
     return (10 * remaining_completed) + remaining_pure
 
-# Lower is better. Penalize unfinished structure and disorder.
+# lower is better - penalize unfinished structure and disorder
 def calc_heuristic_advanced(board: Board) -> int:
     non_empty_tubes = sum(1 for tube in board.tubes if tube.content)
     completed = count_completed(board)

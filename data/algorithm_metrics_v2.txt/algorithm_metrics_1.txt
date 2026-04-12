@@ -15,3 +15,109 @@ Path:
   3. 1 -> 2
   4. 1 -> 0
   5. 1 -> 2
+================================================================
+Timestamp: 2026-04-12 19:41:14
+Algorithm: GREEDY
+Level: 1
+Heuristic: SIMPLE
+Solved: True
+Move count: 5
+Elapsed time (s): 0.005762
+Maximum Memory (states in frontier): 5
+Analyzed States (nodes expanded): 5
+Solution Quality (moves in winning path): 5
+Path:
+  1. 2 -> 0
+  2. 1 -> 0
+  3. 1 -> 2
+  4. 1 -> 0
+  5. 1 -> 2
+================================================================
+Timestamp: 2026-04-12 19:46:51
+Algorithm: ITERATIVE
+DEEPENING
+Level: 1
+Heuristic: N/A
+Solved: True
+Move count: 5
+Elapsed time (s): 0.006091
+Maximum Memory (states in frontier): 5
+Analyzed States (nodes expanded): 24
+Solution Quality (moves in winning path): 5
+Path:
+  1. 1 -> 0
+  2. 2 -> 0
+  3. 1 -> 2
+  4. 1 -> 0
+  5. 1 -> 2
+================================================================
+Timestamp: 2026-04-12 20:14:55
+Algorithm: ITERATIVE
+DEEPENING
+Level: 1
+Heuristic: N/A
+Solved: True
+Move count: 5
+Elapsed time (s): 0.005817
+Maximum Memory (states in frontier): 5
+Analyzed States (nodes expanded): 20
+Solution Quality (moves in winning path): 5
+Path:
+  1. 1 -> 0
+  2. 2 -> 0
+  3. 1 -> 2
+  4. 1 -> 0
+  5. 1 -> 2
+================================================================
+Timestamp: 2026-04-12 20:27:58
+Algorithm: IDA*
+Level: 1
+Heuristic: SIMPLE
+Solved: True
+Move count: 6
+Elapsed time (s): 0.005908
+Maximum Memory (states in frontier): 6
+Analyzed States (nodes expanded): 21
+Solution Quality (moves in winning path): 6
+Path:
+  1. 1 -> 0
+  2. 2 -> 0
+  3. 2 -> 0
+  4. 1 -> 2
+  5. 1 -> 0
+  6. 1 -> 2
+================================================================
+Timestamp: 2026-04-12 20:42:35
+Algorithm: IDA*
+Level: 1
+Heuristic: SIMPLE
+Solved: True
+Move count: 5
+Elapsed time (s): 0.004655
+Maximum Memory (states in frontier): 5
+Analyzed States (nodes expanded): 12
+Solution Quality (moves in winning path): 5
+Path:
+  1. 1 -> 0
+  2. 2 -> 0
+  3. 1 -> 2
+  4. 1 -> 0
+  5. 1 -> 2
+================================================================
+Timestamp: 2026-04-12 20:49:54
+Algorithm: IDA*
+Level: 1
+Heuristic: ADVANCED
+Solved: True
+Move count: 6
+Elapsed time (s): 0.006143
+Maximum Memory (states in frontier): 6
+Analyzed States (nodes expanded): 7
+Solution Quality (moves in winning path): 6
+Path:
+  1. 2 -> 0
+  2. 1 -> 0
+  3. 1 -> 2
+  4. 0 -> 1
+  5. 1 -> 0
+  6. 1 -> 2
