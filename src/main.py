@@ -546,6 +546,7 @@ def main():
                     score=level_completed_score,
                     moves=level_move_count,
                     elapsed_ms=total_elapsed_ms,
+                    level_num=level_num,
                 )
                 current_state = GameState.LEVEL_COMPLETED
 

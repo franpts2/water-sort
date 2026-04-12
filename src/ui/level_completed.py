@@ -15,7 +15,7 @@ SCORE_VALUE_Y = SCREEN_MID_Y + 62
 DETAILS_Y = SCREEN_MID_Y + 122
 
 
-def setup_level_completed_screen(show_next=True, score=None, moves=None, elapsed_ms=None):
+def setup_level_completed_screen(show_next=True, score=None, moves=None, elapsed_ms=None, level_num=None):
 	pygame.display.set_caption("Water Sort")
 
 	title_font = pygame.font.Font(FONT_PATH, 72)
@@ -25,7 +25,11 @@ def setup_level_completed_screen(show_next=True, score=None, moves=None, elapsed
 	score_suffix_font = pygame.font.Font(FONT_PATH, 34)
 	stats_font = pygame.font.Font(FONT_PATH, 24)
 
-	title = title_font.render("LEVEL COMPLETED!", True, CREAM)
+	if level_num is not None:
+		title_text = f"LEVEL {level_num} COMPLETED!"
+	else:
+		title_text = "LEVEL COMPLETED!"
+	title = title_font.render(title_text, True, CREAM)
 	title_rect = title.get_rect(center=(SCREEN_MID_X, TITLE_Y))
 
 	if show_next:
