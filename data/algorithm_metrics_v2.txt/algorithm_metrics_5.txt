@@ -142,3 +142,58 @@ Path:
   24. 0 -> 2
   25. 0 -> 2
   26. 0 -> 2
+================================================================
+Timestamp: 2026-04-12 20:42:51
+Algorithm: IDA*
+Level: 5
+Heuristic: SIMPLE
+Solved: True
+Move count: 14
+Elapsed time (s): 0.038564
+Maximum Memory (states in frontier): 14
+Analyzed States (nodes expanded): 261
+Solution Quality (moves in winning path): 14
+Path:
+  1. 1 -> 0
+  2. 2 -> 1
+  3. 2 -> 0
+  4. 3 -> 2
+  5. 4 -> 3
+  6. 4 -> 2
+  7. 1 -> 4
+  8. 3 -> 1
+  9. 3 -> 0
+  10. 4 -> 3
+  11. 0 -> 4
+  12. 1 -> 0
+  13. 2 -> 1
+  14. 0 -> 2
+================================================================
+Timestamp: 2026-04-12 20:50:12
+Algorithm: IDA*
+Level: 5
+Heuristic: ADVANCED
+Solved: True
+Move count: 17
+Elapsed time (s): 0.005485
+Maximum Memory (states in frontier): 17
+Analyzed States (nodes expanded): 18
+Solution Quality (moves in winning path): 17
+Path:
+  1. 1 -> 0
+  2. 2 -> 1
+  3. 0 -> 2
+  4. 1 -> 0
+  5. 4 -> 1
+  6. 3 -> 4
+  7. 1 -> 3
+  8. 3 -> 1
+  9. 2 -> 3
+  10. 4 -> 2
+  11. 0 -> 4
+  12. 1 -> 0
+  13. 2 -> 1
+  14. 0 -> 2
+  15. 3 -> 0
+  16. 4 -> 3
+  17. 0 -> 4
