@@ -307,6 +307,7 @@ def main():
                 else:
                     # Handle no solution found
                     print(f"No solution found for level {level_num} with {algorithm}")
+                    solution_writer.write_run(algorithm, level_num, heuristic, None, end_time - start_time)
                     # Optionally, switch back to a selection screen
                     current_state = GameState.ALGORITHM_SELECT
 
