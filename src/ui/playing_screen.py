@@ -1,10 +1,10 @@
 import pygame
 from constants import FONT_PATH, SCREEN_WIDTH, BORDER_WIDTH
 from ui.colors import PURPLE, CREAM
-from ui.screens_utils import create_back_button
+from ui.screens_utils import create_back_button, create_hint_button, ICON_BUTTON_BORDER_RADIUS
 from ui.draw_tube import compute_tube_positions, draw_tube_liquid, draw_tube_outline, SELECT_LIFT
 
-def setup_playing_screen(level_num):
+def setup_playing_screen(level_num, play_mode=None):
     pygame.display.set_caption(f"Water Sort - Level {level_num}")
 
     title_font = pygame.font.Font(FONT_PATH, 56)
@@ -16,6 +16,13 @@ def setup_playing_screen(level_num):
 
     buttons = {"back": back_button}
     button_texts = {"back": (back_text, back_text_rect)}
+
+    # Add hint button for human mode
+    if play_mode == "human":
+        hint_button, hint_text = create_hint_button(spacing_from_right=48)
+        hint_text_rect = hint_text.get_rect(center=hint_button.center)
+        buttons["hint"] = hint_button
+        button_texts["hint"] = (hint_text, hint_text_rect)
 
     return title, title_rect, buttons, button_texts
 
@@ -29,9 +36,15 @@ def draw_playing_screen(screen, board, title, title_rect, buttons, button_texts,
     # Header
     screen.blit(title, title_rect)
 
-    # Back button
+    # Draw back button text (no background)
     back_text, back_text_rect = button_texts["back"]
     screen.blit(back_text, back_text_rect)
+
+    # Draw hint button with cream background (if present)
+    if "hint" in buttons and "hint" in button_texts:
+        pygame.draw.rect(screen, CREAM, buttons["hint"], border_radius=ICON_BUTTON_BORDER_RADIUS)
+        hint_text, hint_text_rect = button_texts["hint"]
+        screen.blit(hint_text, hint_text_rect)
 
     # Tubes board
     tube_positions = compute_tube_positions(len(board.tubes))
@@ -49,6 +62,8 @@ def handle_playing_input(event, buttons):
     if event.type == pygame.MOUSEBUTTONDOWN:
         if buttons["back"].collidepoint(event.pos):
             return "back"
+        if "hint" in buttons and buttons["hint"].collidepoint(event.pos):
+            return "hint"
 
     if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
         return "back"

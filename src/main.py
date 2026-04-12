@@ -6,6 +6,7 @@ from game.levels import LevelParser
 from game.state import Board, Tube
 from game.moves import pour
 from game_state import GameState
+from game.hints import apply_hint
 
 from constants import SCREEN_SIZE
 
@@ -204,6 +205,11 @@ def main():
                     play_title = None
                     selected_tube_idx = None
                     current_state = GameState.LEVEL_SELECT
+                elif result == "hint":
+                    if apply_hint(board):
+                        selected_tube_idx = None
+                        if board.isSolved():
+                            print("Puzzle solved!")
                 elif play_mode == "human" and board is not None and event.type == pygame.MOUSEBUTTONDOWN:
                     clicked_tube_idx = get_clicked_tube_index(event.pos, len(board.tubes), selected_tube_idx)
 
@@ -242,7 +248,7 @@ def main():
             if board is None:
                 board = loadGame(level_num)
                 selected_tube_idx = None
-                play_title, play_title_rect, play_buttons, play_button_texts = setup_playing_screen(level_num)
+                play_title, play_title_rect, play_buttons, play_button_texts = setup_playing_screen(level_num, play_mode)
                 last_ai_move_time = pygame.time.get_ticks()
                 
                 if play_mode == "ai":
