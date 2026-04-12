@@ -40,9 +40,10 @@ def ida_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> O
                 # check if move is valid
                 if not validMove(source_tube, dest_tube):
                     continue
-                
-                # make the move on the board
-                pour(source_tube, dest_tube)
+
+                # apply one reversible move
+                moved_color = source_tube.content.pop()
+                dest_tube.content.append(moved_color)
                 
                 # append to mutable path (no new list allocation)
                 path.append((source_i, dest_i))
@@ -50,20 +51,23 @@ def ida_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> O
                 # compute new state tuple
                 new_state_tuple = board_state_to_tuple(board)
                 result, new_threshold = search(board, path, g + 1, threshold, visited, new_state_tuple)
-                
-                # if solution found, return it
-                if result is not None:
-                    return result, threshold
-                
+
                 # undo the move and path
-                popped_element = dest_tube.content.pop()
-                source_tube.content.append(popped_element)
+                dest_tube.content.pop()
+                source_tube.content.append(moved_color)
                 path.pop()
+
+                # if solution found, return it after restoring state
+                if result is not None:
+                    visited.remove(state_tuple)
+                    return result, threshold
                 
                 # track minimum threshold that exceeded current one
                 if new_threshold < min_threshold:
                     min_threshold = new_threshold
-        
+
+        # remove current node from recursion stack before backtracking
+        visited.remove(state_tuple)
         return None, min_threshold
     
     # init threshold w heuristic value of initial state
