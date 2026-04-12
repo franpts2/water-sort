@@ -20,6 +20,7 @@ from ai.a_star import a_star_solve
 from ai.weighted_a_star import weighted_a_star_solve
 from ai.greedy import greedy_solve
 from ai.ida_star import ida_star_solve
+from ai.iterative_deepening import iddfs_solve
 from ai.sma_star import sma_star_solve
 from ai.heuristics import calc_heuristic_simple, calc_heuristic_advanced
 
@@ -250,6 +251,9 @@ def main():
                     elif algorithm == "GREEDY":
                         print(f"Solving level {level_num} with Greedy (Heuristic: {heuristic})...")
                         solution = greedy_solve(board, heuristic_function)
+                    elif algorithm == "ITERATIVE\nDEEPENING":
+                        print(f"Solving level {level_num} with Iterative Deepening...")
+                        solution = iddfs_solve(board)
                     elif algorithm == "IDA*":
                         print(f"Solving level {level_num} with IDA* (Heuristic: {heuristic})...")
                         solution = ida_star_solve(board, heuristic_function)
