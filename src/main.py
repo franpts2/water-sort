@@ -146,6 +146,12 @@ def main():
                 elif result == "help":
                     instructions_previous_state = GameState.INITIAL_SCREEN
                     current_state = GameState.INSTRUCTIONS
+
+            # Handle instructions screen
+            elif current_state == GameState.INSTRUCTIONS:
+                result = handle_instructions_input(event, instructions_buttons)
+                if result == "back":
+                    current_state = instructions_previous_state
             
             # Handle level selection
             elif current_state == GameState.LEVEL_SELECT:
