@@ -14,18 +14,23 @@ You will also need `pip` for installing packages.
 
 ### Installation
 
-1. Clone the repository:
-   ```sh
-   git clone https://github.com/le0nor/IA_2526.git
-   ```
-2. Navigate to the project directory:
-   ```sh
-   cd IA_2526
-   ```
-3. Install the required packages:
-   ```sh
-   pip install -r requirements.txt
-   ```
+1.  Unzip the project folder.
+2.  Navigate to the project directory:
+    ```sh
+    cd IA_2526
+    ```
+3.  Install the required packages (see below).
+
+## Needed Packages
+
+This project requires the following Python package:
+
+*   `pygame-ce`: For the game's graphical user interface.
+
+You can install it using pip:
+```sh
+pip install pygame-ce
+```
 
 ## How to Run
 
