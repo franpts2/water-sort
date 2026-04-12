@@ -18,9 +18,9 @@ def pour(source_tube: Tube, destiny_tube: Tube) -> bool:
     color_to_pour = source_tube.top
 
     # Keep pouring as long as:
-    # 1. The source tube is not empty
-    # 2. The top color of the source tube is the same as the one we started pouring
-    # 3. The destination tube has room for more liquid
+    # 1. source tube is not empty
+    # 2. top color of the source tube is the same as the one we started pouring
+    # 3. destination tube has room for more liquid
     while (source_tube.content and 
            source_tube.top == color_to_pour and 
            not destiny_tube.isFull()):

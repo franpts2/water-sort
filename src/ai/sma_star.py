@@ -63,14 +63,14 @@ def sma_star_solve(initial_board: Board,
         if not open_set:
             return make_solver_result(None, max_frontier=max_frontier, analyzed_states=analyzed_states)
         
-        f_score, _, curr_state = heapq.heappop(open_set)
+        _, _, curr_state = heapq.heappop(open_set)
         in_open_set.discard(curr_state)
         
-        # Reconstruct board from state tuple
+        # reconstruct board from state tuple
         curr_board = Board(list(initial_board.tubes[0].__class__(tube.content) for tube in initial_board.tubes))
         path = reconstruct_path(curr_state)
         
-        # Replay moves to reach current state
+        # replay moves to reach current state
         for src_i, dest_i in path:
             pour(curr_board.tubes[src_i], curr_board.tubes[dest_i])
         
@@ -84,7 +84,7 @@ def sma_star_solve(initial_board: Board,
         visited.add(curr_state)
         analyzed_states += 1
         
-        # expand all successors (in-place modifications with undo)
+        # expand all successors
         for src_i in range(len(curr_board.tubes)):
             for dest_i in range(len(curr_board.tubes)):
                 
@@ -97,13 +97,10 @@ def sma_star_solve(initial_board: Board,
                 if not validMove(src_tube, dest_tube):
                     continue
                 
-                # 1. Record the size before pouring
                 initial_dest_len = len(dest_tube.content)
                 
-                # 2. make move in-place
                 pour(src_tube, dest_tube)
                 
-                # 3. get new state
                 new_state = board_state_to_tuple(curr_board)
                 
                 # calc costs (current path + 1 for new move)
@@ -124,7 +121,7 @@ def sma_star_solve(initial_board: Board,
                             in_open_set.add(new_state)
                             max_frontier = max(max_frontier, len(in_open_set))
                 
-                # 4. UNDO MOVE CORRECTLY
+                # undo move
                 amount_poured = len(dest_tube.content) - initial_dest_len
                 for _ in range(amount_poured):
                     src_tube.content.append(dest_tube.content.pop())

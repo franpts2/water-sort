@@ -25,6 +25,7 @@ from ui.level_completed import setup_level_completed_screen, draw_level_complete
 from ui.computing_screen import setup_computing_screen, draw_computing_screen
 from ui.screens_utils import handle_button_input
 from ui.draw_tube import get_clicked_tube_index
+
 from ai.dfs import dfs_solve
 from ai.bfs import bfs_solve
 from ai.ucs import ucs_solve
@@ -38,18 +39,14 @@ from ai.heuristics import calc_heuristic_simple, calc_heuristic_advanced
 from ai.heuristic_checks import count_trapped
 from ai.solution_writer import SolutionWriter
 
-# Initialize pygame
 pygame.init()
 
-# Increase recursion limit to handle deeper searches
 sys.setrecursionlimit(10000)
 
-# Timeout configuration (3 minutes)
-TIMEOUT_SECONDS = 180
+TIMEOUT_SECONDS = 180 # 3 mins
 
 _parser = LevelParser(Path(__file__).parent.parent / "data" / "levels.json")
 GAME_LEVELS = _parser.parse()
-# METRICS_FILE = Path(__file__).parent.parent / "data" / "algorithm_metrics.txt"
 METRICS_FILE = Path(__file__).parent.parent / "data" / "algorithm_metrics_v2.txt"
 
 solution_writer = SolutionWriter(METRICS_FILE)
@@ -67,7 +64,7 @@ def loadGame(level):
     return Board(myTubes)
 
 
-# Helper class to store computation result
+# helper class to store computation result
 class ComputationResult:
     def __init__(self):
         self.solution = None
@@ -76,7 +73,7 @@ class ComputationResult:
 
 
 def run_algorithm_thread(board, algorithm, heuristic_function, result_container):
-    """Run the selected algorithm in a separate thread and store the result."""
+    """Run the selected algorithm in a separate thread and store the result"""
     try:
         if algorithm == "DFS":
             result_container.solution = dfs_solve(board)
@@ -112,9 +109,9 @@ def main():
     level_num = None
     available_levels = list(GAME_LEVELS.values())
     play_mode = None  # "ai" or "human"
-    algorithm = None  # Selected algorithm
-    heuristic = None  # Selected heuristic ("SIMPLE" or "ADVANCED")
-    heuristic_function = None  # The actual heuristic function to use
+    algorithm = None
+    heuristic = None  # "SIMPLE" or "ADVANCED"
+    heuristic_function = None
     solution_writer = SolutionWriter(METRICS_FILE)
 
 
@@ -171,7 +168,7 @@ def main():
     last_ai_move_time = 0
     ai_move_delay_ms = 350
     
-    # Computing state variables
+    # computing states
     computing_thread = None
     computation_result = None
     computing_start_time = None
@@ -203,12 +200,12 @@ def main():
 
     running = True
     while running:
-        # Handle events
+        # handle events
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
             
-            # Handle initial screen
+            # handle initial screen
             elif current_state == GameState.INITIAL_SCREEN:
                 result = handle_initial_screen_input(event, initial_buttons)
                 if result == "ai" or result == "human":
@@ -220,13 +217,13 @@ def main():
                     instructions_previous_state = GameState.INITIAL_SCREEN
                     current_state = GameState.INSTRUCTIONS
 
-            # Handle instructions screen
+            # handle instructions screen
             elif current_state == GameState.INSTRUCTIONS:
                 result = handle_instructions_input(event, instructions_buttons)
                 if result == "back":
                     current_state = instructions_previous_state
             
-            # Handle level selection
+            # handle level selection
             elif current_state == GameState.LEVEL_SELECT:
                 selected = handle_levels_input(event, level_buttons)
                 if selected == "back":
@@ -248,7 +245,7 @@ def main():
                         last_ai_move_time = pygame.time.get_ticks()
                         current_state = GameState.PLAYING
             
-            # Handle algorithm selection
+            # handle algorithm selection
             elif current_state == GameState.ALGORITHM_SELECT:
                 result = handle_algorithm_input(event, algorithm_buttons)
                 if result == "back":
@@ -278,7 +275,7 @@ def main():
                 if result == "back":
                     current_state = GameState.ALGORITHM_SELECT
 
-            # Handle heuristic selection
+            # handle heuristic selection
             elif current_state == GameState.HEURISTIC_SELECT:
                 result = handle_heuristic_input(event, heuristic_buttons)
                 if result == "back":
@@ -302,13 +299,13 @@ def main():
                     computing_start_perf = perf_counter()
                     current_state = GameState.COMPUTING
             
-            # Handle heuristics info screen
+            # handle heuristics info screen
             elif current_state == GameState.HEURISTICS_INFO:
                 result = handle_heuristics_info_input(event, heuristics_info_buttons)
                 if result == "back":
                     current_state = heuristics_info_previous_state
 
-            # Handle computing screen
+            # handle computing screen
             elif current_state == GameState.COMPUTING:
                 result = handle_button_input(event, computing_buttons)
                 if result == "back":
@@ -321,7 +318,7 @@ def main():
                     level_completed_score = None
                     algorithm_computation_time_ms = 0
 
-            # Handle playing screen
+            # handle playing screen
             elif current_state == GameState.PLAYING:
                 if play_mode == "human":
                     result = handle_playing_input(event, play_buttons)
@@ -490,7 +487,7 @@ def main():
                 elif computation_result.timed_out:
                     print(f"Algorithm {algorithm} timed out after {TIMEOUT_SECONDS} seconds on level {level_num}")
                     solution_writer.write_run(algorithm, level_num, heuristic, None, elapsed_seconds, extra_metrics={"Status": "TIMEOUT"})
-                    running = False  # Exit the game on timeout
+                    running = False  # exit the game on timeout
                 else:
                     print(f"No solution found for level {level_num} with {algorithm}")
                     solution_writer.write_run(
@@ -504,7 +501,7 @@ def main():
                         solution_quality=solution_quality,
                     )
                 
-                # Transition to playing screen (unless timeout occurred)
+                # transition to playing screen (unless timeout occurred)
                 if not computation_result.timed_out:
                     play_title, play_title_rect, play_buttons, play_button_texts = setup_playing_screen(level_num, play_mode)
                     move_index = 0

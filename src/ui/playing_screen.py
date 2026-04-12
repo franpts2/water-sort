@@ -5,7 +5,6 @@ from ui.screens_utils import (
     create_back_button,
     create_hint_button,
     create_reset_button,
-    ICON_BUTTON_BORDER_RADIUS,
     HINT_BUTTON_BORDER_RADIUS,
 )
 from ui.draw_tube import compute_tube_positions, draw_tube_liquid, draw_tube_outline, get_tube_size, SELECT_LIFT

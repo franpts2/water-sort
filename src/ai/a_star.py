@@ -22,7 +22,7 @@ def a_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> dic
     visited = set()
     
     while open_set:
-        f_score, _, curr_board, path = heapq.heappop(open_set)
+        _, _, curr_board, path = heapq.heappop(open_set)
         
         # check if solved
         if curr_board.isSolved():
