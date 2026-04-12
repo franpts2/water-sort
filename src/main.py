@@ -205,7 +205,14 @@ def main():
                     selected_tube_idx = None
                     current_state = GameState.LEVEL_SELECT
                 elif result == "hint":
-                    print("hint button clicked")
+                    hint_solution = a_star_solve(board, calc_heuristic_advanced)
+                    if hint_solution and len(hint_solution) > 0:
+                        src_i, dest_i = hint_solution[0] #1st move
+                        pour(board.tubes[src_i], board.tubes[dest_i])
+                        selected_tube_idx = None
+                        
+                        if board.isSolved():
+                                print("Puzzle solved!")
                 elif play_mode == "human" and board is not None and event.type == pygame.MOUSEBUTTONDOWN:
                     clicked_tube_idx = get_clicked_tube_index(event.pos, len(board.tubes), selected_tube_idx)
 
