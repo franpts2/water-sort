@@ -4,7 +4,9 @@ def validMove(tube1: Tube, tube2: Tube):
     return (
         (tube1 is not tube2)
         and (tube1.content)
+        and (not tube1.isLocked)
         and (not tube2.isFull())
+        and (not tube2.isLocked)
         and (not tube2.content or tube1.top == tube2.top)
     )
 

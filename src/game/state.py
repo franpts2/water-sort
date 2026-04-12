@@ -10,6 +10,10 @@ class Tube:
     
     def isFull(self):
         return len(self.content) == self.capacity
+
+    @property
+    def isLocked(self):
+        return len(self.content) == self.capacity and len(set(self.content)) == 1
     
     @property
     def top(self):
