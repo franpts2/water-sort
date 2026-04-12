@@ -6,6 +6,9 @@ from pathlib import Path
 ICON_BUTTON_SIZE = 60
 ICON_BUTTON_Y = 40
 ICON_BUTTON_BORDER_RADIUS = 20
+RESET_BUTTON_WIDTH = 140
+RESET_BUTTON_HEIGHT = 60
+RESET_BUTTON_BORDER_RADIUS = 30
 
 
 def create_back_button(spacing_from_left=30):
@@ -52,6 +55,13 @@ def create_hint_button(spacing_from_right=30):
         hint_text = icon_font.render("💡", True, PURPLE)
     
     return hint_button, hint_text
+
+
+def create_reset_button(spacing_from_left=30):
+    button_font = pygame.font.Font(FONT_PATH, 40)
+    reset_button = pygame.Rect(spacing_from_left, ICON_BUTTON_Y, RESET_BUTTON_WIDTH, RESET_BUTTON_HEIGHT)
+    reset_text = button_font.render("RESET", True, PURPLE)
+    return reset_button, reset_text
 
 
 def draw_ui_screen(screen, title, title_rect, buttons, button_texts, 

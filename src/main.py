@@ -303,6 +303,11 @@ def main():
                         selected_tube_idx = None
                         solution = None
                         move_index = 0
+                    elif result == "reset":
+                        board = loadGame(level_num)
+                        selected_tube_idx = None
+                        solution = None
+                        move_index = 0
                     elif result == "hint":
                         apply_hint(board)
                     elif board is not None and event.type == pygame.MOUSEBUTTONDOWN:
