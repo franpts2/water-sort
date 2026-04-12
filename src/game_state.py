@@ -1,11 +1,16 @@
 from enum import Enum
 
 
+from enum import Enum, auto
+
 class GameState(Enum):
-    INITIAL_SCREEN = "initial_screen"
-    LEVEL_SELECT = "level_select"
-    ALGORITHM_SELECT = "algorithm_select"
-    HEURISTIC_SELECT = "heuristic_select"
-    HEURISTICS_INFO = "heuristics_info"
-    PLAYING = "playing"
-    QUIT = "quit"
+    INITIAL_SCREEN = auto()
+    INSTRUCTIONS = auto()
+    ALGOS_OVERVIEW = auto()
+    LEVEL_SELECT = auto()
+    ALGORITHM_SELECT = auto()
+    HEURISTIC_SELECT = auto()
+    HEURISTICS_INFO = auto()
+    PLAYING = auto()
+    GAME_OVER = auto()
+
