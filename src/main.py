@@ -224,7 +224,7 @@ def main():
                     elif result == "hint":
                         apply_hint(board)
                 elif play_mode == "ai":
-                    result, _ = handle_playing_input(event, play_buttons, board.tubes, selected_tube_idx)
+                    result = handle_playing_input(event, play_buttons)
                     if result == "back":
                         current_state = GameState.ALGORITHM_SELECT
                         board = None
@@ -276,10 +276,11 @@ def main():
                 end_time = perf_counter()
                 
                 if solution:
-                    solution_writer.write_solution(level_num, algorithm, heuristic, len(solution), end_time - start_time)
+                    solution_writer.write_run(algorithm, level_num, heuristic, solution, end_time - start_time)
                 else:
                     # Handle no solution found
                     print(f"No solution found for level {level_num} with {algorithm}")
+                    solution_writer.write_run(algorithm, level_num, heuristic, None, end_time - start_time)
                     # Optionally, switch back to a selection screen
                     current_state = GameState.ALGORITHM_SELECT
 
@@ -288,8 +289,8 @@ def main():
             if play_mode == "ai" and solution and move_index < len(solution):
                 current_time = pygame.time.get_ticks()
                 if current_time - last_ai_move_time > ai_move_delay_ms:
-                    move = solution[move_index]
-                    pour(board, move.from_tube, move.to_tube)
+                    from_idx, to_idx = solution[move_index]
+                    pour(board.tubes[from_idx], board.tubes[to_idx])
                     move_index += 1
                     last_ai_move_time = current_time
 
