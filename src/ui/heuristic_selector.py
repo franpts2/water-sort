@@ -13,8 +13,8 @@ HEURISTICS = [
 ]
 
 HEURISTIC_FORMULAS = {
-    "SIMPLE": "SCORE = (10 * Completed Tubes) + (1 * Pure Tubes)",
-    "ADVANCED": "SCORE = (100 * Completed Tubes) + (10 * Pure Tubes)\n- (1 * Color Blocks) - (5 * Trapped)"
+    "SIMPLE": "COST = (10 * Remaining Completed) + (1 * Remaining Pure)",
+    "ADVANCED": "COST = (100 * Remaining Completed) + (10 * Remaining Pure)\n+ (1 * Extra Color Blocks) + (5 * Trapped)"
 }
 
 
