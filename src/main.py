@@ -19,6 +19,7 @@ from ui.algorithm_selector import setup_algorithm_screen, draw_algorithm_screen,
 from ui.heuristic_selector import setup_heuristic_screen, draw_heuristic_screen, handle_heuristic_input
 from ui.heuristics_info import setup_heuristics_info_screen, draw_heuristics_info_screen, handle_heuristics_info_input
 from ui.playing_screen import setup_playing_screen, draw_playing_screen, handle_playing_input
+from ui.level_completed import setup_level_completed_screen, draw_level_completed_screen, handle_level_completed_input
 from ui.computing_screen import setup_computing_screen, draw_computing_screen
 from ui.screens_utils import handle_button_input
 from ui.draw_tube import get_clicked_tube_index
@@ -160,6 +161,11 @@ def main():
     computing_start_time = None
     computing_buttons = None
     computing_button_texts = None
+
+    level_completed_title = None
+    level_completed_title_rect = None
+    level_completed_buttons = None
+    level_completed_button_texts = None
     
     level_buttons = None
     level_text = None
@@ -174,6 +180,7 @@ def main():
     heuristic_buttons, heuristic_button_text, heuristic_formula_texts, heuristic_title, heuristic_title_rect = setup_heuristic_screen()
     heuristics_info_buttons, heuristics_info_button_texts, heuristics_info_sections, heuristics_info_title, heuristics_info_title_rect = setup_heuristics_info_screen()
     computing_buttons, computing_button_texts = setup_computing_screen()
+    level_completed_title, level_completed_title_rect, level_completed_buttons, level_completed_button_texts = setup_level_completed_screen()
     level_buttons, level_text, level_title, level_title_rect = setup_levels_screen(available_levels)
 
     running = True
@@ -319,6 +326,45 @@ def main():
                         solution = None
                         move_index = 0
 
+            elif current_state == GameState.LEVEL_COMPLETED:
+                result = handle_level_completed_input(event, level_completed_buttons)
+                if result == "home":
+                    current_state = GameState.LEVEL_SELECT
+                    board = None
+                    solution = None
+                    move_index = 0
+                    selected_tube_idx = None
+                elif result == "next":
+                    next_level = level_num + 1 if level_num is not None else None
+                    if next_level is None or next_level > len(available_levels):
+                        current_state = GameState.LEVEL_SELECT
+                        board = None
+                        solution = None
+                        move_index = 0
+                        selected_tube_idx = None
+                    else:
+                        level_num = next_level
+                        selected_tube_idx = None
+                        move_index = 0
+                        solution = None
+
+                        if play_mode == "ai":
+                            board = loadGame(level_num)
+                            computation_result = ComputationResult()
+                            computing_thread = threading.Thread(
+                                target=run_algorithm_thread,
+                                args=(board, algorithm, heuristic_function, computation_result),
+                                daemon=True
+                            )
+                            computing_thread.start()
+                            computing_start_time = pygame.time.get_ticks()
+                            current_state = GameState.COMPUTING
+                        else:
+                            board = loadGame(level_num)
+                            play_title, play_title_rect, play_buttons, play_button_texts = setup_playing_screen(level_num, play_mode)
+                            last_ai_move_time = pygame.time.get_ticks()
+                            current_state = GameState.PLAYING
+
         # Draw screen
         if current_state == GameState.INITIAL_SCREEN:
             draw_initial_screen(screen, initial_subtitle, initial_subtitle_rect, initial_buttons, initial_button_texts, initial_logo, initial_logo_rect)
@@ -375,6 +421,20 @@ def main():
                     last_ai_move_time = current_time
 
             draw_playing_screen(screen, board, play_title, play_title_rect, play_buttons, play_button_texts, selected_tube_idx)
+
+            if board is not None and board.isSolved():
+                show_next_level_button = level_num is not None and level_num < len(available_levels)
+                level_completed_title, level_completed_title_rect, level_completed_buttons, level_completed_button_texts = setup_level_completed_screen(show_next=show_next_level_button)
+                current_state = GameState.LEVEL_COMPLETED
+
+        elif current_state == GameState.LEVEL_COMPLETED:
+            draw_level_completed_screen(
+                screen,
+                level_completed_title,
+                level_completed_title_rect,
+                level_completed_buttons,
+                level_completed_button_texts,
+            )
 
         # Update display
         pygame.display.flip()
