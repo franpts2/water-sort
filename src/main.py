@@ -1,4 +1,5 @@
 from pathlib import Path
+from time import perf_counter
 import pygame
 
 from game.levels import LevelParser
@@ -23,12 +24,16 @@ from ai.ida_star import ida_star_solve
 from ai.iterative_deepening import iddfs_solve
 from ai.sma_star import sma_star_solve
 from ai.heuristics import calc_heuristic_simple, calc_heuristic_advanced
+from ai.solution_writer import SolutionWriter
 
 # Initialize pygame
 pygame.init()
 
 _parser = LevelParser(Path(__file__).parent.parent / "data" / "levels.json")
 GAME_LEVELS = _parser.parse()
+METRICS_FILE = Path(__file__).parent.parent / "data" / "algorithm_metrics.txt"
+solution_writer = SolutionWriter(METRICS_FILE)
+
 
 # returns a Board object (containing tubes)
 def loadGame(level):
@@ -54,6 +59,8 @@ def main():
     algorithm = None  # Selected algorithm
     heuristic = None  # Selected heuristic ("SIMPLE" or "ADVANCED")
     heuristic_function = None  # The actual heuristic function to use
+    solution_writer = SolutionWriter(METRICS_FILE)
+
 
     board = None
     solution = None
@@ -239,6 +246,9 @@ def main():
                 last_ai_move_time = pygame.time.get_ticks()
                 
                 if play_mode == "ai":
+                    solve_start = perf_counter()
+
+
                     if algorithm == "DFS":
                         print(f"Solving level {level_num} with DFS...")
                         solution = dfs_solve(board)
@@ -264,10 +274,24 @@ def main():
                         print(f"Algorithm {algorithm} not implemented yet")
                         solution = None
                     
-                    if solution:
-                        print(f"Solution found in {len(solution)} moves!")
+                    elapsed_seconds = perf_counter() - solve_start
+
+                    solution_writer.write_run(
+                        algorithm=algorithm,
+                        level=level_num,
+                        heuristic=heuristic,
+                        path=solution,
+                        elapsed_seconds=elapsed_seconds,
+                        extra_metrics={
+                            "Initial tube count": str(len(board.tubes)),
+                        },
+                    )
+                    print(f"Run metrics saved to: {METRICS_FILE}")
+
+                    if solution is not None:
+                        print(f"Solution found in {len(solution)} moves and {elapsed_seconds:.6f} seconds!")
                         for idx, (source, dest) in enumerate(solution, 1):
-                            print(f"  Move {idx}: Tube {source} → Tube {dest}")
+                            print(f"  Move {idx}: Tube {source} -> Tube {dest}")
                     else:
                         print("No solution found!")
             
