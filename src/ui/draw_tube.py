@@ -36,18 +36,22 @@ def _tube_interior_mask():
 
 
 # draws outline of tube
-def draw_tube_outline(screen, x, y):
-	left_x = x + TUBE_WALL // 2
-	right_x = x + TUBE_WIDTH - (TUBE_WALL // 2)
-	top_y = y + TUBE_WALL // 2
+def draw_tube_outline(screen, x, y, size=1.0):
+	tube_width = TUBE_WIDTH * size
+	tube_height = TUBE_HEIGHT * size
+	tube_wall = max(1, int(TUBE_WALL * size))
+	
+	left_x = x + tube_wall // 2
+	right_x = x + tube_width - (tube_wall // 2)
+	top_y = y + tube_wall // 2
 
-	radius = (TUBE_WIDTH - TUBE_WALL) / 2.0
-	cx = x + TUBE_WIDTH / 2.0
-	cy = y + TUBE_HEIGHT - (TUBE_WALL / 2.0) - radius
+	radius = (tube_width - tube_wall) / 2.0
+	cx = x + tube_width / 2.0
+	cy = y + tube_height - (tube_wall / 2.0) - radius
 
-	pygame.draw.line(screen, GLASS, (left_x, top_y), (left_x, int(cy)), TUBE_WALL)
-	pygame.draw.line(screen, GLASS, (right_x, top_y), (right_x, int(cy)), TUBE_WALL)
-	pygame.draw.line(screen, GLASS, (left_x, top_y), (right_x, top_y), TUBE_WALL)
+	pygame.draw.line(screen, GLASS, (left_x, top_y), (left_x, int(cy)), tube_wall)
+	pygame.draw.line(screen, GLASS, (right_x, top_y), (right_x, int(cy)), tube_wall)
+	pygame.draw.line(screen, GLASS, (left_x, top_y), (right_x, top_y), tube_wall)
 
 	points = []
 	segments = 70
@@ -56,16 +60,34 @@ def draw_tube_outline(screen, x, y):
 		px = cx + radius * math.cos(theta)
 		py = cy + radius * math.sin(theta)
 		points.append((int(px), int(py)))
-	pygame.draw.lines(screen, GLASS, False, points, TUBE_WALL)
+	pygame.draw.lines(screen, GLASS, False, points, tube_wall)
 
 # draws liquid layers for one tube (applies interior mask so liquid is clipped to tube's shape)
-def draw_tube_liquid(screen, x, y, tube_content):
-	liquid_surface = pygame.Surface((TUBE_WIDTH, TUBE_HEIGHT), pygame.SRCALPHA)
-	mask = _tube_interior_mask()
+def draw_tube_liquid(screen, x, y, tube_content, size=1.0):
+	tube_width = TUBE_WIDTH * size
+	tube_height = TUBE_HEIGHT * size
+	tube_wall = max(1, int(TUBE_WALL * size))
+	liquid_headspace = LIQUID_HEADSPACE * size
+	
+	liquid_surface = pygame.Surface((int(tube_width), int(tube_height)), pygame.SRCALPHA)
+	
+	# Create scaled mask
+	mask = pygame.Surface((int(tube_width), int(tube_height)), pygame.SRCALPHA)
+	inner_left = tube_wall
+	inner_top = tube_wall
+	inner_width = tube_width - (2 * tube_wall)
+	inner_radius = inner_width // 2
 
-	inner_top = TUBE_WALL + LIQUID_HEADSPACE
-	inner_bottom = TUBE_HEIGHT - TUBE_WALL
-	slot_height = (inner_bottom - inner_top) / 4.0
+	cx = tube_width / 2.0
+	cy = tube_height - tube_wall - inner_radius
+
+	rect_height = cy - inner_top
+	pygame.draw.rect(mask, (255, 255, 255, 255), (inner_left, inner_top, inner_width, rect_height))
+	pygame.draw.circle(mask, (255, 255, 255, 255), (int(cx), int(cy)), int(inner_radius))
+
+	inner_top_liq = tube_wall + liquid_headspace
+	inner_bottom = tube_height - tube_wall
+	slot_height = (inner_bottom - inner_top_liq) / 4.0
 
 	# Tube content is stored bottom->top in the game model.
 	for idx, color_id in enumerate(tube_content):
@@ -74,7 +96,7 @@ def draw_tube_liquid(screen, x, y, tube_content):
 		pygame.draw.rect(
 			liquid_surface,
 			color,
-			(TUBE_WALL, int(y_top), TUBE_WIDTH - (2 * TUBE_WALL), int(math.ceil(slot_height) + 1)),
+			(tube_wall, int(y_top), tube_width - (2 * tube_wall), int(math.ceil(slot_height) + 1)),
 		)
 
 	liquid_surface.blit(mask, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
