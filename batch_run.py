@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 Batch script to run all algorithms with all heuristics on all levels.
 Results are written to data/algorithm_metrics_x.txt (where x is the level number)
