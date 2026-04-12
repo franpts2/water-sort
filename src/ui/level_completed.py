@@ -5,18 +5,24 @@ from ui.colors import PURPLE, CREAM
 
 
 TITLE_Y = SCREEN_MID_Y - 90
-BUTTON_WIDTH = 300
-BUTTON_HEIGHT = 84
-BUTTON_SPACING = 40
-BUTTON_Y = SCREEN_MID_Y + 90
-BUTTON_BORDER_RADIUS = 42
+BUTTON_WIDTH = 260
+BUTTON_HEIGHT = 72
+BUTTON_SPACING = 32
+BUTTON_Y = SCREEN_MID_Y + 200
+BUTTON_BORDER_RADIUS = 36
+SCORE_LABEL_Y = SCREEN_MID_Y + 2
+SCORE_VALUE_Y = SCREEN_MID_Y + 62
+DETAILS_Y = SCREEN_MID_Y + 122
 
 
-def setup_level_completed_screen(show_next=True):
+def setup_level_completed_screen(show_next=True, score=None, moves=None, elapsed_ms=None):
 	pygame.display.set_caption("Water Sort")
 
 	title_font = pygame.font.Font(FONT_PATH, 72)
-	button_font = pygame.font.Font(FONT_PATH, 46)
+	button_font = pygame.font.Font(FONT_PATH, 38)
+	score_label_font = pygame.font.Font(FONT_PATH, 24)
+	score_font = pygame.font.Font(FONT_PATH, 120)
+	stats_font = pygame.font.Font(FONT_PATH, 24)
 
 	title = title_font.render("LEVEL COMPLETED!", True, CREAM)
 	title_rect = title.get_rect(center=(SCREEN_MID_X, TITLE_Y))
@@ -44,13 +50,30 @@ def setup_level_completed_screen(show_next=True):
 		buttons["next"] = next_button
 		button_texts["next"] = (next_text, next_text.get_rect(center=next_button.center))
 
-	return title, title_rect, buttons, button_texts
+	stats_texts = []
+	if score is not None:
+		score_label_text = score_label_font.render("SCORE:", True, CREAM)
+		stats_texts.append((score_label_text, score_label_text.get_rect(center=(SCREEN_MID_X, SCORE_LABEL_Y))))
+		score_text = score_font.render(f"{score}", True, CREAM)
+		stats_texts.append((score_text, score_text.get_rect(center=(SCREEN_MID_X, SCORE_VALUE_Y))))
+
+	if moves is not None or elapsed_ms is not None:
+		elapsed_seconds = (elapsed_ms / 1000) if elapsed_ms is not None else 0
+		moves_value = moves if moves is not None else "-"
+		details_text = stats_font.render(f"MOVES: {moves_value}   TIME: {elapsed_seconds:.1f}s", True, CREAM)
+		stats_texts.append((details_text, details_text.get_rect(center=(SCREEN_MID_X, DETAILS_Y))))
+
+	return title, title_rect, buttons, button_texts, stats_texts
 
 
-def draw_level_completed_screen(screen, title, title_rect, buttons, button_texts):
+def draw_level_completed_screen(screen, title, title_rect, buttons, button_texts, stats_texts=None):
 	screen.fill(PURPLE)
 	pygame.draw.rect(screen, CREAM, screen.get_rect(), BORDER_WIDTH)
 	screen.blit(title, title_rect)
+
+	if stats_texts:
+		for text, text_rect in stats_texts:
+			screen.blit(text, text_rect)
 
 	for key, rect in buttons.items():
 		pygame.draw.rect(screen, CREAM, rect, border_radius=BUTTON_BORDER_RADIUS)

@@ -7,6 +7,7 @@ import sys
 from game.levels import LevelParser
 from game.state import Board, Tube
 from game.moves import pour
+from game.scoring import calculate_win_score
 from game_state import GameState
 from game.hints import apply_hint
 
@@ -119,6 +120,9 @@ def main():
     board = None
     solution = None
     move_index = 0
+    level_start_time_ms = None
+    level_move_count = 0
+    level_completed_score = None
     
     # ui states
     initial_subtitle = None
@@ -177,6 +181,7 @@ def main():
     level_completed_title_rect = None
     level_completed_buttons = None
     level_completed_button_texts = None
+    level_completed_stats = None
     
     level_buttons = None
     level_text = None
@@ -191,7 +196,7 @@ def main():
     heuristic_buttons, heuristic_button_text, heuristic_formula_texts, heuristic_title, heuristic_title_rect = setup_heuristic_screen()
     heuristics_info_buttons, heuristics_info_button_texts, heuristics_info_sections, heuristics_info_title, heuristics_info_title_rect = setup_heuristics_info_screen()
     computing_buttons, computing_button_texts = setup_computing_screen()
-    level_completed_title, level_completed_title_rect, level_completed_buttons, level_completed_button_texts = setup_level_completed_screen()
+    level_completed_title, level_completed_title_rect, level_completed_buttons, level_completed_button_texts, level_completed_stats = setup_level_completed_screen()
     level_buttons, level_text, level_title, level_title_rect = setup_levels_screen(available_levels)
 
     running = True
@@ -232,6 +237,9 @@ def main():
                         board = loadGame(level_num)
                         solution = None
                         move_index = 0
+                        level_move_count = 0
+                        level_start_time_ms = pygame.time.get_ticks()
+                        level_completed_score = None
                         play_title, play_title_rect, play_buttons, play_button_texts = setup_playing_screen(level_num, play_mode)
                         selected_tube_idx = None
                         last_ai_move_time = pygame.time.get_ticks()
@@ -305,6 +313,9 @@ def main():
                     board = None
                     solution = None
                     move_index = 0
+                    level_move_count = 0
+                    level_start_time_ms = None
+                    level_completed_score = None
 
             # Handle playing screen
             elif current_state == GameState.PLAYING:
@@ -316,13 +327,20 @@ def main():
                         selected_tube_idx = None
                         solution = None
                         move_index = 0
+                        level_move_count = 0
+                        level_start_time_ms = None
+                        level_completed_score = None
                     elif result == "reset":
                         board = loadGame(level_num)
                         selected_tube_idx = None
                         solution = None
                         move_index = 0
+                        level_move_count = 0
+                        level_start_time_ms = pygame.time.get_ticks()
+                        level_completed_score = None
                     elif result == "hint":
-                        apply_hint(board)
+                        if apply_hint(board):
+                            level_move_count += 1
                     elif board is not None and event.type == pygame.MOUSEBUTTONDOWN:
                         clicked_tube_idx = get_clicked_tube_index(event.pos, len(board.tubes), selected_tube_idx)
                         if clicked_tube_idx is None:
@@ -335,6 +353,7 @@ def main():
                         else:
                             moved = pour(board.tubes[selected_tube_idx], board.tubes[clicked_tube_idx])
                             if moved:
+                                level_move_count += 1
                                 selected_tube_idx = None
                 elif play_mode == "ai":
                     result = handle_playing_input(event, play_buttons)
@@ -343,6 +362,9 @@ def main():
                         board = None
                         solution = None
                         move_index = 0
+                        level_move_count = 0
+                        level_start_time_ms = None
+                        level_completed_score = None
 
             elif current_state == GameState.LEVEL_COMPLETED:
                 result = handle_level_completed_input(event, level_completed_buttons)
@@ -352,6 +374,9 @@ def main():
                     solution = None
                     move_index = 0
                     selected_tube_idx = None
+                    level_move_count = 0
+                    level_start_time_ms = None
+                    level_completed_score = None
                 elif result == "next":
                     next_level = level_num + 1 if level_num is not None else None
                     if next_level is None or next_level > len(available_levels):
@@ -360,11 +385,17 @@ def main():
                         solution = None
                         move_index = 0
                         selected_tube_idx = None
+                        level_move_count = 0
+                        level_start_time_ms = None
+                        level_completed_score = None
                     else:
                         level_num = next_level
                         selected_tube_idx = None
                         move_index = 0
                         solution = None
+                        level_move_count = 0
+                        level_start_time_ms = None
+                        level_completed_score = None
 
                         if play_mode == "ai":
                             board = loadGame(level_num)
@@ -380,6 +411,7 @@ def main():
                             current_state = GameState.COMPUTING
                         else:
                             board = loadGame(level_num)
+                            level_start_time_ms = pygame.time.get_ticks()
                             play_title, play_title_rect, play_buttons, play_button_texts = setup_playing_screen(level_num, play_mode)
                             last_ai_move_time = pygame.time.get_ticks()
                             current_state = GameState.PLAYING
@@ -446,10 +478,9 @@ def main():
                         analyzed_states=analyzed_states,
                         solution_quality=solution_quality,
                     )
-                    solution_writer.write_run(algorithm, level_num, heuristic, solution, end_time - start_time)
                 elif computation_result.timed_out:
                     print(f"Algorithm {algorithm} timed out after {TIMEOUT_SECONDS} seconds on level {level_num}")
-                    solution_writer.write_run(algorithm, level_num, heuristic, None, end_time - start_time, extra_metrics={"Status": "TIMEOUT"})
+                    solution_writer.write_run(algorithm, level_num, heuristic, None, elapsed_seconds, extra_metrics={"Status": "TIMEOUT"})
                     running = False  # Exit the game on timeout
                 else:
                     print(f"No solution found for level {level_num} with {algorithm}")
@@ -468,6 +499,9 @@ def main():
                 if not computation_result.timed_out:
                     play_title, play_title_rect, play_buttons, play_button_texts = setup_playing_screen(level_num, play_mode)
                     move_index = 0
+                    level_move_count = 0
+                    level_start_time_ms = pygame.time.get_ticks()
+                    level_completed_score = None
                     selected_tube_idx = None
                     last_ai_move_time = pygame.time.get_ticks()
                     current_state = GameState.PLAYING
@@ -480,13 +514,21 @@ def main():
                     source_idx, dest_idx = solution[move_index]
                     pour(board.tubes[source_idx], board.tubes[dest_idx])
                     move_index += 1
+                    level_move_count += 1
                     last_ai_move_time = current_time
 
             draw_playing_screen(screen, board, play_title, play_title_rect, play_buttons, play_button_texts, selected_tube_idx)
 
             if board is not None and board.isSolved():
+                elapsed_ms = pygame.time.get_ticks() - level_start_time_ms if level_start_time_ms is not None else 0
+                level_completed_score = calculate_win_score(level_move_count, elapsed_ms)
                 show_next_level_button = level_num is not None and level_num < len(available_levels)
-                level_completed_title, level_completed_title_rect, level_completed_buttons, level_completed_button_texts = setup_level_completed_screen(show_next=show_next_level_button)
+                level_completed_title, level_completed_title_rect, level_completed_buttons, level_completed_button_texts, level_completed_stats = setup_level_completed_screen(
+                    show_next=show_next_level_button,
+                    score=level_completed_score,
+                    moves=level_move_count,
+                    elapsed_ms=elapsed_ms,
+                )
                 current_state = GameState.LEVEL_COMPLETED
 
         elif current_state == GameState.LEVEL_COMPLETED:
@@ -496,6 +538,7 @@ def main():
                 level_completed_title_rect,
                 level_completed_buttons,
                 level_completed_button_texts,
+                level_completed_stats,
             )
 
         # Update display
