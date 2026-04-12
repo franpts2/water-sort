@@ -17,8 +17,8 @@ sys.path.insert(0, str(Path(__file__).parent / "src"))
 # Increase recursion limit to handle deeper searches
 sys.setrecursionlimit(10000)
 
-# Timeout configuration (5 minutes)
-TIMEOUT_SECONDS = 300
+# Timeout configuration (3 minutes)
+TIMEOUT_SECONDS = 180
 
 class TimeoutException(Exception):
     """Exception raised when a timeout occurs"""
