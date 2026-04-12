@@ -22,6 +22,7 @@ def setup_level_completed_screen(show_next=True, score=None, moves=None, elapsed
 	button_font = pygame.font.Font(FONT_PATH, 38)
 	score_label_font = pygame.font.Font(FONT_PATH, 24)
 	score_font = pygame.font.Font(FONT_PATH, 120)
+	score_suffix_font = pygame.font.Font(FONT_PATH, 34)
 	stats_font = pygame.font.Font(FONT_PATH, 24)
 
 	title = title_font.render("LEVEL COMPLETED!", True, CREAM)
@@ -55,7 +56,11 @@ def setup_level_completed_screen(show_next=True, score=None, moves=None, elapsed
 		score_label_text = score_label_font.render("SCORE:", True, CREAM)
 		stats_texts.append((score_label_text, score_label_text.get_rect(center=(SCREEN_MID_X, SCORE_LABEL_Y))))
 		score_text = score_font.render(f"{score}", True, CREAM)
-		stats_texts.append((score_text, score_text.get_rect(center=(SCREEN_MID_X, SCORE_VALUE_Y))))
+		score_rect = score_text.get_rect(center=(SCREEN_MID_X - 18, SCORE_VALUE_Y))
+		stats_texts.append((score_text, score_rect))
+		score_suffix_text = score_suffix_font.render("/1000", True, CREAM)
+		score_suffix_rect = score_suffix_text.get_rect(midleft=(score_rect.right + 10, score_rect.centery + 10))
+		stats_texts.append((score_suffix_text, score_suffix_rect))
 
 	if moves is not None or elapsed_ms is not None:
 		elapsed_seconds = (elapsed_ms / 1000) if elapsed_ms is not None else 0

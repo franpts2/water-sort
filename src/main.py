@@ -35,6 +35,7 @@ from ai.ida_star import ida_star_solve
 from ai.iterative_deepening import iddfs_solve
 from ai.sma_star import sma_star_solve
 from ai.heuristics import calc_heuristic_simple, calc_heuristic_advanced
+from ai.heuristic_checks import count_trapped
 from ai.solution_writer import SolutionWriter
 
 # Initialize pygame
@@ -521,7 +522,14 @@ def main():
 
             if board is not None and board.isSolved():
                 elapsed_ms = pygame.time.get_ticks() - level_start_time_ms if level_start_time_ms is not None else 0
-                level_completed_score = calculate_win_score(level_move_count, elapsed_ms)
+                initial_board = loadGame(level_num) if level_num is not None else None
+                level_completed_score = calculate_win_score(
+                    level_move_count,
+                    elapsed_ms,
+                    tube_count=len(board.tubes),
+                    trapped_colors=count_trapped(initial_board) if initial_board is not None else None,
+                    difficulty_score=calc_heuristic_advanced(initial_board) if initial_board is not None else None,
+                )
                 show_next_level_button = level_num is not None and level_num < len(available_levels)
                 level_completed_title, level_completed_title_rect, level_completed_buttons, level_completed_button_texts, level_completed_stats = setup_level_completed_screen(
                     show_next=show_next_level_button,
