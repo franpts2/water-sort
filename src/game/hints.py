@@ -12,8 +12,10 @@ def get_next_hint_move(board: Board) -> Optional[Tuple[int, int]]:
     # solve from current board state using A* with advanced heuristic
     hint_solution = a_star_solve(board, calc_heuristic_advanced)
     
-    if hint_solution and len(hint_solution) > 0:
-        return hint_solution[0]  #1st move
+    # hint_solution is a dict with "path", "max_frontier", "analyzed_states"
+    path = hint_solution.get("path")
+    if path and len(path) > 0:
+        return path[0]  # return 1st move
     
     return None
 
