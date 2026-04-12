@@ -3,12 +3,12 @@ import heapq
 
 from game.state import Board
 from game.moves import validMove, pour
-from .utils import board_state_to_tuple
+from .utils import board_state_to_tuple, make_solver_result
 
 def sma_star_solve(initial_board: Board, 
                    heuristic: Callable[[Board], int], 
                    mem_limit: int = 1000                    # max nodes in open set
-                   ) -> Optional[List[Tuple[int, int]]]:
+                   ) -> dict:
     
     def reconstruct_path(state: tuple) -> List[Tuple[int, int]]:
         path = []
@@ -40,6 +40,8 @@ def sma_star_solve(initial_board: Board,
     in_open_set.add(initial_state)
     
     visited = set()
+    max_frontier = len(in_open_set)
+    analyzed_states = 0
     
     while open_set:
         
@@ -59,7 +61,7 @@ def sma_star_solve(initial_board: Board,
             in_open_set.discard(worst_state)
             
         if not open_set:
-            return None  # no solution within mem limit
+            return make_solver_result(None, max_frontier=max_frontier, analyzed_states=analyzed_states)
         
         f_score, _, curr_state = heapq.heappop(open_set)
         in_open_set.discard(curr_state)
@@ -74,12 +76,13 @@ def sma_star_solve(initial_board: Board,
         
         # check if solved
         if curr_board.isSolved():
-            return path
+            return make_solver_result(path, max_frontier=max_frontier, analyzed_states=analyzed_states)
         
         # skip if visited
         if curr_state in visited:
             continue
         visited.add(curr_state)
+        analyzed_states += 1
         
         # expand all successors (in-place modifications with undo)
         for src_i in range(len(curr_board.tubes)):
@@ -116,9 +119,10 @@ def sma_star_solve(initial_board: Board,
                             heapq.heappush(open_set, (f, counter, new_state))
                             counter += 1
                             in_open_set.add(new_state)
+                            max_frontier = max(max_frontier, len(in_open_set))
                 
                 # undo move
                 popped_color = dest_tube.content.pop()
                 src_tube.content.append(popped_color)
                             
-    return None
+    return make_solver_result(None, max_frontier=max_frontier, analyzed_states=analyzed_states)

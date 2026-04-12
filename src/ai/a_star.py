@@ -4,10 +4,10 @@ import heapq
 
 from game.state import Board
 from game.moves import validMove, pour
-from .utils import board_state_to_tuple
+from .utils import board_state_to_tuple, make_solver_result
 
 
-def a_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> Optional[List[Tuple[int, int]]]:
+def a_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> dict:
     
     # priority queue: (f_score, counter, board, path)
     open_set = []
@@ -16,6 +16,8 @@ def a_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> Opt
     initial_h = heuristic(initial_board)
     heapq.heappush(open_set, (initial_h, counter, initial_board, []))
     counter += 1
+    max_frontier = len(open_set)
+    analyzed_states = 0
     
     visited = set()
     
@@ -24,13 +26,14 @@ def a_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> Opt
         
         # check if solved
         if curr_board.isSolved():
-            return path
+            return make_solver_result(path, max_frontier=max_frontier, analyzed_states=analyzed_states)
         
         # skip if visited
         state_tuple = board_state_to_tuple(curr_board)
         if state_tuple in visited:
             continue
         visited.add(state_tuple)
+        analyzed_states += 1
         
         # try all possible moves
         for source_i in range(len(curr_board.tubes)):
@@ -60,6 +63,7 @@ def a_star_solve(initial_board: Board, heuristic: Callable[[Board], int]) -> Opt
                 if new_state not in visited:
                     heapq.heappush(open_set, (f, counter, new_board, new_path))
                     counter += 1
+                    max_frontier = max(max_frontier, len(open_set))
                     
-    return None # no solution found 
+    return make_solver_result(None, max_frontier=max_frontier, analyzed_states=analyzed_states)
         

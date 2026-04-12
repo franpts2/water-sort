@@ -3,14 +3,17 @@ from typing import List, Tuple, Optional
 
 from game.state import Board
 from game.moves import validMove, pour
-from .utils import board_state_to_tuple
+from .utils import board_state_to_tuple, make_solver_result
 
 
-def iddfs_solve(initial_board: Board, max_depth: int = 200) -> Optional[List[Tuple[int, int]]]:
+def iddfs_solve(initial_board: Board, max_depth: int = 200) -> dict:
     """
     Iterative Deepening Depth-First Search (IDDFS).
     Repeats depth-limited search with limits l = 1, 2, 3, ... until a solution is found.
     """
+
+    analyzed_states = 0
+    max_frontier = 1
 
     def depth_limited_search(
         board: Board,
@@ -18,6 +21,7 @@ def iddfs_solve(initial_board: Board, max_depth: int = 200) -> Optional[List[Tup
         path: List[Tuple[int, int]],
         path_visited: set,
     ) -> Tuple[Optional[List[Tuple[int, int]]], bool]:
+        nonlocal analyzed_states, max_frontier
         # Goal test first, so solutions at the current depth are returned immediately.
         if board.isSolved():
             return path, False
@@ -27,6 +31,8 @@ def iddfs_solve(initial_board: Board, max_depth: int = 200) -> Optional[List[Tup
 
         state_tuple = board_state_to_tuple(board)
         path_visited.add(state_tuple)
+        analyzed_states += 1
+        max_frontier = max(max_frontier, len(path) + 1)
 
         cutoff_occurred = False
 
@@ -66,13 +72,13 @@ def iddfs_solve(initial_board: Board, max_depth: int = 200) -> Optional[List[Tup
         return None, cutoff_occurred
 
     if initial_board.isSolved():
-        return []
+        return make_solver_result([], max_frontier=1, analyzed_states=0)
 
     for depth_limit in range(1, max_depth + 1):
         result, cutoff = depth_limited_search(initial_board, depth_limit, [], set())
         if result is not None:
-            return result
+            return make_solver_result(result, max_frontier=max_frontier, analyzed_states=analyzed_states)
         if not cutoff:
-            return None
+            return make_solver_result(None, max_frontier=max_frontier, analyzed_states=analyzed_states)
 
-    return None
+    return make_solver_result(None, max_frontier=max_frontier, analyzed_states=analyzed_states)

@@ -15,6 +15,9 @@ class SolutionWriter:
         heuristic: Optional[str],
         path: Optional[List[Tuple[int, int]]],
         elapsed_seconds: float,
+        maximum_memory: Optional[int] = None,
+        analyzed_states: Optional[int] = None,
+        solution_quality: Optional[int] = None,
         extra_metrics: Optional[Dict[str, str]] = None,
     ) -> None:
         # Create level-specific filename
@@ -23,6 +26,7 @@ class SolutionWriter:
         timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         solved = path is not None
         move_count = len(path) if path is not None else 0
+        quality_value = solution_quality if solution_quality is not None else (move_count if solved else None)
 
         lines = [
             "=" * 64,
@@ -33,6 +37,9 @@ class SolutionWriter:
             f"Solved: {solved}",
             f"Move count: {move_count}",
             f"Elapsed time (s): {elapsed_seconds:.6f}",
+            f"Maximum Memory (states in frontier): {maximum_memory if maximum_memory is not None else 'N/A'}",
+            f"Analyzed States (nodes expanded): {analyzed_states if analyzed_states is not None else 'N/A'}",
+            f"Solution Quality (moves in winning path): {quality_value if quality_value is not None else 'N/A'}",
         ]
 
         if extra_metrics:
