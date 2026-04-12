@@ -204,7 +204,7 @@ def main():
                     heuristic = result
                     heuristic_function = calc_heuristic_simple if heuristic == "SIMPLE" else calc_heuristic_advanced
                     board = loadGame(level_num)
-                    play_title, play_title_rect, play_buttons, play_button_texts = setup_playing_screen(level_num, algorithm, heuristic)
+                    play_title, play_title_rect, play_buttons, play_button_texts = setup_playing_screen(level_num, algorithm)
                     current_state = GameState.PLAYING
             
             # Handle heuristics info screen
@@ -293,7 +293,7 @@ def main():
                     move_index += 1
                     last_ai_move_time = current_time
 
-            draw_playing_screen(screen, play_title, play_title_rect, play_buttons, play_button_texts, board, selected_tube_idx)
+            draw_playing_screen(screen, board, play_title, play_title_rect, play_buttons, play_button_texts, selected_tube_idx)
 
         # Update display
         pygame.display.flip()
