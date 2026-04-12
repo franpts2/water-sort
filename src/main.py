@@ -12,6 +12,7 @@ from constants import SCREEN_SIZE
 
 from ui.level_selector import setup_levels_screen, draw_levels_screen, handle_levels_input
 from ui.initial_screen import setup_initial_screen, draw_initial_screen, handle_initial_screen_input
+from ui.instructions import setup_instructions_screen, draw_instructions_screen, handle_instructions_input
 from ui.algorithm_selector import setup_algorithm_screen, draw_algorithm_screen, handle_algorithm_input
 from ui.heuristic_selector import setup_heuristic_screen, draw_heuristic_screen, handle_heuristic_input
 from ui.heuristics_info import setup_heuristics_info_screen, draw_heuristics_info_screen, handle_heuristics_info_input
@@ -75,6 +76,11 @@ def main():
     initial_logo = None
     initial_logo_rect = None
     
+    instructions_buttons = None
+    instructions_button_texts = None
+    instructions_text_sections = None
+    instructions_previous_state = None
+    
     algorithm_buttons = None
     algorithm_button_text = None
     algorithm_title = None
@@ -108,6 +114,7 @@ def main():
     
     # setup screens
     initial_subtitle, initial_subtitle_rect, initial_buttons, initial_button_texts, initial_logo, initial_logo_rect = setup_initial_screen()
+    instructions_buttons, instructions_button_texts, instructions_text_sections = setup_instructions_screen()
     algorithm_buttons, algorithm_button_text, algorithm_title, algorithm_title_rect = setup_algorithm_screen()
     heuristic_buttons, heuristic_button_text, heuristic_formula_texts, heuristic_title, heuristic_title_rect = setup_heuristic_screen()
     heuristics_info_buttons, heuristics_info_button_texts, heuristics_info_sections, heuristics_info_title, heuristics_info_title_rect = setup_heuristics_info_screen()
@@ -129,7 +136,8 @@ def main():
                 elif result == "close":
                     running = False
                 elif result == "help":
-                    pass  # show help dialog
+                    instructions_previous_state = GameState.INITIAL_SCREEN
+                    current_state = GameState.INSTRUCTIONS
             
             # Handle level selection
             elif current_state == GameState.LEVEL_SELECT:
@@ -195,6 +203,12 @@ def main():
                 result = handle_heuristics_info_input(event, heuristics_info_buttons)
                 if result == "back":
                     current_state = heuristics_info_previous_state
+            
+            # Handle instructions screen
+            elif current_state == GameState.INSTRUCTIONS:
+                result = handle_instructions_input(event, instructions_buttons)
+                if result == "back":
+                    current_state = instructions_previous_state
 
             elif current_state == GameState.PLAYING:
                 result = handle_playing_input(event, play_buttons) if play_buttons else None
@@ -230,6 +244,9 @@ def main():
         # Draw current state
         if current_state == GameState.INITIAL_SCREEN:
             draw_initial_screen(screen, initial_subtitle, initial_subtitle_rect, initial_buttons, initial_button_texts, initial_logo, initial_logo_rect)
+        
+        elif current_state == GameState.INSTRUCTIONS:
+            draw_instructions_screen(screen, instructions_buttons, instructions_button_texts, instructions_text_sections)
         
         elif current_state == GameState.LEVEL_SELECT:
             draw_levels_screen(screen, level_buttons, level_text, level_title, level_title_rect)
