@@ -1,0 +1,185 @@
+================================================================
+Timestamp: 2026-04-12 14:59:38
+Algorithm: DFS
+Level: 1
+Heuristic: N/A
+Solved: True
+Move count: 6
+Elapsed time (s): 0.000243
+Path:
+  1. 1 -> 0
+  2. 2 -> 0
+  3. 1 -> 2
+  4. 0 -> 1
+  5. 1 -> 0
+  6. 1 -> 2
+================================================================
+Timestamp: 2026-04-12 14:59:38
+Algorithm: BFS
+Level: 1
+Heuristic: N/A
+Solved: True
+Move count: 5
+Elapsed time (s): 0.000324
+Path:
+  1. 1 -> 0
+  2. 2 -> 0
+  3. 1 -> 2
+  4. 1 -> 0
+  5. 1 -> 2
+================================================================
+Timestamp: 2026-04-12 14:59:38
+Algorithm: UNIFORM COST SEARCH
+Level: 1
+Heuristic: N/A
+Solved: True
+Move count: 5
+Elapsed time (s): 0.000288
+Path:
+  1. 1 -> 0
+  2. 2 -> 0
+  3. 1 -> 2
+  4. 1 -> 0
+  5. 1 -> 2
+================================================================
+Timestamp: 2026-04-12 14:59:38
+Algorithm: GREEDY
+Level: 1
+Heuristic: SIMPLE
+Solved: True
+Move count: 5
+Elapsed time (s): 0.000332
+Path:
+  1. 1 -> 0
+  2. 2 -> 0
+  3. 1 -> 2
+  4. 1 -> 0
+  5. 1 -> 2
+================================================================
+Timestamp: 2026-04-12 14:59:38
+Algorithm: GREEDY
+Level: 1
+Heuristic: ADVANCED
+Solved: True
+Move count: 5
+Elapsed time (s): 0.000354
+Path:
+  1. 1 -> 0
+  2. 2 -> 0
+  3. 1 -> 2
+  4. 1 -> 0
+  5. 1 -> 2
+================================================================
+Timestamp: 2026-04-12 14:59:38
+Algorithm: A*
+Level: 1
+Heuristic: SIMPLE
+Solved: True
+Move count: 5
+Elapsed time (s): 0.000308
+Path:
+  1. 1 -> 0
+  2. 2 -> 0
+  3. 1 -> 2
+  4. 1 -> 0
+  5. 1 -> 2
+================================================================
+Timestamp: 2026-04-12 14:59:38
+Algorithm: A*
+Level: 1
+Heuristic: ADVANCED
+Solved: True
+Move count: 5
+Elapsed time (s): 0.000351
+Path:
+  1. 1 -> 0
+  2. 2 -> 0
+  3. 1 -> 2
+  4. 1 -> 0
+  5. 1 -> 2
+================================================================
+Timestamp: 2026-04-12 14:59:38
+Algorithm: WEIGHTED A*
+Level: 1
+Heuristic: SIMPLE
+Solved: True
+Move count: 5
+Elapsed time (s): 0.000354
+Path:
+  1. 1 -> 0
+  2. 2 -> 0
+  3. 1 -> 2
+  4. 1 -> 0
+  5. 1 -> 2
+================================================================
+Timestamp: 2026-04-12 14:59:38
+Algorithm: WEIGHTED A*
+Level: 1
+Heuristic: ADVANCED
+Solved: True
+Move count: 5
+Elapsed time (s): 0.000336
+Path:
+  1. 1 -> 0
+  2. 2 -> 0
+  3. 1 -> 2
+  4. 1 -> 0
+  5. 1 -> 2
+================================================================
+Timestamp: 2026-04-12 14:59:38
+Algorithm: IDA*
+Level: 1
+Heuristic: SIMPLE
+Solved: True
+Move count: 6
+Elapsed time (s): 0.002071
+Path:
+  1. 1 -> 0
+  2. 2 -> 0
+  3. 2 -> 0
+  4. 1 -> 2
+  5. 1 -> 0
+  6. 1 -> 2
+================================================================
+Timestamp: 2026-04-12 14:59:38
+Algorithm: IDA*
+Level: 1
+Heuristic: ADVANCED
+Solved: True
+Move count: 6
+Elapsed time (s): 0.003927
+Path:
+  1. 1 -> 0
+  2. 2 -> 0
+  3. 2 -> 0
+  4. 1 -> 2
+  5. 1 -> 0
+  6. 1 -> 2
+================================================================
+Timestamp: 2026-04-12 14:59:38
+Algorithm: SMA*
+Level: 1
+Heuristic: SIMPLE
+Solved: True
+Move count: 5
+Elapsed time (s): 0.000125
+Path:
+  1. 1 -> 0
+  2. 2 -> 0
+  3. 1 -> 2
+  4. 1 -> 0
+  5. 1 -> 2
+================================================================
+Timestamp: 2026-04-12 14:59:38
+Algorithm: SMA*
+Level: 1
+Heuristic: ADVANCED
+Solved: True
+Move count: 5
+Elapsed time (s): 0.000166
+Path:
+  1. 1 -> 0
+  2. 2 -> 0
+  3. 1 -> 2
+  4. 1 -> 0
+  5. 1 -> 2
