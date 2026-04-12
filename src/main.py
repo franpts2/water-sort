@@ -2,6 +2,7 @@ from pathlib import Path
 from time import perf_counter
 import pygame
 import threading
+import sys
 
 from game.levels import LevelParser
 from game.state import Board, Tube
@@ -38,6 +39,12 @@ from ai.solution_writer import SolutionWriter
 # Initialize pygame
 pygame.init()
 
+# Increase recursion limit to handle deeper searches
+sys.setrecursionlimit(10000)
+
+# Timeout configuration (3 minutes)
+TIMEOUT_SECONDS = 180
+
 _parser = LevelParser(Path(__file__).parent.parent / "data" / "levels.json")
 GAME_LEVELS = _parser.parse()
 # METRICS_FILE = Path(__file__).parent.parent / "data" / "algorithm_metrics.txt"
@@ -63,6 +70,7 @@ class ComputationResult:
     def __init__(self):
         self.solution = None
         self.completed = False
+        self.timed_out = False
 
 
 def run_algorithm_thread(board, algorithm, heuristic_function, result_container):
@@ -105,7 +113,7 @@ def main():
     algorithm = None  # Selected algorithm
     heuristic = None  # Selected heuristic ("SIMPLE" or "ADVANCED")
     heuristic_function = None  # The actual heuristic function to use
-    solution_writer = SolutionWriter(METRICS_FILE)
+    solution_writer = SolutionWriter(METRICS_DIR)
 
 
     board = None
@@ -401,6 +409,14 @@ def main():
         elif current_state == GameState.COMPUTING:
             draw_computing_screen(screen, computing_buttons, computing_button_texts, pygame.time.get_ticks() - computing_start_time, computing_start_time)
             
+            # Check if computation has exceeded timeout
+            elapsed_ms = pygame.time.get_ticks() - computing_start_time
+            if elapsed_ms > TIMEOUT_SECONDS * 1000 and not computation_result.completed:
+                # Force timeout
+                computation_result.timed_out = True
+                computation_result.completed = True
+                computation_result.solution = None
+            
             # Check if computation is complete
             if computation_result.completed:
                 raw_result = computation_result.solution
@@ -430,6 +446,11 @@ def main():
                         analyzed_states=analyzed_states,
                         solution_quality=solution_quality,
                     )
+                    solution_writer.write_run(algorithm, level_num, heuristic, solution, end_time - start_time)
+                elif computation_result.timed_out:
+                    print(f"Algorithm {algorithm} timed out after {TIMEOUT_SECONDS} seconds on level {level_num}")
+                    solution_writer.write_run(algorithm, level_num, heuristic, None, end_time - start_time, extra_metrics={"Status": "TIMEOUT"})
+                    running = False  # Exit the game on timeout
                 else:
                     print(f"No solution found for level {level_num} with {algorithm}")
                     solution_writer.write_run(
@@ -443,12 +464,13 @@ def main():
                         solution_quality=solution_quality,
                     )
                 
-                # Transition to playing screen
-                play_title, play_title_rect, play_buttons, play_button_texts = setup_playing_screen(level_num, play_mode)
-                move_index = 0
-                selected_tube_idx = None
-                last_ai_move_time = pygame.time.get_ticks()
-                current_state = GameState.PLAYING
+                # Transition to playing screen (unless timeout occurred)
+                if not computation_result.timed_out:
+                    play_title, play_title_rect, play_buttons, play_button_texts = setup_playing_screen(level_num, play_mode)
+                    move_index = 0
+                    selected_tube_idx = None
+                    last_ai_move_time = pygame.time.get_ticks()
+                    current_state = GameState.PLAYING
             
         elif current_state == GameState.PLAYING:
             # AI move execution
