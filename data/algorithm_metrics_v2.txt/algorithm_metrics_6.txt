@@ -28,3 +28,128 @@ Path:
   16. 3 -> 4
   17. 6 -> 3
   18. 2 -> 6
+================================================================
+Timestamp: 2026-04-12 19:41:30
+Algorithm: GREEDY
+Level: 6
+Heuristic: SIMPLE
+Solved: True
+Move count: 16
+Elapsed time (s): 0.098704
+Maximum Memory (states in frontier): 523
+Analyzed States (nodes expanded): 127
+Solution Quality (moves in winning path): 16
+Path:
+  1. 2 -> 0
+  2. 3 -> 0
+  3. 3 -> 2
+  4. 5 -> 3
+  5. 5 -> 0
+  6. 6 -> 3
+  7. 6 -> 0
+  8. 2 -> 1
+  9. 2 -> 5
+  10. 4 -> 1
+  11. 6 -> 4
+  12. 5 -> 6
+  13. 4 -> 5
+  14. 4 -> 1
+  15. 3 -> 4
+  16. 3 -> 5
+================================================================
+Timestamp: 2026-04-12 19:50:10
+Algorithm: ITERATIVE
+DEEPENING
+Level: 6
+Heuristic: N/A
+Solved: False
+Move count: 0
+Elapsed time (s): 179.976584
+Maximum Memory (states in frontier): N/A
+Analyzed States (nodes expanded): N/A
+Solution Quality (moves in winning path): N/A
+Status: TIMEOUT
+Path: None
+================================================================
+Timestamp: 2026-04-12 20:16:04
+Algorithm: ITERATIVE
+DEEPENING
+Level: 6
+Heuristic: N/A
+Solved: True
+Move count: 16
+Elapsed time (s): 52.096919
+Maximum Memory (states in frontier): 16
+Analyzed States (nodes expanded): 189151
+Solution Quality (moves in winning path): 16
+Path:
+  1. 2 -> 0
+  2. 2 -> 1
+  3. 3 -> 0
+  4. 3 -> 1
+  5. 4 -> 1
+  6. 5 -> 3
+  7. 5 -> 0
+  8. 2 -> 5
+  9. 6 -> 3
+  10. 6 -> 0
+  11. 4 -> 6
+  12. 4 -> 1
+  13. 3 -> 4
+  14. 6 -> 3
+  15. 5 -> 6
+  16. 3 -> 5
+================================================================
+Timestamp: 2026-04-12 20:28:32
+Algorithm: IDA*
+Level: 6
+Heuristic: SIMPLE
+Solved: True
+Move count: 42
+Elapsed time (s): 0.674752
+Maximum Memory (states in frontier): 42
+Analyzed States (nodes expanded): 6504
+Solution Quality (moves in winning path): 42
+Path:
+  1. 2 -> 0
+  2. 3 -> 0
+  3. 3 -> 2
+  4. 5 -> 3
+  5. 5 -> 0
+  6. 6 -> 3
+  7. 6 -> 0
+  8. 2 -> 1
+  9. 2 -> 1
+  10. 5 -> 2
+  11. 5 -> 6
+  12. 4 -> 1
+  13. 4 -> 6
+  14. 1 -> 4
+  15. 1 -> 4
+  16. 1 -> 5
+  17. 4 -> 5
+  18. 4 -> 5
+  19. 4 -> 5
+  20. 2 -> 1
+  21. 2 -> 1
+  22. 2 -> 1
+  23. 3 -> 4
+  24. 3 -> 4
+  25. 3 -> 4
+  26. 1 -> 2
+  27. 1 -> 2
+  28. 1 -> 2
+  29. 3 -> 1
+  30. 2 -> 3
+  31. 2 -> 3
+  32. 2 -> 3
+  33. 1 -> 2
+  34. 6 -> 2
+  35. 6 -> 2
+  36. 6 -> 2
+  37. 3 -> 1
+  38. 1 -> 6
+  39. 3 -> 1
+  40. 1 -> 6
+  41. 3 -> 1
+  42. 1 -> 6

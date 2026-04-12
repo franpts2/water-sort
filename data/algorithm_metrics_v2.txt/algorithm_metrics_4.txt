@@ -18,3 +18,89 @@ Path:
   6. 3 -> 0
   7. 3 -> 2
   8. 1 -> 3
+================================================================
+Timestamp: 2026-04-12 19:41:21
+Algorithm: GREEDY
+Level: 4
+Heuristic: SIMPLE
+Solved: True
+Move count: 8
+Elapsed time (s): 0.005518
+Maximum Memory (states in frontier): 8
+Analyzed States (nodes expanded): 11
+Solution Quality (moves in winning path): 8
+Path:
+  1. 1 -> 0
+  2. 2 -> 1
+  3. 2 -> 0
+  4. 1 -> 2
+  5. 3 -> 1
+  6. 3 -> 0
+  7. 3 -> 2
+  8. 1 -> 3
+================================================================
+Timestamp: 2026-04-12 19:47:01
+Algorithm: ITERATIVE
+DEEPENING
+Level: 4
+Heuristic: N/A
+Solved: True
+Move count: 8
+Elapsed time (s): 0.013569
+Maximum Memory (states in frontier): 8
+Analyzed States (nodes expanded): 131
+Solution Quality (moves in winning path): 8
+Path:
+  1. 1 -> 0
+  2. 2 -> 1
+  3. 2 -> 0
+  4. 1 -> 2
+  5. 3 -> 1
+  6. 3 -> 0
+  7. 3 -> 2
+  8. 1 -> 3
+================================================================
+Timestamp: 2026-04-12 20:15:03
+Algorithm: ITERATIVE
+DEEPENING
+Level: 4
+Heuristic: N/A
+Solved: True
+Move count: 8
+Elapsed time (s): 0.010521
+Maximum Memory (states in frontier): 8
+Analyzed States (nodes expanded): 106
+Solution Quality (moves in winning path): 8
+Path:
+  1. 1 -> 0
+  2. 2 -> 1
+  3. 2 -> 0
+  4. 1 -> 2
+  5. 3 -> 1
+  6. 3 -> 0
+  7. 3 -> 2
+  8. 1 -> 3
+================================================================
+Timestamp: 2026-04-12 20:28:12
+Algorithm: IDA*
+Level: 4
+Heuristic: SIMPLE
+Solved: True
+Move count: 12
+Elapsed time (s): 0.005592
+Maximum Memory (states in frontier): 12
+Analyzed States (nodes expanded): 72
+Solution Quality (moves in winning path): 12
+Path:
+  1. 1 -> 0
+  2. 2 -> 1
+  3. 2 -> 0
+  4. 2 -> 0
+  5. 1 -> 2
+  6. 1 -> 2
+  7. 3 -> 1
+  8. 3 -> 0
+  9. 3 -> 2
+  10. 1 -> 3
+  11. 1 -> 3
+  12. 1 -> 3

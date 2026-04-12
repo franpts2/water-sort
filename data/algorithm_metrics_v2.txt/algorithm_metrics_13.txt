@@ -1,0 +1,76 @@
+================================================================
+Timestamp: 2026-04-12 19:40:16
+Algorithm: GREEDY
+Level: 13
+Heuristic: ADVANCED
+Solved: True
+Move count: 19
+Elapsed time (s): 0.149150
+Maximum Memory (states in frontier): 580
+Analyzed States (nodes expanded): 122
+Solution Quality (moves in winning path): 19
+Path:
+  1. 3 -> 0
+  2. 4 -> 3
+  3. 6 -> 4
+  4. 6 -> 0
+  5. 3 -> 6
+  6. 7 -> 3
+  7. 8 -> 3
+  8. 5 -> 8
+  9. 4 -> 1
+  10. 8 -> 1
+  11. 8 -> 3
+  12. 8 -> 7
+  13. 2 -> 4
+  14. 2 -> 5
+  15. 7 -> 2
+  16. 7 -> 4
+  17. 5 -> 7
+  18. 2 -> 5
+  19. 2 -> 6
+================================================================
+Timestamp: 2026-04-12 19:42:20
+Algorithm: GREEDY
+Level: 13
+Heuristic: SIMPLE
+Solved: True
+Move count: 19
+Elapsed time (s): 0.208911
+Maximum Memory (states in frontier): 841
+Analyzed States (nodes expanded): 203
+Solution Quality (moves in winning path): 19
+Path:
+  1. 3 -> 0
+  2. 4 -> 3
+  3. 6 -> 4
+  4. 6 -> 0
+  5. 3 -> 6
+  6. 8 -> 3
+  7. 5 -> 8
+  8. 4 -> 1
+  9. 8 -> 1
+  10. 8 -> 3
+  11. 7 -> 3
+  12. 8 -> 7
+  13. 2 -> 4
+  14. 2 -> 5
+  15. 7 -> 2
+  16. 7 -> 4
+  17. 5 -> 7
+  18. 2 -> 5
+  19. 2 -> 6
+================================================================
+Timestamp: 2026-04-12 20:25:46
+Algorithm: ITERATIVE
+DEEPENING
+Level: 13
+Heuristic: N/A
+Solved: False
+Move count: 0
+Elapsed time (s): 180.009615
+Maximum Memory (states in frontier): N/A
+Analyzed States (nodes expanded): N/A
+Solution Quality (moves in winning path): N/A
+Status: TIMEOUT
+Path: None

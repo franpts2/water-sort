@@ -26,3 +26,123 @@ Path:
   14. 6 -> 5
   15. 2 -> 6
   16. 2 -> 3
+================================================================
+Timestamp: 2026-04-12 19:41:48
+Algorithm: GREEDY
+Level: 9
+Heuristic: SIMPLE
+Solved: True
+Move count: 17
+Elapsed time (s): 0.042673
+Maximum Memory (states in frontier): 233
+Analyzed States (nodes expanded): 65
+Solution Quality (moves in winning path): 17
+Path:
+  1. 2 -> 0
+  2. 4 -> 2
+  3. 5 -> 0
+  4. 3 -> 5
+  5. 6 -> 4
+  6. 6 -> 3
+  7. 0 -> 6
+  8. 5 -> 0
+  9. 6 -> 5
+  10. 3 -> 6
+  11. 2 -> 3
+  12. 2 -> 6
+  13. 3 -> 1
+  14. 2 -> 3
+  15. 4 -> 3
+  16. 4 -> 1
+  17. 0 -> 4
+================================================================
+Timestamp: 2026-04-12 20:18:36
+Algorithm: ITERATIVE
+DEEPENING
+Level: 9
+Heuristic: N/A
+Solved: True
+Move count: 16
+Elapsed time (s): 53.463150
+Maximum Memory (states in frontier): 16
+Analyzed States (nodes expanded): 207964
+Solution Quality (moves in winning path): 16
+Path:
+  1. 2 -> 0
+  2. 2 -> 1
+  3. 4 -> 1
+  4. 5 -> 0
+  5. 3 -> 5
+  6. 3 -> 2
+  7. 3 -> 1
+  8. 4 -> 3
+  9. 4 -> 1
+  10. 5 -> 4
+  11. 0 -> 5
+  12. 6 -> 3
+  13. 6 -> 2
+  14. 6 -> 5
+  15. 2 -> 6
+  16. 2 -> 3
+================================================================
+Timestamp: 2026-04-12 20:29:20
+Algorithm: IDA*
+Level: 9
+Heuristic: SIMPLE
+Solved: True
+Move count: 50
+Elapsed time (s): 1.474118
+Maximum Memory (states in frontier): 50
+Analyzed States (nodes expanded): 14168
+Solution Quality (moves in winning path): 50
+Path:
+  1. 2 -> 0
+  2. 4 -> 2
+  3. 5 -> 0
+  4. 3 -> 5
+  5. 6 -> 4
+  6. 6 -> 3
+  7. 0 -> 6
+  8. 0 -> 6
+  9. 5 -> 0
+  10. 5 -> 0
+  11. 5 -> 0
+  12. 6 -> 5
+  13. 6 -> 5
+  14. 6 -> 5
+  15. 3 -> 6
+  16. 3 -> 6
+  17. 2 -> 3
+  18. 2 -> 3
+  19. 2 -> 6
+  20. 0 -> 1
+  21. 0 -> 1
+  22. 0 -> 1
+  23. 2 -> 0
+  24. 3 -> 2
+  25. 3 -> 2
+  26. 3 -> 2
+  27. 0 -> 3
+  28. 4 -> 3
+  29. 4 -> 3
+  30. 1 -> 0
+  31. 1 -> 0
+  32. 1 -> 0
+  33. 2 -> 1
+  34. 1 -> 4
+  35. 0 -> 1
+  36. 0 -> 1
+  37. 0 -> 1
+  38. 2 -> 4
+  39. 2 -> 0
+  40. 4 -> 0
+  41. 4 -> 0
+  42. 4 -> 0
+  43. 1 -> 2
+  44. 1 -> 2
+  45. 1 -> 2
+  46. 2 -> 4
+  47. 2 -> 1
+  48. 1 -> 4
+  49. 2 -> 1
+  50. 1 -> 4
