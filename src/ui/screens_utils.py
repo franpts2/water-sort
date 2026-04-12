@@ -1,7 +1,6 @@
 import pygame
 from .colors import PURPLE, CREAM
 from constants import BORDER_WIDTH, FONT_PATH, SCREEN_WIDTH
-from pathlib import Path
 
 ICON_BUTTON_SIZE = 60
 ICON_BUTTON_Y = 40
@@ -9,6 +8,9 @@ ICON_BUTTON_BORDER_RADIUS = 20
 RESET_BUTTON_WIDTH = 140
 RESET_BUTTON_HEIGHT = 60
 RESET_BUTTON_BORDER_RADIUS = 30
+HINT_BUTTON_WIDTH = 140
+HINT_BUTTON_HEIGHT = 60
+HINT_BUTTON_BORDER_RADIUS = 30
 
 
 def create_back_button(spacing_from_left=30):
@@ -26,34 +28,9 @@ def create_help_button(spacing_from_right=30):
 
 
 def create_hint_button(spacing_from_right=30):
-    hint_button = pygame.Rect(SCREEN_WIDTH - ICON_BUTTON_SIZE - spacing_from_right, ICON_BUTTON_Y, ICON_BUTTON_SIZE, ICON_BUTTON_SIZE)
-    
-    # Load SVG and convert to pygame surface
-    svg_path = Path(__file__).parent.parent.parent / "data" / "lightbulb.svg"
-    try:
-        import io
-        import cairosvg
-        from PIL import Image
-        
-        # Render SVG to PNG in memory
-        png_data = io.BytesIO()
-        cairosvg.svg2png(url=str(svg_path), write_to=png_data)
-        png_data.seek(0)
-        
-        # Load PNG with PIL and resize
-        pil_image = Image.open(png_data)
-        pil_image = pil_image.resize((ICON_BUTTON_SIZE - 10, ICON_BUTTON_SIZE - 10), Image.Resampling.LANCZOS)
-        
-        # Convert to pygame surface
-        mode = pil_image.mode
-        size = pil_image.size
-        data = pil_image.tobytes()
-        hint_text = pygame.image.fromstring(data, size, mode)
-    except Exception as e:
-        # Fallback to text if SVG loading fails
-        icon_font = pygame.font.Font(FONT_PATH, 48)
-        hint_text = icon_font.render("💡", True, PURPLE)
-    
+    button_font = pygame.font.Font(FONT_PATH, 40)
+    hint_button = pygame.Rect(SCREEN_WIDTH - HINT_BUTTON_WIDTH - spacing_from_right, ICON_BUTTON_Y, HINT_BUTTON_WIDTH, HINT_BUTTON_HEIGHT)
+    hint_text = button_font.render("HINT", True, PURPLE)
     return hint_button, hint_text
 
 
