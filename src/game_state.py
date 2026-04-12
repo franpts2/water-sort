@@ -13,5 +13,6 @@ class GameState(Enum):
     HEURISTICS_INFO = auto()
     COMPUTING = auto()
     PLAYING = auto()
+    LEVEL_COMPLETED = auto()
     GAME_OVER = auto()
 
