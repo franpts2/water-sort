@@ -14,11 +14,7 @@ You will also need `pip` for installing packages.
 
 ### Installation
 
-1.  Unzip the project folder.
-2.  Navigate to the project directory:
-    ```sh
-    cd IA_2526
-    ```
+1.  Clone repository.
 3.  Install the required packages (see below).
 
 ## Needed Packages
